@@ -1,0 +1,459 @@
+[
+ {
+  "name": "pyjwt",
+  "repo": "jpadilla/pyjwt",
+  "rank": 35
+ },
+ {
+  "name": "google-auth",
+  "repo": "googleapis/google-cloud-python",
+  "rank": 81,
+  "subdir": "packages/google-auth",
+  "tests": [
+   "tests"
+  ],
+  "install": [
+   "pytest-asyncio",
+   "mock",
+   "freezegun",
+   "responses",
+   "pyu2f",
+   "oauth2client",
+   "flask",
+   "requests",
+   "urllib3",
+   "aiohttp",
+   "pyopenssl",
+   "aioresponses",
+   "pytest-localserver",
+   "grpcio"
+  ]
+ },
+ {
+  "name": "dnspython",
+  "repo": "rthalley/dnspython",
+  "rank": 117,
+  "extras": [
+   "dnssec",
+   "dev"
+  ],
+  "tests": [
+   "tests/test_dnssec.py",
+   "tests/test_dnssecalgs.py",
+   "tests/test_nsec3.py"
+  ]
+ },
+ {
+  "name": "oauthlib",
+  "repo": "oauthlib/oauthlib",
+  "rank": 132,
+  "extras": [
+   "rsa",
+   "signedtoken"
+  ],
+  "install": [
+   "mock",
+   "blinker",
+   "pyjwt"
+  ]
+ },
+ {
+  "name": "pyopenssl",
+  "repo": "pyca/pyopenssl",
+  "rank": 191,
+  "extras": [
+   "test"
+  ],
+  "install": [
+   "pretend"
+  ]
+ },
+ {
+  "name": "msal",
+  "repo": "AzureAD/microsoft-authentication-library-for-python",
+  "rank": 195,
+  "tests": [
+   "tests"
+  ],
+  "install": [
+   "python-dotenv",
+   "pytest-benchmark",
+   "perf_baseline"
+  ]
+ },
+ {
+  "name": "authlib",
+  "repo": "authlib/authlib",
+  "rank": 218,
+  "tests": [
+   "tests/jose",
+   "tests/core"
+  ]
+ },
+ {
+  "name": "joserfc",
+  "repo": "authlib/joserfc",
+  "rank": 234
+ },
+ {
+  "name": "paramiko",
+  "repo": "paramiko/paramiko",
+  "rank": 287,
+  "install": [
+   "pytest-relaxed",
+   "icecream",
+   "invoke",
+   "mock"
+  ],
+  "tests": [
+   "tests"
+  ]
+ },
+ {
+  "name": "pdfminer-six",
+  "repo": "pdfminer/pdfminer.six",
+  "rank": 343
+ },
+ {
+  "name": "python-jose",
+  "repo": "mpdavis/python-jose",
+  "rank": 663,
+  "extras": [
+   "cryptography",
+   "test"
+  ]
+ },
+ {
+  "name": "sendgrid",
+  "repo": "sendgrid/sendgrid-python",
+  "rank": 782,
+  "tests": [
+   "test"
+  ],
+  "install": [
+   "pyyaml",
+   "flask",
+   "more-itertools",
+   "werkzeug"
+  ]
+ },
+ {
+  "name": "adal",
+  "repo": "AzureAD/azure-activedirectory-library-for-python",
+  "rank": 807,
+  "install": [
+   "httpretty",
+   "mock",
+   "pylint"
+  ]
+ },
+ {
+  "name": "simple-salesforce",
+  "repo": "simple-salesforce/simple-salesforce",
+  "rank": 850,
+  "install": [
+   "responses",
+   "pytz",
+   "mock"
+  ]
+ },
+ {
+  "name": "msoffcrypto-tool",
+  "repo": "nolze/msoffcrypto-tool",
+  "rank": 853
+ },
+ {
+  "name": "firebase-admin",
+  "repo": "firebase/firebase-admin-python",
+  "rank": 886,
+  "tests": [
+   "tests"
+  ],
+  "install": [
+   "pytest-asyncio",
+   "pytest-localserver",
+   "pytest-mock",
+   "respx"
+  ]
+ },
+ {
+  "name": "service-identity",
+  "repo": "pyca/service-identity",
+  "rank": 891,
+  "extras": [
+   "tests"
+  ]
+ },
+ {
+  "name": "jwcrypto",
+  "repo": "latchset/jwcrypto",
+  "rank": 892,
+  "tests": [
+   "jwcrypto"
+  ]
+ },
+ {
+  "name": "asyncssh",
+  "repo": "ronf/asyncssh",
+  "rank": 947,
+  "tests": [
+   "tests/test_kex.py",
+   "tests/test_public_key.py",
+   "tests/test_connection.py"
+  ]
+ },
+ {
+  "name": "pyspnego",
+  "repo": "jborean93/pyspnego",
+  "rank": 973,
+  "install": [
+   "pytest-mock",
+   "k5test",
+   "ruamel.yaml"
+  ]
+ },
+ {
+  "name": "py-vapid",
+  "repo": "mozilla-services/vapid",
+  "rank": 1007,
+  "subdir": "python",
+  "install": [
+   "mock"
+  ]
+ },
+ {
+  "name": "pywebpush",
+  "repo": "web-push-libs/pywebpush",
+  "rank": 1043,
+  "install": [
+   "mock",
+   "requests-mock"
+  ]
+ },
+ {
+  "name": "twisted",
+  "repo": "twisted/twisted",
+  "rank": 1068,
+  "extras": [
+   "tls",
+   "conch",
+   "test"
+  ],
+  "tests": [
+   "src/twisted/conch/test"
+  ],
+  "timeout": 1800
+ },
+ {
+  "name": "webauthn",
+  "repo": "duo-labs/py_webauthn",
+  "rank": 1107,
+  "tests": [
+   "tests"
+  ]
+ },
+ {
+  "name": "http-ece",
+  "repo": "martinthomson/encrypted-content-encoding",
+  "rank": 1176,
+  "subdir": "python"
+ },
+ {
+  "name": "cloud-sql-python-connector",
+  "repo": "GoogleCloudPlatform/cloud-sql-python-connector",
+  "rank": 1244,
+  "tests": [
+   "tests/unit"
+  ],
+  "install": [
+   "pytest-asyncio",
+   "mock",
+   "aioresponses",
+   "pg8000",
+   "pymysql",
+   "asyncpg",
+   "python-tds",
+   "sqlalchemy"
+  ]
+ },
+ {
+  "name": "apprise",
+  "repo": "caronc/apprise",
+  "rank": 1290,
+  "install": [
+   "pytest-mock",
+   "babel",
+   "paho-mqtt"
+  ],
+  "timeout": 1800
+ },
+ {
+  "name": "auth0-python",
+  "repo": "auth0/auth0-python",
+  "rank": 1415,
+  "install": [
+   "mock",
+   "aioresponses",
+   "pytest-aiohttp",
+   "pytest-asyncio",
+   "callee",
+   "responses"
+  ]
+ },
+ {
+  "name": "standardwebhooks",
+  "repo": "standard-webhooks/standard-webhooks",
+  "rank": 1416,
+  "subdir": "libraries/python"
+ },
+ {
+  "name": "djangorestframework-simplejwt",
+  "repo": "jazzband/djangorestframework-simplejwt",
+  "rank": 1430,
+  "extras": [
+   "test",
+   "crypto"
+  ],
+  "install": [
+   "pytest-django",
+   "python-jose",
+   "freezegun"
+  ]
+ },
+ {
+  "name": "smbprotocol",
+  "repo": "jborean93/smbprotocol",
+  "rank": 1436,
+  "install": [
+   "pytest-mock"
+  ]
+ },
+ {
+  "name": "fastapi-sso",
+  "repo": "tomasvotava/fastapi-sso",
+  "rank": 1605,
+  "install": [
+   "pytest-asyncio",
+   "httpx",
+   "pytest-mock"
+  ]
+ },
+ {
+  "name": "aioquic",
+  "repo": "aiortc/aioquic",
+  "rank": 1746
+ },
+ {
+  "name": "social-auth-core",
+  "repo": "python-social-auth/social-core",
+  "rank": 1784,
+  "extras": [
+   "all",
+   "dev"
+  ],
+  "install": [
+   "responses",
+   "pytest-xdist",
+   "httpretty"
+  ]
+ },
+ {
+  "name": "flask-jwt-extended",
+  "repo": "vimalloc/flask-jwt-extended",
+  "rank": 1901,
+  "extras": [
+   "asymmetric_crypto"
+  ],
+  "install": [
+   "python-dateutil"
+  ]
+ },
+ {
+  "name": "mitmproxy",
+  "repo": "mitmproxy/mitmproxy",
+  "rank": 1961,
+  "extras": [
+   "dev"
+  ],
+  "tests": [
+   "test/mitmproxy/test_certs.py",
+   "test/mitmproxy/addons/test_tlsconfig.py",
+   "test/mitmproxy/proxy/layers/test_tls.py"
+  ],
+  "install": [
+   "pytest-asyncio",
+   "pytest-timeout",
+   "hypothesis"
+  ]
+ },
+ {
+  "name": "securesystemslib",
+  "repo": "secure-systems-lab/securesystemslib",
+  "rank": 2093,
+  "extras": [
+   "crypto"
+  ],
+  "tests": [
+   "tests"
+  ]
+ },
+ {
+  "name": "proxy-py",
+  "repo": "abhinavsingh/proxy.py",
+  "rank": 2151,
+  "install": [
+   "pytest-asyncio",
+   "pytest-mock",
+   "httpx",
+   "h2",
+   "hpack"
+  ]
+ },
+ {
+  "name": "django-anymail",
+  "repo": "anymail/django-anymail",
+  "rank": 2191,
+  "extras": [
+   "amazon-ses",
+   "postal",
+   "resend"
+  ],
+  "install": [
+   "django",
+   "pytest-django",
+   "responses",
+   "mock"
+  ]
+ },
+ {
+  "name": "signxml",
+  "repo": "XML-Security/signxml",
+  "rank": 2195,
+  "tests": [
+   "test"
+  ]
+ },
+ {
+  "name": "sigstore",
+  "repo": "sigstore/sigstore-python",
+  "rank": 2270,
+  "extras": [
+   "test"
+  ],
+  "tests": [
+   "test/unit"
+  ],
+  "install": [
+   "pretend",
+   "pytest-xdist"
+  ]
+ },
+ {
+  "name": "jwt",
+  "repo": "GehirnInc/python-jwt",
+  "rank": 2492,
+  "install": [
+   "freezegun"
+  ]
+ }
+]

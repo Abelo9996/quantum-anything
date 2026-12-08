@@ -1,0 +1,63 @@
+name: scoreboard
+
+# Traces the test suites of widely downloaded packages and builds SCOREBOARD.md.
+# Run it by hand from the Actions tab. Each package runs on its own clean machine.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: names
+        run: echo "names=$(python3 -c "import json; print(json.dumps([p['name'] for p in json.load(open('scoreboard/packages.json'))]))")" >> "$GITHUB_OUTPUT"
+
+  trace:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scoreboard/run_one.py "${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.name }}
+          path: scoreboard/results/${{ matrix.name }}.json
+
+  build:
+    needs: trace
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: scoreboard/results
+          merge-multiple: true
+      - run: python scoreboard/build.py && cat SCOREBOARD.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoreboard
+          path: |
+            SCOREBOARD.md
+            scoreboard/data.json
+            scoreboard/results/
