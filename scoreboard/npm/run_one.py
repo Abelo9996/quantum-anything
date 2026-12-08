@@ -21,7 +21,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "src"))
+sys.path.insert(0, str(HERE.parent))
 
+from provenance import run_provenance  # noqa: E402
 from quantum_anything import algorithms  # noqa: E402
 from quantum_anything.trace import probe_env, read_events  # noqa: E402
 
@@ -110,6 +112,7 @@ def main() -> int:
 
     def finish(status: str) -> int:
         result["status"] = status
+        result.update(run_provenance())
         (out_dir / f"{name.replace('/', '__')}.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in result.items() if k not in ("steps", "operations")}, indent=1))
         return 0

@@ -351,5 +351,7 @@
  "post_quantum_algorithms": [
   "ML-KEM-1024",
   "ML-KEM-768"
- ]
+ ],
+ "measured_on": "2026-12-08",
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452"
 }
