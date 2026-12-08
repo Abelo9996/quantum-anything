@@ -1,0 +1,32 @@
+command = "python -m pytest -q"
+
+[profiles.classical]
+env = { VAULT_CRYPTO = "classical" }
+expect = ["HPKE-X25519", "Ed25519"]
+
+[profiles.hybrid]
+env = { VAULT_CRYPTO = "hybrid" }
+expect = ["HPKE-MLKEM768-X25519", "ML-DSA-65"]
+forbid = ["Ed25519", "ECDSA-*", "HPKE-X25519"]
+
+[profiles.high]
+env = { VAULT_CRYPTO = "high" }
+expect = ["HPKE-MLKEM1024-P-384", "ML-DSA-87"]
+forbid = ["Ed25519", "ECDSA-*", "HPKE-X25519"]
+
+# Old licenses were signed with RSA and still have to verify.
+[[allow]]
+site = "vault/legacy.py:*"
+alg = "RSA-*"
+reason = "verifies licenses issued before the migration; never signs"
+
+# Two tests build old data on purpose, to prove it stays readable after a swap.
+[[allow]]
+via = "tests/test_vault.py::test_notes_sealed_before_a_swap_still_open"
+alg = "*X25519"
+reason = "seals a note under the old algorithm to prove old notes still open"
+
+[[allow]]
+via = "tests/test_vault.py::test_old_rsa_license_still_verifies"
+alg = "RSA-*"
+reason = "builds an old RSA license to prove it still verifies"

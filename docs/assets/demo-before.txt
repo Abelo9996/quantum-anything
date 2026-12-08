@@ -1,0 +1,31 @@
+$ quantum-anything swap
+
+command: python -m pytest -q
+
+profile    tests  time  public-key algorithms that ran
+---------  -----  ----  --------------------------------------
+classical  pass   0.5s  Ed25519, HPKE-X25519, RSA-2048, X25519
+hybrid     pass   0.7s  Ed25519, HPKE-X25519, RSA-2048, X25519
+high       pass   0.5s  Ed25519, HPKE-X25519, RSA-2048, X25519
+
+Hard-wired: same quantum-vulnerable algorithm under every profile
+  algorithm    operation  where                function       calls  reached from
+  -----------  ---------  -------------------  -------------  -----  -------------------------------------------
+  RSA-2048     sign       vault/license.py:13  issue          3      tests/test_vault.py::test_license
+  RSA-2048     verify     vault/license.py:18  check          6      tests/test_vault.py::test_license
+  RSA-2048     keygen     vault/license.py:9   new_issuer     3      tests/test_vault.py::test_license
+  Ed25519      sign       vault/release.py:12  sign           3      tests/test_vault.py::test_release_signature
+  Ed25519      verify     vault/release.py:17  verify         6      tests/test_vault.py::test_release_signature
+  Ed25519      keygen     vault/release.py:8   new_signer     3      tests/test_vault.py::test_release_signature
+  X25519       keygen     vault/seal.py:11     new_recipient  3      tests/test_vault.py::test_note_round_trip
+  HPKE-X25519  encrypt    vault/seal.py:15     seal           3      tests/test_vault.py::test_note_round_trip
+  HPKE-X25519  decrypt    vault/seal.py:19     open_note      3      tests/test_vault.py::test_note_round_trip
+
+NOT AGILE
+  - hybrid: expected HPKE-MLKEM768-X25519 but it never ran
+  - hybrid: expected ML-DSA-65 but it never ran
+  - hybrid: same algorithms as classical, so the switch did nothing
+  - high: expected HPKE-MLKEM1024-P-384 but it never ran
+  - high: expected ML-DSA-87 but it never ran
+  - high: same algorithms as classical, so the switch did nothing
+  - 9 code path(s) hard-wired to a quantum-vulnerable algorithm

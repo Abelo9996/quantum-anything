@@ -1,0 +1,15 @@
+# The app does not read VAULT_CRYPTO yet, so this swap test fails.
+# That is the point of the example: see ../vault-after for the fixed app.
+
+command = "python -m pytest -q"
+
+[profiles.classical]
+env = { VAULT_CRYPTO = "classical" }
+
+[profiles.hybrid]
+env = { VAULT_CRYPTO = "hybrid" }
+expect = ["HPKE-MLKEM768-X25519", "ML-DSA-65"]
+
+[profiles.high]
+env = { VAULT_CRYPTO = "high" }
+expect = ["HPKE-MLKEM1024-P-384", "ML-DSA-87"]

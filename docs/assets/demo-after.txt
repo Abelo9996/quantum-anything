@@ -1,0 +1,19 @@
+$ quantum-anything swap
+
+command: python -m pytest -q
+
+profile    tests  time  public-key algorithms that ran
+---------  -----  ----  -------------------------------------------------------------------------------------
+classical  pass   0.5s  Ed25519, HPKE-X25519, RSA-2048, X25519
+hybrid     pass   0.5s  HPKE-X25519, RSA-2048, X25519, HPKE-MLKEM768-X25519, ML-DSA-65, ML-KEM-768
+high       pass   0.5s  EC-P-384, HPKE-X25519, RSA-2048, X25519, HPKE-MLKEM1024-P-384, ML-DSA-87, ML-KEM-1024
+
+Allowed to stay fixed
+  RSA-2048 keygen at tests/test_vault.py:36: builds an old RSA license to prove it still verifies
+  RSA-2048 sign at tests/test_vault.py:37: builds an old RSA license to prove it still verifies
+  RSA-2048 verify at vault/legacy.py:14: verifies licenses issued before the migration; never signs
+  X25519 keygen at vault/seal.py:11: seals a note under the old algorithm to prove old notes still open
+  HPKE-X25519 encrypt at vault/seal.py:15: seals a note under the old algorithm to prove old notes still open
+  HPKE-X25519 decrypt at vault/seal.py:23: seals a note under the old algorithm to prove old notes still open
+
+AGILE: tests pass under 3 algorithm sets and 16 code path(s) changed algorithm.

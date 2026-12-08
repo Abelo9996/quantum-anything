@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantum-anything"
+version = "0.1.0"
+description = "Prove your code can change its public-key algorithms: run your tests under each algorithm set and watch what really runs."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Abel Yagubyan" }]
+keywords = ["post-quantum", "cryptography", "crypto-agility", "ml-kem", "ml-dsa", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Testing",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "cryptography>=48"]
+
+[project.scripts]
+quantum-anything = "quantum_anything.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantum_anything"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

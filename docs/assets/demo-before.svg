@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="973" height="665" viewBox="0 0 973 665" role="img" aria-label="examples/vault-before terminal output">
+<rect x="0.5" y="0.5" width="972" height="664" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M0.5 10.5a10 10 0 0 1 10-10h952a10 10 0 0 1 10 10v25.5H0.5z" fill="#161b22"/>
+<line x1="0.5" y1="36" x2="972.5" y2="36" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text x="486.5" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#6e7681">examples/vault-before</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+<text x="22" y="54" xml:space="preserve" style="white-space:pre"><tspan fill="#58a6ff" font-weight="600">$ </tspan><tspan fill="#e6edf3" font-weight="600">quantum-anything swap</tspan></text>
+<text x="22" y="92" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">command: python -m pytest -q</text>
+<text x="22" y="130" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">profile    tests  time  public-key algorithms that ran</text>
+<text x="22" y="149" xml:space="preserve" style="white-space:pre" fill="#6e7681">---------  -----  ----  --------------------------------------</text>
+<text x="22" y="168" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">classical  pass   0.5s  Ed25519, HPKE-X25519, RSA-2048, X25519</text>
+<text x="22" y="187" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">hybrid     pass   0.7s  Ed25519, HPKE-X25519, RSA-2048, X25519</text>
+<text x="22" y="206" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">high       pass   0.5s  Ed25519, HPKE-X25519, RSA-2048, X25519</text>
+<text x="22" y="244" xml:space="preserve" style="white-space:pre" fill="#d29922">Hard-wired: same quantum-vulnerable algorithm under every profile</text>
+<text x="22" y="263" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  algorithm    operation  where                function       calls  reached from</text>
+<text x="22" y="282" xml:space="preserve" style="white-space:pre" fill="#6e7681">  -----------  ---------  -------------------  -------------  -----  -------------------------------------------</text>
+<text x="22" y="301" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  RSA-2048     sign       vault/license.py:13  issue          3      tests/test_vault.py::test_license</text>
+<text x="22" y="320" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  RSA-2048     verify     vault/license.py:18  check          6      tests/test_vault.py::test_license</text>
+<text x="22" y="339" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  RSA-2048     keygen     vault/license.py:9   new_issuer     3      tests/test_vault.py::test_license</text>
+<text x="22" y="358" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  Ed25519      sign       vault/release.py:12  sign           3      tests/test_vault.py::test_release_signature</text>
+<text x="22" y="377" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  Ed25519      verify     vault/release.py:17  verify         6      tests/test_vault.py::test_release_signature</text>
+<text x="22" y="396" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  Ed25519      keygen     vault/release.py:8   new_signer     3      tests/test_vault.py::test_release_signature</text>
+<text x="22" y="415" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  X25519       keygen     vault/seal.py:11     new_recipient  3      tests/test_vault.py::test_note_round_trip</text>
+<text x="22" y="434" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  HPKE-X25519  encrypt    vault/seal.py:15     seal           3      tests/test_vault.py::test_note_round_trip</text>
+<text x="22" y="453" xml:space="preserve" style="white-space:pre" fill="#c9d1d9">  HPKE-X25519  decrypt    vault/seal.py:19     open_note      3      tests/test_vault.py::test_note_round_trip</text>
+<text x="22" y="491" xml:space="preserve" style="white-space:pre" fill="#f85149" font-weight="600">NOT AGILE</text>
+<text x="22" y="510" xml:space="preserve" style="white-space:pre" fill="#d29922">  - hybrid: expected HPKE-MLKEM768-X25519 but it never ran</text>
+<text x="22" y="529" xml:space="preserve" style="white-space:pre" fill="#d29922">  - hybrid: expected ML-DSA-65 but it never ran</text>
+<text x="22" y="548" xml:space="preserve" style="white-space:pre" fill="#d29922">  - hybrid: same algorithms as classical, so the switch did nothing</text>
+<text x="22" y="567" xml:space="preserve" style="white-space:pre" fill="#d29922">  - high: expected HPKE-MLKEM1024-P-384 but it never ran</text>
+<text x="22" y="586" xml:space="preserve" style="white-space:pre" fill="#d29922">  - high: expected ML-DSA-87 but it never ran</text>
+<text x="22" y="605" xml:space="preserve" style="white-space:pre" fill="#d29922">  - high: same algorithms as classical, so the switch did nothing</text>
+<text x="22" y="624" xml:space="preserve" style="white-space:pre" fill="#d29922">  - 9 code path(s) hard-wired to a quantum-vulnerable algorithm</text>
+</g></svg>
