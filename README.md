@@ -70,7 +70,7 @@ quantum-anything swap                   # the swap test
 | `scan [path]` | text inventory across 9 languages and common config files. Fast, and wrong in both directions, like every scanner. |
 | `trace -- <cmd>` | runs the command and lists the algorithms it really used, with file, line and call count. |
 | `swap` | runs the command under every profile and judges agility. Exit code 0 only for `AGILE`. |
-| `init` | writes a commented `quantum-anything.toml`. |
+| `init` | writes a commented `quantum-anything.toml` and detects the test runner. In a mixed-language repo, choose the command with `quantum-anything init -- npm test`. |
 
 `swap` flags: `--profile NAME` (repeatable), `--strict` (also fail on post-quantum paths that never changed), `--report FILE` (Markdown for a pull request), `--badge FILE` (an SVG badge for your README), `--json`, `--show-output`.
 

@@ -66,6 +66,23 @@ def test_init_writes_a_command_that_loads_back_unchanged(tmp_path):
     assert 'command = "pytest -q"' in (tmp_path / "quantum-anything.toml").read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize(("manifest", "python_config", "expected"), [
+    ('{"scripts":{"test":"node --test"}}', None, ["npm", "test"]),
+    ('{"scripts":{"test":"node --test"}}', "pyproject.toml", ["pytest", "-q"]),
+    ('{}', None, ["pytest", "-q"]),
+    ('{', None, ["pytest", "-q"]),
+])
+def test_init_selects_test_runner_with_a_tests_directory(tmp_path, manifest, python_config, expected):
+    from quantum_anything.cli import main
+
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "package.json").write_text(manifest, encoding="utf-8")
+    if python_config:
+        (tmp_path / python_config).touch()
+    assert main(["init", str(tmp_path)]) == 0
+    assert load(tmp_path).command == expected
+
+
 def test_a_cmd_launcher_is_resolved_on_windows(monkeypatch):
     import types
 

@@ -27,7 +27,18 @@ def _split_command(argv: list[str]) -> tuple[list[str], list[str]]:
 
 
 def _guess_command(root: Path) -> str:
-    if (root / "package.json").is_file() and not any((root / name).exists() for name in ("pyproject.toml", "setup.py", "tests")):
+    manifest = root / "package.json"
+    if not manifest.is_file() or any((root / name).exists() for name in ("pyproject.toml", "setup.py", "pytest.ini")):
+        return "pytest -q"
+    if not (root / "tests").exists():
+        return "npm test"
+    # Both languages use tests/. Look for an explicit npm test command.
+    try:
+        package = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return "pytest -q"
+    scripts = package.get("scripts") if isinstance(package, dict) else None
+    if isinstance(scripts, dict) and isinstance(scripts.get("test"), str) and scripts["test"].strip():
         return "npm test"
     return "pytest -q"
 
