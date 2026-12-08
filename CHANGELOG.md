@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- Node.js support. A probe for `node:crypto`, WebCrypto and TLS clients, loaded through `NODE_OPTIONS`. Works with CommonJS and ES modules, and reports the negotiated TLS key exchange group.
+- New example `examples/node-vault`: a Node.js app that passes the swap test under three algorithm sets.
+
 ## 0.2.0
 
 - Scoreboard: the test suites of 42 widely downloaded Python packages, traced on clean machines. 10 of 33 ran a post-quantum algorithm. See `SCOREBOARD.md` and the `scoreboard` workflow.

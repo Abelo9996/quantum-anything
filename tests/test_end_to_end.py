@@ -83,3 +83,50 @@ def test_badge_reflects_the_verdict(tmp_path):
     quantum_anything("swap", "--badge", str(bad), cwd=EXAMPLES / "vault-before")
     assert "3 algorithm sets" in good.read_text() and "#2ea44f" in good.read_text()
     assert "not yet" in bad.read_text() and "#d73a49" in bad.read_text()
+
+
+def _node_with_ml_kem() -> bool:
+    import shutil
+
+    node = shutil.which("node")
+    if not node:
+        return False
+    check = subprocess.run([node, "-e", "require('crypto').generateKeyPairSync('ml-kem-768')"], capture_output=True)
+    return check.returncode == 0
+
+
+needs_node = pytest.mark.skipif(not _node_with_ml_kem(), reason="needs a Node.js with ML-KEM (24.7 or newer)")
+
+
+@needs_node
+def test_node_app_passes_under_three_algorithm_sets():
+    done = quantum_anything("swap", "--json", cwd=EXAMPLES / "node-vault")
+    assert done.returncode == 0, done.stdout + done.stderr
+    data = json.loads(done.stdout)
+    assert data["agile"] is True
+    by_name = {profile["name"]: set(profile["algorithms"]) for profile in data["profiles"]}
+    assert "Ed25519" in by_name["classical"]
+    assert {"ML-KEM-768", "ML-DSA-65"} <= by_name["pq"]
+    assert {"ML-KEM-1024", "ML-DSA-87"} <= by_name["high"]
+    assert all(event["runtime"] == "node" for profile in data["profiles"] for event in profile["events"])
+    assert all(not event["where"].startswith("/") for profile in data["profiles"] for event in profile["events"])
+
+
+@needs_node
+def test_node_probe_survives_promisify_and_names_webcrypto(tmp_path):
+    (tmp_path / "app.mjs").write_text(
+        "import crypto from 'node:crypto';\n"
+        "import { promisify } from 'node:util';\n"
+        "const pair = await promisify(crypto.generateKeyPair)('ed25519');\n"
+        "crypto.sign(null, Buffer.from('m'), pair.privateKey);\n"
+        "const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);\n"
+        "await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.privateKey, new Uint8Array(3));\n"
+        "await crypto.subtle.digest('SHA-256', new Uint8Array(3));\n"
+    )
+    done = quantum_anything("trace", "--json", "--", "node", "app.mjs", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    seen = {(e["algorithm"], e["operation"], e["where"]) for e in json.loads(done.stdout)["events"]}
+    assert ("Ed25519", "keygen", "app.mjs:3") in seen
+    assert ("Ed25519", "sign", "app.mjs:4") in seen
+    assert ("ECDSA-P-256", "sign", "app.mjs:6") in seen
+    assert not any("SHA" in alg for alg, _, _ in seen)

@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "quantum-anything"
-version = "0.2.0"
+version = "0.3.0"
 description = "Prove your code can change its public-key algorithms: run your tests under each algorithm set and watch what really runs."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Abel Yagubyan" }]
-keywords = ["post-quantum", "cryptography", "crypto-agility", "ml-kem", "ml-dsa", "testing"]
+keywords = ["post-quantum", "cryptography", "crypto-agility", "ml-kem", "ml-dsa", "testing", "nodejs"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",

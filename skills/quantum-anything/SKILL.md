@@ -26,4 +26,4 @@ You write the migration. `quantum-anything swap` decides whether it worked. Do n
 
 ## What quantum-anything cannot see
 
-Code with no test, crypto in other processes, and libraries outside its support table (see README). Say so in your report instead of implying full coverage.
+Code with no test, crypto in other processes, and libraries outside its support table (see README). It traces Python and Node.js. Say so in your report instead of implying full coverage.

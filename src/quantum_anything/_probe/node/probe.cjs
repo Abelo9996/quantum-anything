@@ -1,0 +1,432 @@
+'use strict';
+// Runtime probe injected by quantum-anything into traced Node.js processes
+// (through NODE_OPTIONS=--require).
+//
+// It records which public-key algorithms a process really uses, and from which
+// line of code. It never records keys, messages, signatures or any other data.
+//
+// No dependencies. Covers node:crypto (including WebCrypto) and TLS clients.
+
+const DIR = process.env.QUANTUM_ANYTHING_TRACE_DIR;
+if (DIR && !globalThis.__quantumAnythingProbe) {
+  globalThis.__quantumAnythingProbe = true;
+  try {
+    install();
+  } catch (error) {
+    // The program under test must keep running even if the probe cannot start.
+  }
+}
+
+function install() {
+  const fs = require('fs');
+  const path = require('path');
+  const url = require('url');
+  const util = require('util');
+  const crypto = require('crypto');
+
+  let root = process.env.QUANTUM_ANYTHING_ROOT || process.cwd();
+  try {
+    root = fs.realpathSync(root);
+  } catch (error) {
+    /* keep as given */
+  }
+  let threadId = 0;
+  try {
+    threadId = require('worker_threads').threadId;
+  } catch (error) {
+    /* no worker support */
+  }
+  const FILE = path.join(DIR, `node-${process.pid}-${threadId}.jsonl`);
+  const HERE = __filename;
+  const NOT_APP = new Set(['node_modules', '.venv', 'venv', 'dist-packages', 'site-packages']);
+  const MAX_CHAIN = 16;
+
+  const counts = new Map();
+  const realPaths = new Map();
+  let busy = false;
+  let inside = 0;
+
+  // ---- recording --------------------------------------------------------
+
+  function describe(file) {
+    let hit = realPaths.get(file);
+    if (hit) return hit;
+    let real = file;
+    try {
+      real = fs.realpathSync(file);
+    } catch (error) {
+      /* keep */
+    }
+    let display = real;
+    let isApp = false;
+    if (real.startsWith(root + path.sep)) {
+      const parts = path.relative(root, real).split(path.sep);
+      display = parts.join('/');
+      isApp = !parts.some((part) => NOT_APP.has(part));
+    }
+    hit = [display, isApp];
+    realPaths.set(file, hit);
+    return hit;
+  }
+
+  const FRAME = /^\s*at (?:(.*?) \()?((?:file:\/\/)?[^()]+?):(\d+):\d+\)?$/;
+
+  function callers() {
+    const limit = Error.stackTraceLimit;
+    Error.stackTraceLimit = 80;
+    const stack = new Error().stack || '';
+    Error.stackTraceLimit = limit;
+    let site = null;
+    const chain = [];
+    for (const raw of stack.split('\n').slice(1)) {
+      const match = FRAME.exec(raw);
+      if (!match) continue;
+      let file = match[2];
+      if (file.startsWith('node:') || file.startsWith('internal/')) continue;
+      if (file.startsWith('file://')) {
+        try {
+          file = url.fileURLToPath(file);
+        } catch (error) {
+          continue;
+        }
+      }
+      if (file === HERE || !path.isAbsolute(file)) continue;
+      const [display, isApp] = describe(file);
+      const func = (match[1] || '<anonymous>').replace(/^async /, '').replace(/^Object\./, '');
+      const here = [`${display}:${match[3]}`, func];
+      if (!site) site = here;
+      if (isApp && chain.length < MAX_CHAIN) chain.push(here);
+    }
+    return [site, chain];
+  }
+
+  function write(lines) {
+    try {
+      fs.appendFileSync(FILE, lines.map((line) => JSON.stringify(line)).join('\n') + '\n');
+    } catch (error) {
+      /* tracing must never break the program */
+    }
+  }
+
+  function line(kind, row, n) {
+    return {
+      t: kind,
+      runtime: 'node',
+      pid: process.pid,
+      op: row.op,
+      alg: row.alg,
+      lib: row.lib,
+      site: row.site ? row.site[0] : null,
+      func: row.site ? row.site[1] : null,
+      app: row.chain.length ? row.chain[0][0] : null,
+      app_func: row.chain.length ? row.chain[0][1] : null,
+      chain: row.chain,
+      n,
+    };
+  }
+
+  function recordAt(op, alg, lib, site, chain) {
+    if (!alg) return;
+    const key = JSON.stringify([op, alg, lib, site, chain]);
+    const seen = counts.get(key);
+    if (seen) {
+      seen.n += 1;
+      return;
+    }
+    const row = { op, alg, lib, site, chain };
+    counts.set(key, { row, n: 1 });
+    write([line('event', row, 1)]);
+  }
+
+  // Only the outermost traced call is reported, so internals are not counted twice.
+  function record(op, alg, lib) {
+    if (busy || inside > 0 || !alg) return;
+    busy = true;
+    try {
+      const [site, chain] = callers();
+      recordAt(op, alg, lib || 'node:crypto', site, chain);
+    } catch (error) {
+      /* ignore */
+    } finally {
+      busy = false;
+    }
+  }
+
+  process.on('exit', () => {
+    const lines = [];
+    for (const { row, n } of counts.values()) lines.push(line('count', row, n));
+    if (lines.length) write(lines);
+  });
+
+  // ---- algorithm names --------------------------------------------------
+
+  const CURVES = {
+    prime256v1: 'P-256', secp256r1: 'P-256', 'P-256': 'P-256',
+    secp384r1: 'P-384', 'P-384': 'P-384',
+    secp521r1: 'P-521', 'P-521': 'P-521',
+  };
+
+  function curve(name) {
+    return CURVES[name] || name || '?';
+  }
+
+  function nameOf(type, details, op) {
+    type = String(type || '').toLowerCase();
+    details = details || {};
+    if (type === 'rsa' || type === 'rsa-pss') return `RSA-${details.modulusLength || '?'}`;
+    if (type === 'ec') {
+      const prefix = op === 'sign' || op === 'verify' ? 'ECDSA-' : op === 'exchange' ? 'ECDH-' : 'EC-';
+      return prefix + curve(details.namedCurve);
+    }
+    if (type === 'dh') return `DH-${details.primeLength || details.modulusLength || details.group || '?'}`;
+    if (type === 'dsa') return `DSA-${details.modulusLength || '?'}`;
+    if (type === 'ed25519') return 'Ed25519';
+    if (type === 'ed448') return 'Ed448';
+    if (type === 'x25519') return 'X25519';
+    if (type === 'x448') return 'X448';
+    let match = /^ml-(kem|dsa)-(\d+)$/.exec(type);
+    if (match) return `ML-${match[1].toUpperCase()}-${match[2]}`;
+    match = /^slh-dsa-(sha2|shake)-(.+)$/.exec(type);
+    if (match) return `SLH-DSA-${match[1].toUpperCase()}-${match[2]}`;
+    return type || null;
+  }
+
+  const SYMMETRIC = /^(aes|hmac|hkdf|pbkdf2|sha|chacha|argon|kmac|cshake)/i;
+
+  function subtleName(algorithm, key, op) {
+    const name = typeof algorithm === 'string' ? algorithm : (algorithm && algorithm.name) || '';
+    const details = Object.assign({}, key && key.algorithm, typeof algorithm === 'object' ? algorithm : null);
+    if (!name || SYMMETRIC.test(name)) return null;
+    if (/^RSA/i.test(name)) return `RSA-${details.modulusLength || '?'}`;
+    if (/^ECDSA$/i.test(name)) return (op === 'keygen' || op === 'load' ? 'EC-' : 'ECDSA-') + curve(details.namedCurve);
+    if (/^ECDH$/i.test(name)) return (op === 'keygen' || op === 'load' ? 'EC-' : 'ECDH-') + curve(details.namedCurve);
+    if (/^(Ed25519|Ed448|X25519|X448)$/i.test(name)) return name[0].toUpperCase() + name.slice(1).toLowerCase();
+    if (/^ML-(KEM|DSA)-\d+$/i.test(name)) return name.toUpperCase();
+    if (/^SLH-DSA/i.test(name)) return name.toUpperCase().replace(/-(\d+)([SF])$/, (all, bits, kind) => `-${bits}${kind.toLowerCase()}`);
+    return name;
+  }
+
+  const original = {
+    createPrivateKey: crypto.createPrivateKey,
+    createPublicKey: crypto.createPublicKey,
+  };
+
+  function isCryptoKey(value) {
+    return value && typeof value === 'object' && value.algorithm && typeof value.extractable === 'boolean';
+  }
+
+  function keyName(key, op) {
+    try {
+      let candidate = key;
+      if (isCryptoKey(candidate)) return subtleName(candidate.algorithm, candidate, op);
+      if (candidate && typeof candidate === 'object' && !(candidate instanceof crypto.KeyObject) && !ArrayBuffer.isView(candidate) && candidate.key !== undefined) {
+        candidate = candidate.key;
+        if (isCryptoKey(candidate)) return subtleName(candidate.algorithm, candidate, op);
+      }
+      if (!(candidate instanceof crypto.KeyObject)) {
+        inside += 1;
+        try {
+          try {
+            candidate = original.createPrivateKey(key);
+          } catch (error) {
+            candidate = original.createPublicKey(key);
+          }
+        } finally {
+          inside -= 1;
+        }
+      }
+      if (candidate.type === 'secret') return null;
+      return nameOf(candidate.asymmetricKeyType, candidate.asymmetricKeyDetails, op);
+    } catch (error) {
+      return 'unknown-key';
+    }
+  }
+
+  // ---- wrapping ---------------------------------------------------------
+
+  function wrap(target, name, before, after) {
+    const fn = target && target[name];
+    if (typeof fn !== 'function' || fn.__quantumAnything) return;
+    const wrapped = function (...args) {
+      if (before) {
+        try {
+          before.call(this, args);
+        } catch (error) {
+          /* ignore */
+        }
+      }
+      inside += 1;
+      let result;
+      try {
+        result = fn.apply(this, args);
+      } finally {
+        inside -= 1;
+      }
+      if (after) {
+        try {
+          after.call(this, result, args);
+        } catch (error) {
+          /* ignore */
+        }
+      }
+      return result;
+    };
+    Object.defineProperty(wrapped, 'name', { value: name });
+    Object.defineProperty(wrapped, 'length', { value: fn.length });
+    wrapped.__quantumAnything = true;
+    // Node marks some callbacks (generateKeyPair, for one) with internal symbols that tell
+    // util.promisify how to shape the result. Carry every symbol over, or promisify breaks.
+    for (const symbol of Object.getOwnPropertySymbols(fn)) {
+      try {
+        Object.defineProperty(wrapped, symbol, Object.getOwnPropertyDescriptor(fn, symbol));
+      } catch (error) {
+        /* ignore */
+      }
+    }
+    const custom = fn[util.promisify.custom];
+    if (custom) {
+      wrapped[util.promisify.custom] = function (...args) {
+        if (before) {
+          try {
+            before.call(this, args);
+          } catch (error) {
+            /* ignore */
+          }
+        }
+        return custom.apply(this, args);
+      };
+    }
+    try {
+      target[name] = wrapped;
+    } catch (error) {
+      try {
+        Object.defineProperty(target, name, { value: wrapped, configurable: true, writable: true });
+      } catch (inner) {
+        /* leave it alone */
+      }
+    }
+  }
+
+  // Key generation and loading
+  wrap(crypto, 'generateKeyPairSync', (args) => record('keygen', nameOf(args[0], args[1], 'keygen')));
+  wrap(crypto, 'generateKeyPair', (args) => record('keygen', nameOf(args[0], args[1], 'keygen')));
+  const loaded = (result) => {
+    if (result && result.type !== 'secret') record('load', nameOf(result.asymmetricKeyType, result.asymmetricKeyDetails, 'load'));
+  };
+  wrap(crypto, 'createPrivateKey', null, loaded);
+  wrap(crypto, 'createPublicKey', null, loaded);
+
+  // Signatures
+  wrap(crypto, 'sign', (args) => record('sign', keyName(args[2], 'sign')));
+  wrap(crypto, 'verify', (args) => record('verify', keyName(args[2], 'verify')));
+  if (crypto.Sign) wrap(crypto.Sign.prototype, 'sign', (args) => record('sign', keyName(args[0], 'sign')));
+  if (crypto.Verify) wrap(crypto.Verify.prototype, 'verify', (args) => record('verify', keyName(args[0], 'verify')));
+  wrap(crypto, 'privateEncrypt', (args) => record('sign', keyName(args[0], 'sign')));
+  wrap(crypto, 'publicDecrypt', (args) => record('verify', keyName(args[0], 'verify')));
+
+  // Encryption and key encapsulation
+  wrap(crypto, 'publicEncrypt', (args) => record('encrypt', keyName(args[0], 'encrypt')));
+  wrap(crypto, 'privateDecrypt', (args) => record('decrypt', keyName(args[0], 'decrypt')));
+  wrap(crypto, 'encapsulate', (args) => record('encapsulate', keyName(args[0], 'encapsulate')));
+  wrap(crypto, 'decapsulate', (args) => record('decapsulate', keyName(args[0], 'decapsulate')));
+
+  // Key exchange
+  wrap(crypto, 'diffieHellman', (args) => record('exchange', keyName(args[0] && args[0].privateKey, 'exchange')));
+  const curves = new WeakMap();
+  wrap(crypto, 'createECDH', null, (result, args) => {
+    if (result) curves.set(result, args[0]);
+  });
+  if (crypto.ECDH) {
+    wrap(crypto.ECDH.prototype, 'generateKeys', function () {
+      record('keygen', `EC-${curve(curves.get(this))}`);
+    });
+    wrap(crypto.ECDH.prototype, 'computeSecret', function () {
+      record('exchange', `ECDH-${curve(curves.get(this))}`);
+    });
+  }
+  for (const cls of [crypto.DiffieHellman, crypto.DiffieHellmanGroup]) {
+    if (!cls) continue;
+    wrap(cls.prototype, 'computeSecret', function () {
+      let bits = '?';
+      inside += 1;
+      try {
+        bits = this.getPrime().length * 8;
+      } catch (error) {
+        /* keep ? */
+      } finally {
+        inside -= 1;
+      }
+      record('exchange', `DH-${bits}`);
+    });
+  }
+
+  // WebCrypto
+  const subtle = crypto.webcrypto && crypto.webcrypto.subtle;
+  const proto = subtle && Object.getPrototypeOf(subtle);
+  if (proto) {
+    const lib = 'webcrypto';
+    wrap(proto, 'generateKey', (args) => record('keygen', subtleName(args[0], null, 'keygen'), lib));
+    wrap(proto, 'importKey', (args) => record('load', subtleName(args[2], null, 'load'), lib));
+    wrap(proto, 'sign', (args) => record('sign', subtleName(args[0], args[1], 'sign'), lib));
+    wrap(proto, 'verify', (args) => record('verify', subtleName(args[0], args[1], 'verify'), lib));
+    wrap(proto, 'deriveBits', (args) => record('exchange', subtleName(args[0], args[1], 'exchange'), lib));
+    wrap(proto, 'deriveKey', (args) => record('exchange', subtleName(args[0], args[1], 'exchange'), lib));
+    wrap(proto, 'encrypt', (args) => record('encrypt', subtleName(args[0], args[1], 'encrypt'), lib));
+    wrap(proto, 'decrypt', (args) => record('decrypt', subtleName(args[0], args[1], 'decrypt'), lib));
+    for (const name of ['encapsulateBits', 'encapsulateKey']) {
+      wrap(proto, name, (args) => record('encapsulate', subtleName(args[0], args[1], 'encapsulate'), lib));
+    }
+    for (const name of ['decapsulateBits', 'decapsulateKey']) {
+      wrap(proto, name, (args) => record('decapsulate', subtleName(args[0], args[1], 'decapsulate'), lib));
+    }
+  }
+
+  // TLS clients: the key exchange is known once the handshake is done, but the
+  // line to report is the one that opened the connection.
+  try {
+    const tls = require('tls');
+    const connect = tls.connect;
+    if (typeof connect === 'function' && !connect.__quantumAnything) {
+      const traced = function (...args) {
+        let where = null;
+        if (!busy && inside === 0) {
+          busy = true;
+          try {
+            where = callers();
+          } catch (error) {
+            /* ignore */
+          } finally {
+            busy = false;
+          }
+        }
+        const socket = connect.apply(this, args);
+        if (where && socket && typeof socket.once === 'function') {
+          socket.once('secureConnect', () => {
+            let info = null;
+            try {
+              info = socket.getEphemeralKeyInfo();
+            } catch (error) {
+              /* not available */
+            }
+            let group = 'group-unknown';
+            if (info && info.name) group = info.name;
+            else if (info && info.type === 'DH' && info.size) group = `DH-${info.size}`;
+            recordAt('tls-handshake', `TLS-${group}`, 'node:tls', where[0], where[1]);
+          });
+        }
+        return socket;
+      };
+      traced.__quantumAnything = true;
+      tls.connect = traced;
+    }
+  } catch (error) {
+    /* no tls */
+  }
+
+  // Make `import { sign } from 'node:crypto'` see the wrapped functions too.
+  try {
+    require('module').syncBuiltinESMExports();
+  } catch (error) {
+    /* older Node */
+  }
+}

@@ -1,0 +1,21 @@
+command = "node --test"
+
+[profiles.classical]
+env = { VAULT_CRYPTO = "classical" }
+expect = ["X25519", "Ed25519"]
+
+[profiles.pq]
+env = { VAULT_CRYPTO = "pq" }
+expect = ["ML-KEM-768", "ML-DSA-65"]
+forbid = ["Ed25519", "ECDSA-*", "RSA-*"]
+
+[profiles.high]
+env = { VAULT_CRYPTO = "high" }
+expect = ["ML-KEM-1024", "ML-DSA-87"]
+forbid = ["Ed25519", "ECDSA-*", "RSA-*"]
+
+# One test seals a note under the old algorithm on purpose, to prove it stays readable after a swap.
+[[allow]]
+via = "tests/vault.test.mjs::TestContext.oldNotesStillOpen"
+alg = "X25519"
+reason = "seals a note under the old algorithm to prove old notes still open"

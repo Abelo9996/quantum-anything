@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml"><img src="https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/python-3.11%2B-5eead4" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/traces-Python%20%C2%B7%20Node.js-5eead4" alt="Traces Python and Node.js">
   <img src="https://img.shields.io/badge/ML--KEM%20%C2%B7%20ML--DSA%20%C2%B7%20hybrid%20HPKE-traced-a78bfa" alt="ML-KEM, ML-DSA and hybrid HPKE are traced">
   <img src="https://img.shields.io/badge/agent%20skill-included-8ab8fb" alt="Agent skill included">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
@@ -22,7 +22,7 @@ After the fix, same command:
 
 <p align="center"><img src="docs/assets/demo-after.gif" alt="quantum-anything swap on the migrated app: AGILE under three algorithm sets" width="100%"></p>
 
-Both are real runs of the apps in [`examples/`](examples).
+Both are real runs of the apps in [`examples/`](examples). There is a Node.js app too: [`examples/node-vault`](examples/node-vault) passes under classical, ML-KEM-768 with ML-DSA-65, and ML-KEM-1024 with ML-DSA-87.
 
 ## Scoreboard: 10 of 33
 
@@ -38,13 +38,14 @@ Full table, commits and method: [`SCOREBOARD.md`](SCOREBOARD.md). It is not a se
 pip install git+https://github.com/Abelo9996/quantum-anything
 ```
 
-The command is `quantum-anything`. It needs Python 3.11 or newer and has no dependencies. The probe it attaches to your tests is standard library only and runs on your project's own Python (3.8+).
+The command is `quantum-anything`. It needs Python 3.11 or newer to run and has no dependencies. It traces **Python and Node.js** projects: the probes it attaches to your tests use only the standard library of each and run on your project's own Python (3.8+) or Node.js.
 
 ## Use
 
 ```sh
 quantum-anything scan .                 # where does the source mention public-key crypto
 quantum-anything trace -- pytest -q     # what really runs, by call site
+quantum-anything trace -- npm test      # same for a Node.js project
 quantum-anything init                   # write a starter quantum-anything.toml
 quantum-anything swap                   # the swap test
 ```
@@ -122,16 +123,22 @@ On PyJWT the traced run took 7.3 and 9.7 seconds against 6.9 untraced (two runs 
 |---|---|---|
 | Python 3.8+ | `cryptography` (tested with 51) | key generation and loading, sign, verify, exchange, encrypt, decrypt, ML-KEM encapsulate and decapsulate, HPKE, X.509 signing |
 | Python 3.8+ | `ssl` | completed TLS handshakes. The key exchange group is reported on Python versions that expose it, otherwise as `TLS-group-unknown`. |
+| Node.js | `node:crypto` | key generation and loading, one-shot and streaming sign and verify, `diffieHellman`, ECDH and DH objects, RSA encrypt and decrypt, ML-KEM `encapsulate` and `decapsulate`, ML-DSA and SLH-DSA |
+| Node.js | WebCrypto (`crypto.subtle`) | `generateKey`, `importKey`, `sign`, `verify`, `deriveBits`, `deriveKey`, RSA `encrypt` and `decrypt` |
+| Node.js | `node:tls` | client handshakes, with the negotiated key exchange group. A connection to a server that offers it shows up as `TLS-X25519MLKEM768`. |
 
-Anything built on `cryptography` is covered through it: PyJWT, Paramiko, AsyncSSH, Authlib, jwcrypto, josepy and others.
+Anything built on these is covered through them: PyJWT, Paramiko, AsyncSSH, Authlib and jwcrypto on the Python side, and on the Node.js side packages such as jsonwebtoken and jose, which call `node:crypto` or WebCrypto underneath. Both CommonJS and ES modules work.
 
-Not traced yet: PyNaCl, PyCryptodome, liboqs-python, code that calls OpenSSL directly (pyOpenSSL), Node.js, Go, Java. Crypto done by a separate process, such as an nginx in front of your app, is outside what a test run can show. `scan` covers those languages at the text level only.
+On the test suite of [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) (commit `b924272`, 511 tests passing, Node.js 26) the Node.js probe saw 157 public-key calls at 14 call sites, all RSA and elliptic curves. Calls made deep inside its `jwa` dependency are reported at jsonwebtoken's own `sign.js` and `verify.js`.
+
+Not traced yet: PyNaCl, PyCryptodome, liboqs-python, code that calls OpenSSL directly (pyOpenSSL), pure-JavaScript crypto libraries such as noble and node-forge, Go, Java. Crypto done by a separate process, such as an nginx in front of your app, is outside what a test run can show. `scan` covers those languages at the text level only.
 
 ## Limits
 
 - It sees what your tests exercise. A code path with no test is invisible to it.
 - It checks that algorithms change. It does not check that a construction is secure. Use the hybrids your crypto library ships and never build your own combiner.
 - Profiles switch through environment variables only.
+- Node.js TLS servers are not traced yet, only clients.
 
 ## Use with a coding agent
 
