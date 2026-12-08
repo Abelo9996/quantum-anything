@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -90,7 +91,7 @@ def read_events(trace_dir: Path) -> list[Event]:
     counts: dict[tuple, int] = {}
     for path in sorted(trace_dir.glob("*.jsonl")):
         seen_in_file: dict[tuple, int] = {}
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
@@ -125,6 +126,15 @@ def read_events(trace_dir: Path) -> list[Event]:
     return events
 
 
+def _launchable(command: list[str]) -> list[str]:
+    """On Windows, npm, npx, yarn and pnpm are .cmd files, which are only found when the full name is given."""
+    if os.name == "nt" and command:
+        found = shutil.which(command[0])
+        if found:
+            return [found, *command[1:]]
+    return command
+
+
 def run_traced(
     command: list[str],
     root: Path,
@@ -144,7 +154,7 @@ def run_traced(
     started = time.monotonic()
     with open(log_path, "wb") as log:
         try:
-            process = subprocess.Popen(command, cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            process = subprocess.Popen(_launchable(command), cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         except FileNotFoundError:
             log.write(f"quantum-anything: command not found: {command[0]}\n".encode())
             return Run(command=command, exit_code=127, seconds=0.0, log=log_path)

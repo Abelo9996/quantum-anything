@@ -44,3 +44,35 @@ def test_load_reads_profiles_in_order(tmp_path):
     assert [p.name for p in config.profiles] == ["classical", "hybrid"]
     assert config.profiles[1].expect == ["ML-KEM-*"]
     assert config.root == Path(tmp_path).resolve()
+
+
+def test_command_string_is_split_for_the_platform():
+    from quantum_anything.config import split_command
+
+    assert split_command("pytest -q 'tests/my suite'", windows=False) == ["pytest", "-q", "tests/my suite"]
+    # Windows paths keep their backslashes, quoted or not.
+    assert split_command(r"C:\Python313\python.exe -m pytest", windows=True) == [r"C:\Python313\python.exe", "-m", "pytest"]
+    assert split_command(r'"C:\Program Files\nodejs\npm.cmd" test', windows=True) == [r"C:\Program Files\nodejs\npm.cmd", "test"]
+
+
+def test_init_writes_a_command_that_loads_back_unchanged(tmp_path):
+    from quantum_anything.cli import main
+    from quantum_anything.config import load
+
+    command = [r"C:\Program Files\Python313\python.exe", "-m", "pytest", "-k", 'not "slow"']
+    assert main(["init", str(tmp_path), "--", *command]) == 0
+    assert load(tmp_path).command == command
+    assert main(["init", str(tmp_path), "--force", "--", "pytest", "-q"]) == 0
+    assert 'command = "pytest -q"' in (tmp_path / "quantum-anything.toml").read_text(encoding="utf-8")
+
+
+def test_a_cmd_launcher_is_resolved_on_windows(monkeypatch):
+    import types
+
+    from quantum_anything import trace
+
+    assert trace._launchable(["npm", "test"]) == ["npm", "test"] or trace.os.name == "nt"
+    monkeypatch.setattr(trace, "os", types.SimpleNamespace(name="nt"))
+    monkeypatch.setattr(trace.shutil, "which", lambda name: r"C:\Program Files\nodejs\npm.CMD" if name == "npm" else None)
+    assert trace._launchable(["npm", "test"]) == [r"C:\Program Files\nodejs\npm.CMD", "test"]
+    assert trace._launchable(["missing-tool", "x"]) == ["missing-tool", "x"]

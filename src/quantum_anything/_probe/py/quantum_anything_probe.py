@@ -149,7 +149,7 @@ def _write(*lines):
         return
     try:
         path = os.path.join(_TRACE_DIR, "py-%d.jsonl" % os.getpid())
-        with open(path, "a") as handle:
+        with open(path, "a", encoding="utf-8") as handle:
             for line in lines:
                 handle.write(json.dumps(line) + "\n")
     except Exception:

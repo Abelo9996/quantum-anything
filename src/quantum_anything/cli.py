@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 from . import __version__, report
-from .config import CONFIG_NAME, TEMPLATE, Config, ConfigError, load
+from .config import CONFIG_NAME, TEMPLATE, Config, ConfigError, load, toml_command
 from .scan import scan, scan_text
 from .swap import run_swap
 from .trace import run_traced
@@ -38,8 +38,8 @@ def cmd_init(args, command) -> int:
     if target.exists() and not args.force:
         print(f"{target} already exists. Use --force to overwrite.", file=sys.stderr)
         return EXIT_USAGE
-    chosen = " ".join(command) if command else _guess_command(root)
-    target.write_text(TEMPLATE.format(command=chosen.replace('"', '\\"')))
+    chosen = toml_command(command or _guess_command(root).split())
+    target.write_text(TEMPLATE.format(command=chosen), encoding="utf-8")
     print(f"Wrote {target}")
     print("Next: set the env of each profile to whatever switches algorithms in your app, then run `quantum-anything swap`.")
     return EXIT_OK
@@ -108,11 +108,11 @@ def cmd_swap(args, command) -> int:
     out_dir.mkdir(exist_ok=True)
     (out_dir / "last.json").write_text(json.dumps(report.swap_json(result), indent=2) + "\n")
     if args.report:
-        Path(args.report).write_text(report.swap_markdown(result))
+        Path(args.report).write_text(report.swap_markdown(result), encoding="utf-8")
     if args.badge:
         from .badge import badge
 
-        Path(args.badge).write_text(badge(result.agile, len(result.profiles)))
+        Path(args.badge).write_text(badge(result.agile, len(result.profiles)), encoding="utf-8")
     if args.json:
         print(json.dumps(report.swap_json(result), indent=2))
     else:
@@ -163,6 +163,10 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     own, command = _split_command(argv)
     args = build_parser().parse_args(own)
+    for stream in (sys.stdout, sys.stderr):
+        # A report can hold file names that a redirected Windows console cannot encode.
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     return args.func(args, command)
 
 

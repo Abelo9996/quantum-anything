@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import shlex
 import tomllib
 from dataclasses import dataclass, field
@@ -48,6 +50,22 @@ def _strings(value, where: str) -> list[str]:
     raise ConfigError(f"{where} must be a string or a list of strings")
 
 
+def split_command(command: str, windows: bool = os.name == "nt") -> list[str]:
+    """Split a command written as one string into a program and its arguments."""
+    if not windows:
+        return shlex.split(command)
+    # POSIX splitting eats the backslashes of a Windows path, so keep them and only strip the quotes.
+    parts = shlex.split(command, posix=False)
+    return [part[1:-1] if len(part) >= 2 and part[0] == part[-1] and part[0] in "\"'" else part for part in parts]
+
+
+def toml_command(parts: list[str]) -> str:
+    """The command as a TOML value: one string when that is unambiguous, a list otherwise."""
+    if parts and all(part and not any(ch.isspace() or ch in "\"'\\" for ch in part) for part in parts):
+        return json.dumps(" ".join(parts))
+    return "[" + ", ".join(json.dumps(part) for part in parts) + "]"
+
+
 def load(path: Path) -> Config:
     path = Path(path)
     if path.is_dir():
@@ -55,13 +73,13 @@ def load(path: Path) -> Config:
     if not path.is_file():
         raise ConfigError(f"no {CONFIG_NAME} found at {path}. Run `quantum-anything init` to create one.")
     try:
-        data = tomllib.loads(path.read_text())
-    except tomllib.TOMLDecodeError as error:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
         raise ConfigError(f"{path}: {error}") from error
 
     command = data.get("command")
     if isinstance(command, str):
-        command = shlex.split(command)
+        command = split_command(command)
     elif command is None:
         command = []
     elif not (isinstance(command, list) and all(isinstance(part, str) for part in command)):
@@ -117,7 +135,7 @@ TEMPLATE = """\
 # algorithms your code really uses. A profile is a set of environment variables
 # that tells your app which algorithms to pick.
 
-command = "{command}"
+command = {command}
 
 # The first profile is the baseline: what you run today.
 [profiles.classical]
