@@ -79,7 +79,8 @@ def probe_env(base: dict[str, str], trace_dir: Path, root: Path) -> dict[str, st
     node_probe = PROBE_DIR / "node" / "probe.cjs"
     if node_probe.is_file():
         flag = "--require " + json.dumps(str(node_probe))
-        env["NODE_OPTIONS"] = (env.get("NODE_OPTIONS", "") + " " + flag).strip()
+        # First, so the probe is in place before any --require the project sets itself.
+        env["NODE_OPTIONS"] = (flag + " " + env.get("NODE_OPTIONS", "")).strip()
     return env
 
 
@@ -147,6 +148,9 @@ def run_traced(
         except FileNotFoundError:
             log.write(f"quantum-anything: command not found: {command[0]}\n".encode())
             return Run(command=command, exit_code=127, seconds=0.0, log=log_path)
+        except OSError as error:  # not executable, for example
+            log.write(f"quantum-anything: cannot run {command[0]}: {error}\n".encode())
+            return Run(command=command, exit_code=126, seconds=0.0, log=log_path)
         assert process.stdout is not None
         for chunk in iter(lambda: process.stdout.read(8192), b""):
             log.write(chunk)

@@ -115,3 +115,26 @@ def test_expect_and_forbid():
     assert hybrid.missing == ["ML-KEM-*"]
     assert [e.alg for e in hybrid.forbidden] == ["RSA-2048"]
     assert not result.agile
+
+
+def test_a_third_profile_that_repeats_the_second_fails():
+    cfg = config(Profile("classical"), Profile("hybrid"), Profile("high"))
+    rsa = [ev("sign", "RSA-2048", "app/sign.py:9")]
+    ed = [ev("sign", "Ed25519", "app/sign.py:9")]
+    result = judge(cfg, [run(rsa), run(ed), run(ed)])
+    assert not result.agile
+    assert result.profiles[2].same_as == "hybrid"
+    assert any("high: same algorithms as hybrid" in reason for reason in result.reasons())
+
+
+def test_unknown_algorithms_are_not_counted_as_changed_paths():
+    cfg = config(Profile("classical"), Profile("hybrid"))
+    tls = ev("tls-handshake", "TLS-group-unknown", "app/net.py:3")
+    result = judge(cfg, [run([ev("sign", "Ed25519", "app/sign.py:9"), tls]), run([ev("sign", "ML-DSA-65", "app/sign.py:9"), tls])])
+    assert result.agile and result.swapped_paths == 1
+
+
+def test_a_command_that_cannot_start_says_so_first():
+    cfg = config(Profile("classical"), Profile("hybrid"))
+    result = judge(cfg, [run([], exit_code=127), run([], exit_code=127)])
+    assert "exited with code 127" in result.reasons()[0]

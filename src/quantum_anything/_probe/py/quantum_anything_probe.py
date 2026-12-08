@@ -113,9 +113,12 @@ def record(op, alg, lib):
         key = (op, alg, lib, site, chain)
         with _lock:
             seen = _counts.get(key)
-            _counts[key] = (seen or 0) + 1
+            total = _counts[key] = (seen or 0) + 1
         if seen is None:
             _write(_line("event", key, 1))
+        elif total & (total - 1) == 0:
+            # Forked children and killed processes skip the exit hook. Checkpoint at 2, 4, 8, ... calls.
+            _write(_line("count", key, total))
     except Exception:
         pass
     finally:
@@ -246,6 +249,25 @@ def _wrap_key_method(cls, attr, op):
     setattr(cls, attr, traced)
 
 
+def _wrap_result_method(cls, attr, op):
+    original = getattr(cls, attr)
+    if getattr(original, "__quantum_anything__", False):
+        return
+
+    def traced(self, *args, **kwargs):
+        with _inside:
+            result = original(self, *args, **kwargs)
+        try:
+            record(op, alg_of(result, op), "cryptography")
+        except Exception:
+            pass
+        return result
+
+    traced.__name__ = attr
+    traced.__quantum_anything__ = True
+    setattr(cls, attr, traced)
+
+
 def _wrap_factory(module, attr, op):
     original = getattr(module, attr)
 
@@ -272,13 +294,15 @@ def _wrap_hpke(suite_cls):
         if original is None or getattr(original, "__quantum_anything__", False):
             continue
 
-        def traced(self, data, key, *args, _original=original, _op=op, **kwargs):
+        def traced(self, *args, _original=original, _op=op, **kwargs):
             try:
-                record(_op, _hpke_alg(key), "cryptography")
+                key = args[1] if len(args) > 1 else kwargs.get("public_key", kwargs.get("private_key"))
+                if key is not None:
+                    record(_op, _hpke_alg(key), "cryptography")
             except Exception:
                 pass
             with _inside:
-                return _original(self, data, key, *args, **kwargs)
+                return _original(self, *args, **kwargs)
 
         traced.__name__ = attr
         traced.__quantum_anything__ = True
@@ -324,6 +348,12 @@ def patch_cryptography(rust):
             if isinstance(value, type):
                 if attr == "Suite" and sub_name == "hpke":
                     _wrap_hpke(value)
+                elif attr.endswith("Parameters") and hasattr(value, "generate_private_key"):
+                    # DH and DSA keys are made from a parameters object, not a module function.
+                    try:
+                        _wrap_result_method(value, "generate_private_key", "keygen")
+                    except (TypeError, AttributeError):
+                        pass
                 elif attr.endswith(("PrivateKey", "PublicKey")):
                     for method, op in _KEY_METHODS.items():
                         current = getattr(value, method, None)

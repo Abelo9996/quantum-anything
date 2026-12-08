@@ -154,3 +154,41 @@ def test_pynacl_boxes_and_signatures_are_traced(tmp_path):
     assert ("X25519", "decrypt", "app.py:7", "pynacl") in seen
     assert ("Ed25519", "sign", "app.py:9", "pynacl") in seen
     assert ("Ed25519", "verify", "app.py:9", "pynacl") in seen
+
+
+def test_hpke_called_with_keyword_arguments_still_works_when_traced(tmp_path):
+    (tmp_path / "app.py").write_text(
+        "from cryptography.hazmat.primitives import hpke\n"
+        "from cryptography.hazmat.primitives.asymmetric import x25519\n"
+        "key = x25519.X25519PrivateKey.generate()\n"
+        "suite = hpke.Suite(hpke.KEM.X25519, hpke.KDF.HKDF_SHA256, hpke.AEAD.AES_128_GCM)\n"
+        "blob = suite.encrypt(plaintext=b'pt', public_key=key.public_key())\n"
+        "assert suite.decrypt(ciphertext=blob, private_key=key) == b'pt'\n"
+    )
+    done = quantum_anything("trace", "--json", "--", sys.executable, "app.py", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    seen = {(e["algorithm"], e["operation"]) for e in json.loads(done.stdout)["events"]}
+    assert ("HPKE-X25519", "encrypt") in seen and ("HPKE-X25519", "decrypt") in seen
+
+
+@needs_node
+def test_node_calls_that_throw_are_not_reported(tmp_path):
+    (tmp_path / "app.js").write_text(
+        "const crypto = require('crypto');\n"
+        "try { crypto.generateKeyPairSync('ml-dsa-99'); }\n"
+        "catch (e) { crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }); }\n"
+    )
+    done = quantum_anything("trace", "--json", "--", "node", "app.js", cwd=tmp_path)
+    algs = {e["algorithm"] for e in json.loads(done.stdout)["events"]}
+    assert algs == {"RSA-2048"}
+
+
+@needs_node
+def test_node_call_sites_in_paths_with_parentheses(tmp_path):
+    folder = tmp_path / "app" / "(auth)"
+    folder.mkdir(parents=True)
+    (folder / "login.js").write_text("const crypto = require('crypto');\nmodule.exports = () => crypto.generateKeyPairSync('ed25519');\n")
+    (tmp_path / "main.js").write_text("require('./app/(auth)/login.js')();\n")
+    done = quantum_anything("trace", "--json", "--", "node", "main.js", cwd=tmp_path)
+    (event,) = json.loads(done.stdout)["events"]
+    assert event["where"] == "app/(auth)/login.js:2"

@@ -5,6 +5,18 @@
 - PyNaCl is traced: boxes and sealed boxes (X25519), signing and verifying (Ed25519).
 - Confirmed on Python 3.15 that TLS handshakes report their key exchange group.
 
+Fixes from an independent review, each with a regression test:
+
+- A profile is now compared with every earlier profile. A third profile that repeated the second used to pass.
+- The Node.js probe reports an operation only after the call returned. A call that threw (an unsupported algorithm, for example) used to be counted.
+- Node.js TLS handshakes on named curves such as `prime256v1` are classed as quantum-vulnerable instead of unknown.
+- The Python probe no longer breaks HPKE calls that pass their arguments by keyword.
+- Node.js call sites in paths that contain parentheses are attributed correctly.
+- Call counts survive forked children, workers and killed processes.
+- DH and DSA key generation in Python, WebCrypto key wrapping and X.509 certificate verification in Node.js are traced.
+- A project's own `NODE_OPTIONS`, a stubbed `fs` or a replaced `Error.prepareStackTrace` no longer blind the Node.js probe.
+- Clearer errors for a command that cannot start and for a malformed `allow` entry. The scan no longer flags every use of the word `Groups`.
+
 ## 0.3.0
 
 - Node.js support. A probe for `node:crypto`, WebCrypto and TLS clients, loaded through `NODE_OPTIONS`. Works with CommonJS and ES modules, and reports the negotiated TLS key exchange group.

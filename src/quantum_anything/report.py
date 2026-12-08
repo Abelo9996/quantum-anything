@@ -224,6 +224,7 @@ def swap_json(result: SwapResult) -> dict:
                 "missing": item.missing,
                 "forbidden": [_event_json(event) for event in item.forbidden],
                 "same_as_baseline": item.same_as_baseline,
+                "same_as": item.same_as,
                 "events": [_event_json(event) for event in item.run.events],
                 "log": str(item.run.log) if item.run.log else None,
             }

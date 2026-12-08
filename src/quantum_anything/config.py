@@ -87,7 +87,10 @@ def load(path: Path) -> Config:
         )
 
     allow = []
-    for index, entry in enumerate(data.get("allow") or []):
+    raw_allow = data.get("allow") or []
+    if not isinstance(raw_allow, list):
+        raise ConfigError("`allow` must be written as [[allow]] tables")
+    for index, entry in enumerate(raw_allow):
         if not isinstance(entry, dict):
             raise ConfigError(f"allow entry {index + 1} must be a table")
         reason = str(entry.get("reason") or "").strip()

@@ -39,3 +39,13 @@ def test_quantum_vulnerable_and_post_quantum_are_opposites_for_known_names():
     assert a.quantum_vulnerable("RSA-3072") and not a.post_quantum("RSA-3072")
     assert a.post_quantum("ML-DSA-87") and not a.quantum_vulnerable("ML-DSA-87")
     assert a.post_quantum("TLS-X25519MLKEM768")
+
+
+@pytest.mark.parametrize("alg", ["TLS-P-256", "TLS-prime256v1", "P256", "brainpoolP256r1", "curve25519", "ES256K", "ECDSA-secp256k1", "RSA-PSS", "Ed448", "X448"])
+def test_more_classical_spellings(alg):
+    assert a.family(alg) == a.CLASSICAL
+
+
+@pytest.mark.parametrize("alg, family", [("ML_KEM_768", a.LATTICE), ("FN-DSA-512", a.LATTICE), ("SLH-DSA-SHAKE-256f", a.HASH), ("SecP384r1MLKEM1024", a.HYBRID), ("curveSM2MLKEM768", a.HYBRID)])
+def test_more_post_quantum_spellings(alg, family):
+    assert a.family(alg) == family

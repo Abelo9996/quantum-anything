@@ -19,6 +19,8 @@ if (DIR && !globalThis.__quantumAnythingProbe) {
 
 function install() {
   const fs = require('fs');
+  const appendFileSync = fs.appendFileSync.bind(fs); // tests may stub fs later
+  const realpathSync = fs.realpathSync.bind(fs);
   const path = require('path');
   const url = require('url');
   const util = require('util');
@@ -53,7 +55,7 @@ function install() {
     if (hit) return hit;
     let real = file;
     try {
-      real = fs.realpathSync(file);
+      real = realpathSync(file);
     } catch (error) {
       /* keep */
     }
@@ -69,13 +71,20 @@ function install() {
     return hit;
   }
 
-  const FRAME = /^\s*at (?:(.*?) \()?((?:file:\/\/)?[^()]+?):(\d+):\d+\)?$/;
+  const FRAME = /^\s*at (?:(.*?) \()?((?:file:\/\/)?.+?):(\d+):\d+\)?$/;
 
   function callers() {
     const limit = Error.stackTraceLimit;
+    const prepare = Error.prepareStackTrace;
     Error.stackTraceLimit = 80;
-    const stack = new Error().stack || '';
-    Error.stackTraceLimit = limit;
+    Error.prepareStackTrace = undefined; // the program may have replaced it
+    let stack = '';
+    try {
+      stack = String(new Error().stack || '');
+    } finally {
+      Error.stackTraceLimit = limit;
+      Error.prepareStackTrace = prepare;
+    }
     let site = null;
     const chain = [];
     for (const raw of stack.split('\n').slice(1)) {
@@ -102,7 +111,7 @@ function install() {
 
   function write(lines) {
     try {
-      fs.appendFileSync(FILE, lines.map((line) => JSON.stringify(line)).join('\n') + '\n');
+      appendFileSync(FILE, lines.map((line) => JSON.stringify(line)).join('\n') + '\n');
     } catch (error) {
       /* tracing must never break the program */
     }
@@ -131,6 +140,8 @@ function install() {
     const seen = counts.get(key);
     if (seen) {
       seen.n += 1;
+      // Workers and killed processes skip the exit hook. Checkpoint at 2, 4, 8, ... calls.
+      if ((seen.n & (seen.n - 1)) === 0) write([line('count', seen.row, seen.n)]);
       return;
     }
     const row = { op, alg, lib, site, chain };
@@ -244,13 +255,18 @@ function install() {
 
   // ---- wrapping ---------------------------------------------------------
 
+  const plan = (op, alg, lib) => (alg ? [op, alg, lib] : null);
+
   function wrap(target, name, before, after) {
     const fn = target && target[name];
     if (typeof fn !== 'function' || fn.__quantumAnything) return;
     const wrapped = function (...args) {
+      // Name the operation first, but report it only once the call has returned.
+      // A call that throws (an unsupported algorithm, say) never happened.
+      let planned = null;
       if (before) {
         try {
-          before.call(this, args);
+          planned = before.call(this, args);
         } catch (error) {
           /* ignore */
         }
@@ -262,6 +278,7 @@ function install() {
       } finally {
         inside -= 1;
       }
+      if (planned) record(planned[0], planned[1], planned[2]);
       if (after) {
         try {
           after.call(this, result, args);
@@ -286,14 +303,17 @@ function install() {
     const custom = fn[util.promisify.custom];
     if (custom) {
       wrapped[util.promisify.custom] = function (...args) {
+        let planned = null;
         if (before) {
           try {
-            before.call(this, args);
+            planned = before.call(this, args);
           } catch (error) {
             /* ignore */
           }
         }
-        return custom.apply(this, args);
+        const result = custom.apply(this, args);
+        if (planned) record(planned[0], planned[1], planned[2]);
+        return result;
       };
     }
     try {
@@ -308,8 +328,8 @@ function install() {
   }
 
   // Key generation and loading
-  wrap(crypto, 'generateKeyPairSync', (args) => record('keygen', nameOf(args[0], args[1], 'keygen')));
-  wrap(crypto, 'generateKeyPair', (args) => record('keygen', nameOf(args[0], args[1], 'keygen')));
+  wrap(crypto, 'generateKeyPairSync', (args) => plan('keygen', nameOf(args[0], args[1], 'keygen')));
+  wrap(crypto, 'generateKeyPair', (args) => plan('keygen', nameOf(args[0], args[1], 'keygen')));
   const loaded = (result) => {
     if (result && result.type !== 'secret') record('load', nameOf(result.asymmetricKeyType, result.asymmetricKeyDetails, 'load'));
   };
@@ -317,31 +337,31 @@ function install() {
   wrap(crypto, 'createPublicKey', null, loaded);
 
   // Signatures
-  wrap(crypto, 'sign', (args) => record('sign', keyName(args[2], 'sign')));
-  wrap(crypto, 'verify', (args) => record('verify', keyName(args[2], 'verify')));
-  if (crypto.Sign) wrap(crypto.Sign.prototype, 'sign', (args) => record('sign', keyName(args[0], 'sign')));
-  if (crypto.Verify) wrap(crypto.Verify.prototype, 'verify', (args) => record('verify', keyName(args[0], 'verify')));
-  wrap(crypto, 'privateEncrypt', (args) => record('sign', keyName(args[0], 'sign')));
-  wrap(crypto, 'publicDecrypt', (args) => record('verify', keyName(args[0], 'verify')));
+  wrap(crypto, 'sign', (args) => plan('sign', keyName(args[2], 'sign')));
+  wrap(crypto, 'verify', (args) => plan('verify', keyName(args[2], 'verify')));
+  if (crypto.Sign) wrap(crypto.Sign.prototype, 'sign', (args) => plan('sign', keyName(args[0], 'sign')));
+  if (crypto.Verify) wrap(crypto.Verify.prototype, 'verify', (args) => plan('verify', keyName(args[0], 'verify')));
+  wrap(crypto, 'privateEncrypt', (args) => plan('sign', keyName(args[0], 'sign')));
+  wrap(crypto, 'publicDecrypt', (args) => plan('verify', keyName(args[0], 'verify')));
 
   // Encryption and key encapsulation
-  wrap(crypto, 'publicEncrypt', (args) => record('encrypt', keyName(args[0], 'encrypt')));
-  wrap(crypto, 'privateDecrypt', (args) => record('decrypt', keyName(args[0], 'decrypt')));
-  wrap(crypto, 'encapsulate', (args) => record('encapsulate', keyName(args[0], 'encapsulate')));
-  wrap(crypto, 'decapsulate', (args) => record('decapsulate', keyName(args[0], 'decapsulate')));
+  wrap(crypto, 'publicEncrypt', (args) => plan('encrypt', keyName(args[0], 'encrypt')));
+  wrap(crypto, 'privateDecrypt', (args) => plan('decrypt', keyName(args[0], 'decrypt')));
+  wrap(crypto, 'encapsulate', (args) => plan('encapsulate', keyName(args[0], 'encapsulate')));
+  wrap(crypto, 'decapsulate', (args) => plan('decapsulate', keyName(args[0], 'decapsulate')));
 
   // Key exchange
-  wrap(crypto, 'diffieHellman', (args) => record('exchange', keyName(args[0] && args[0].privateKey, 'exchange')));
+  wrap(crypto, 'diffieHellman', (args) => plan('exchange', keyName(args[0] && args[0].privateKey, 'exchange')));
   const curves = new WeakMap();
   wrap(crypto, 'createECDH', null, (result, args) => {
     if (result) curves.set(result, args[0]);
   });
   if (crypto.ECDH) {
     wrap(crypto.ECDH.prototype, 'generateKeys', function () {
-      record('keygen', `EC-${curve(curves.get(this))}`);
+      return plan('keygen', `EC-${curve(curves.get(this))}`);
     });
     wrap(crypto.ECDH.prototype, 'computeSecret', function () {
-      record('exchange', `ECDH-${curve(curves.get(this))}`);
+      return plan('exchange', `ECDH-${curve(curves.get(this))}`);
     });
   }
   for (const cls of [crypto.DiffieHellman, crypto.DiffieHellmanGroup]) {
@@ -356,8 +376,12 @@ function install() {
       } finally {
         inside -= 1;
       }
-      record('exchange', `DH-${bits}`);
+      return plan('exchange', `DH-${bits}`);
     });
+  }
+
+  if (crypto.X509Certificate) {
+    wrap(crypto.X509Certificate.prototype, 'verify', (args) => plan('verify', keyName(args[0], 'verify')));
   }
 
   // WebCrypto
@@ -365,19 +389,21 @@ function install() {
   const proto = subtle && Object.getPrototypeOf(subtle);
   if (proto) {
     const lib = 'webcrypto';
-    wrap(proto, 'generateKey', (args) => record('keygen', subtleName(args[0], null, 'keygen'), lib));
-    wrap(proto, 'importKey', (args) => record('load', subtleName(args[2], null, 'load'), lib));
-    wrap(proto, 'sign', (args) => record('sign', subtleName(args[0], args[1], 'sign'), lib));
-    wrap(proto, 'verify', (args) => record('verify', subtleName(args[0], args[1], 'verify'), lib));
-    wrap(proto, 'deriveBits', (args) => record('exchange', subtleName(args[0], args[1], 'exchange'), lib));
-    wrap(proto, 'deriveKey', (args) => record('exchange', subtleName(args[0], args[1], 'exchange'), lib));
-    wrap(proto, 'encrypt', (args) => record('encrypt', subtleName(args[0], args[1], 'encrypt'), lib));
-    wrap(proto, 'decrypt', (args) => record('decrypt', subtleName(args[0], args[1], 'decrypt'), lib));
+    wrap(proto, 'generateKey', (args) => plan('keygen', subtleName(args[0], null, 'keygen'), lib));
+    wrap(proto, 'importKey', (args) => plan('load', subtleName(args[2], null, 'load'), lib));
+    wrap(proto, 'sign', (args) => plan('sign', subtleName(args[0], args[1], 'sign'), lib));
+    wrap(proto, 'verify', (args) => plan('verify', subtleName(args[0], args[1], 'verify'), lib));
+    wrap(proto, 'deriveBits', (args) => plan('exchange', subtleName(args[0], args[1], 'exchange'), lib));
+    wrap(proto, 'deriveKey', (args) => plan('exchange', subtleName(args[0], args[1], 'exchange'), lib));
+    wrap(proto, 'encrypt', (args) => plan('encrypt', subtleName(args[0], args[1], 'encrypt'), lib));
+    wrap(proto, 'decrypt', (args) => plan('decrypt', subtleName(args[0], args[1], 'decrypt'), lib));
+    wrap(proto, 'wrapKey', (args) => plan('encrypt', subtleName(args[3], args[2], 'encrypt'), lib));
+    wrap(proto, 'unwrapKey', (args) => plan('decrypt', subtleName(args[3], args[2], 'decrypt'), lib));
     for (const name of ['encapsulateBits', 'encapsulateKey']) {
-      wrap(proto, name, (args) => record('encapsulate', subtleName(args[0], args[1], 'encapsulate'), lib));
+      wrap(proto, name, (args) => plan('encapsulate', subtleName(args[0], args[1], 'encapsulate'), lib));
     }
     for (const name of ['decapsulateBits', 'decapsulateKey']) {
-      wrap(proto, name, (args) => record('decapsulate', subtleName(args[0], args[1], 'decapsulate'), lib));
+      wrap(proto, name, (args) => plan('decapsulate', subtleName(args[0], args[1], 'decapsulate'), lib));
     }
   }
 
@@ -409,7 +435,7 @@ function install() {
               /* not available */
             }
             let group = 'group-unknown';
-            if (info && info.name) group = info.name;
+            if (info && info.name) group = curve(info.name);
             else if (info && info.type === 'DH' && info.size) group = `DH-${info.size}`;
             recordAt('tls-handshake', `TLS-${group}`, 'node:tls', where[0], where[1]);
           });

@@ -27,7 +27,11 @@ class ProfileResult:
     run: Run
     missing: list[str] = field(default_factory=list)
     forbidden: list[Event] = field(default_factory=list)
-    same_as_baseline: bool = False
+    same_as: str = ""  # name of an earlier profile that ran exactly the same algorithms
+
+    @property
+    def same_as_baseline(self) -> bool:
+        return bool(self.same_as)
 
     @property
     def tests_pass(self) -> bool:
@@ -99,8 +103,13 @@ class SwapResult:
     @property
     def swapped_paths(self) -> int:
         """Code paths whose algorithms differed between profiles."""
-        seen = {(event.path_key, event.op) for item in self.profiles for event in item.run.events}
-        return len(seen) - len({(p.path, p.op) for p in self.pinned})
+        seen = {
+            (event.path_key, event.op)
+            for item in self.profiles
+            for event in item.run.events
+            if algorithms.family(event.alg) != algorithms.UNKNOWN
+        }
+        return len(seen - {(p.path, p.op) for p in self.pinned})
 
     @property
     def no_evidence(self) -> bool:
@@ -119,6 +128,9 @@ class SwapResult:
     def reasons(self) -> list[str]:
         out = []
         if self.no_evidence:
+            for result in self.profiles:
+                if not result.tests_pass:
+                    out.append(f"{result.profile.name}: the command exited with code {result.run.exit_code}")
             out.append(
                 "no public-key operations were observed in any run, so there is nothing to judge. "
                 "Check that the command exercises your crypto code and that the runtime is supported."
@@ -135,8 +147,8 @@ class SwapResult:
             if result.forbidden:
                 algs = ", ".join(sorted({event.alg for event in result.forbidden}))
                 out.append(f"{name}: forbidden algorithms ran: {algs}")
-            if result.same_as_baseline:
-                out.append(f"{name}: same algorithms as {self.profiles[0].profile.name}, so the switch did nothing")
+            if result.same_as:
+                out.append(f"{name}: same algorithms as {result.same_as}, so the switch did nothing")
         if self.hard_wired:
             out.append(f"{len(merge(self.hard_wired))} code path(s) hard-wired to a quantum-vulnerable algorithm")
         if self.strict and self.never_swapped:
@@ -169,9 +181,13 @@ def judge(config: Config, runs: list[Run], strict: bool = False) -> SwapResult:
             and not _allowed(event, config.allow)
         ]
 
-    baseline = results[0]
-    for result in results[1:]:
-        result.same_as_baseline = bool(baseline.run.events) and result.run.algorithms == baseline.run.algorithms
+    # Every profile has to differ from every earlier one. Comparing with the first only
+    # would let a third profile that changes nothing ride on the second.
+    for index, result in enumerate(results):
+        for earlier in results[:index]:
+            if earlier.run.events and result.run.algorithms == earlier.run.algorithms:
+                result.same_as = earlier.profile.name
+                break
 
     # A code path is pinned when it ran exactly the same algorithms under every
     # profile. A path is the chain of the project's own frames that led to the

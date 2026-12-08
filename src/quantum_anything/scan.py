@@ -93,7 +93,7 @@ RULES = [
     _rule("Ed25519", r"sodium_crypto_sign\w*\(", PHP),
     # Tokens and settings, any language
     _rule("JWT RS/PS/ES", r"['\"](RS|PS|ES)(256|384|512)['\"]", ANY),
-    _rule("TLS classical-only groups", r"\b(ssl_ecdh_curve|Groups|Curves|ecdhCurve|CurvePreferences)\b(?!.*(?i:mlkem|kyber))", CONF + GO + JS),
+    _rule("TLS classical-only groups", r"\b(ssl_ecdh_curve|ecdhCurve|CurvePreferences)\b(?!.*(?i:mlkem|kyber))|^\s*(Groups|Curves)\s*=(?!.*(?i:mlkem|kyber))", CONF + GO + JS),
     _rule("SSH classical-only kex", r"(?i)^\s*KexAlgorithms\s+(?!.*(mlkem|sntrup))", CONF),
     _rule("private key file", r"-----BEGIN (RSA |EC |DSA )?PRIVATE KEY-----", ANY),
     # Already post-quantum
