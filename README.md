@@ -94,14 +94,20 @@ If the probe sees no public-key operations at all, that is a failure, never a pa
 
 ## Tried on real code
 
-`quantum-anything trace` on the test suites of four widely used projects, each at the commit shown, with cryptography 51.0.1 on Python 3.13:
+`quantum-anything trace` on the test suites of eight widely used Python projects, each at the commit shown, with cryptography 51.0.1 on Python 3.13:
 
-| project | tests run | public-key calls | call sites | post-quantum |
+| project | tests run | public-key calls | call sites | post-quantum calls |
 |---|---|---|---|---|
-| [PyJWT](https://github.com/jpadilla/pyjwt) `0d231bf` | whole suite, 473 pass | 191 | 30 | none |
+| [Paramiko](https://github.com/paramiko/paramiko) `e930732` | whole suite, 553 pass | 2,743 | 33 | 749 (ML-KEM-768) |
+| [jwcrypto](https://github.com/latchset/jwcrypto) `e3a89d5` | whole suite, 185 pass | 322 | 32 | 114 (ML-DSA-44, 65, 87) |
+| [securesystemslib](https://github.com/secure-systems-lab/securesystemslib) `5643e08` | whole suite, 89 pass | 512 | 26 | 77 (ML-DSA-44, 65, 87) |
+| [AsyncSSH](https://github.com/ronf/asyncssh) `ab30aef` | `tests/test_kex.py`, 13 pass | 349 | 21 | 22 (ML-KEM-768, 1024) |
+| [py_webauthn](https://github.com/duo-labs/py_webauthn) `c9ba2b7` | whole suite, 200 pass | 33 | 9 | 6 (ML-DSA-44, 65, 87) |
 | [Authlib](https://github.com/authlib/authlib) `463ff2b` | `tests/jose`, 235 pass | 1,029 | 26 | none |
+| [PyJWT](https://github.com/jpadilla/pyjwt) `0d231bf` | whole suite, 473 pass | 191 | 30 | none |
 | [josepy](https://github.com/certbot/josepy) `9a323ec` | whole suite, 176 pass | 138 | 8 | none |
-| [Paramiko](https://github.com/paramiko/paramiko) `e930732` | whole suite, 553 pass | 2,743 | 33 | 749 ML-KEM-768 calls at 5 sites |
+
+Five of the eight already run post-quantum algorithms in their own tests. This table says what each test suite executed on the day it was measured. It is not a security rating, and PyJWT and Authlib both had post-quantum work in review at the time.
 
 Each suite ends the same way with the probe attached as without it (josepy has 2 failing tests either way in this environment). On PyJWT the traced run took 7.3 and 9.7 seconds against 6.9 untraced (two runs each, on a busy laptop).
 
@@ -112,7 +118,7 @@ Each suite ends the same way with the probe attached as without it (josepy has 2
 | Python 3.8+ | `cryptography` (tested with 51) | key generation and loading, sign, verify, exchange, encrypt, decrypt, ML-KEM encapsulate and decapsulate, HPKE, X.509 signing |
 | Python 3.8+ | `ssl` | completed TLS handshakes. The key exchange group is reported on Python versions that expose it, otherwise as `TLS-group-unknown`. |
 
-Anything built on `cryptography` is covered through it: PyJWT, Paramiko, Authlib, josepy and others.
+Anything built on `cryptography` is covered through it: PyJWT, Paramiko, AsyncSSH, Authlib, jwcrypto, josepy and others.
 
 Not traced yet: PyNaCl, PyCryptodome, liboqs-python, code that calls OpenSSL directly (pyOpenSSL), Node.js, Go, Java. Crypto done by a separate process, such as an nginx in front of your app, is outside what a test run can show. `scan` covers those languages at the text level only.
 
