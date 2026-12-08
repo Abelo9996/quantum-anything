@@ -78,6 +78,46 @@
           </p></noscript
         >
       </section>
+      <section
+        class="source-change"
+        id="signer-source"
+        aria-labelledby="signer-title"
+      >
+        <h2 id="signer-title">What changed in the signer?</h2>
+        <p>
+          Both vaults call <code>new_signer()</code> when issuing a release.
+          These are the lines that choose the key.
+        </p>
+        <div class="source-pair">
+          <div class="source-side">
+            <h3>Before migration</h3>
+            <pre><code>return ed25519.Ed25519PrivateKey.generate()</code></pre>
+            <p>Every profile creates an Ed25519 key.</p>
+            <a
+              href="https://github.com/Abelo9996/quantum-anything/blob/c3f99d743bcd18f9270a20d73a9852ec82a5374d/examples/vault-before/vault/release.py#L7-L8"
+              >Original signer ↗</a
+            >
+          </div>
+          <div class="source-side migrated">
+            <h3>After migration</h3>
+            <pre><code>alg = alg or suite.signing_id()
+return alg, suite.SIGNING[alg]()</code></pre>
+            <p>
+              The active profile selects Ed25519, ML-DSA-65 or ML-DSA-87 when
+              the caller omits <code>alg</code>.
+            </p>
+            <a
+              href="https://github.com/Abelo9996/quantum-anything/blob/c3f99d743bcd18f9270a20d73a9852ec82a5374d/examples/vault-after/vault/release.py#L8-L11"
+              >Migrated signer ↗</a
+            >
+            ·
+            <a
+              href="https://github.com/Abelo9996/quantum-anything/blob/c3f99d743bcd18f9270a20d73a9852ec82a5374d/examples/vault-after/vault/suite.py#L49-L59"
+              >Profile mapping ↗</a
+            >
+          </div>
+        </div>
+      </section>
       <div class="notes">
         <section>
           <h2>Run the example</h2>
