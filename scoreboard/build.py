@@ -158,7 +158,7 @@ def build(eco: dict) -> None:
         f"**{len(pq)} of {len(with_keys)}** widely downloaded {eco['language']} packages ran a post-quantum algorithm in their own test suite.",
         "",
         f"Of {len(rows)} packages in the roster, {len(with_keys)} had a qualifying test run that exercised a classical or post-quantum public-key algorithm. "
-        "These packages form the headline denominator. Each record below links to the saved measurement.",
+        "These packages form the headline denominator. A traced or partially timed-out run qualifies when at least one test passed and the number of passes is at least the total of failures and errors. Each record below links to the saved measurement.",
         "",
         eco["intro"] + "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
         "and counted the public-key operations that really executed.",
@@ -174,6 +174,7 @@ def build(eco: dict) -> None:
         "- \"Classical only\" means the probe observed classical public-key operations and identified no post-quantum calls. "
         "Often that is because no standard exists yet for what the package does.",
         eco["seen"],
+        *(["- When npm reports failed test files, each file adds an error count equal to the number of passing tests (at least one)."] if eco is NPM else []),
         "",
     ]
 
@@ -205,7 +206,7 @@ def build(eco: dict) -> None:
         lines.append(", ".join(link(r, eco) for r in sorted(tls_only, key=by_rank)))
         lines.append("")
     if failed:
-        lines += ["## Not measured", "", "The automatic setup could not install these or run their tests. They are listed so the denominator stays honest.", ""]
+        lines += ["## Not measured", "", "These runs ended before a trace was available or their test results fell below the inclusion threshold above. The records retain any calls observed.", ""]
         lines.append(f"| package | {eco['rank']} | what happened |")
         lines.append("|---|---|---|")
         for r in sorted(failed, key=by_rank):
