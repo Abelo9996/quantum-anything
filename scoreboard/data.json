@@ -1,5 +1,8 @@
 {
  "measured": "2026-12-08",
+ "measurement_dates": [
+  "2026-12-08"
+ ],
  "packages": [
   {
    "name": "adal",
@@ -19,6 +22,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "no public-key operations seen"
   },
   {
@@ -290,6 +295,8 @@
    "post_quantum_algorithms": [
     "ML-KEM-768"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -433,6 +440,8 @@
     "unknown": 5
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -782,6 +791,8 @@
     "ML-KEM-1024",
     "ML-KEM-768"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -833,6 +844,8 @@
     "classical": 23
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1059,6 +1072,8 @@
     "classical": 1318
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1125,6 +1140,8 @@
     "classical": 420
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1145,6 +1162,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "not measured"
   },
   {
@@ -1273,6 +1292,8 @@
     "classical": 123
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1488,6 +1509,8 @@
    "post_quantum_algorithms": [
     "ML-DSA-44"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -1532,6 +1555,8 @@
     "classical": 27
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1597,6 +1622,8 @@
     "classical": 164
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1641,6 +1668,8 @@
     "classical": 4
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1734,6 +1763,8 @@
     "classical": 598
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -1778,6 +1809,8 @@
     "classical": 21
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -2116,6 +2149,8 @@
     "classical": 1215
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -2564,6 +2599,8 @@
     "ML-DSA-65",
     "ML-DSA-87"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -2615,6 +2652,8 @@
     "classical": 33
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -2754,6 +2793,8 @@
    "post_quantum_algorithms": [
     "ML-KEM-768"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -2792,6 +2833,8 @@
     "classical": 1
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "not measured"
   },
   {
@@ -2812,6 +2855,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "no public-key operations seen"
   },
   {
@@ -2877,6 +2922,8 @@
     "classical": 119
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3120,6 +3167,8 @@
    "post_quantum_algorithms": [
     "ML-KEM-768"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -3140,6 +3189,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "no public-key operations seen"
   },
   {
@@ -3170,6 +3221,8 @@
     "unknown": 50
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "TLS only"
   },
   {
@@ -3221,6 +3274,8 @@
     "classical": 31
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3391,6 +3446,8 @@
     "classical": 191
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3491,6 +3548,8 @@
     "classical": 77
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3536,6 +3595,8 @@
     "classical": 6
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3692,6 +3753,8 @@
     "classical": 403
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -3743,6 +3806,8 @@
     "classical": 128
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -4016,6 +4081,8 @@
     "ML-DSA-65",
     "ML-DSA-87"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -4061,6 +4128,8 @@
     "unknown": 231
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "not measured"
   },
   {
@@ -4081,6 +4150,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "no public-key operations seen"
   },
   {
@@ -4207,6 +4278,8 @@
     "ML-DSA-65",
     "ML-DSA-87"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -4385,6 +4458,8 @@
     "classical": 734
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -4422,6 +4497,8 @@
     "classical": 10
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -4442,6 +4519,8 @@
    "call_sites": 0,
    "calls_by_family": {},
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "no public-key operations seen"
   },
   {
@@ -4535,6 +4614,8 @@
     "classical": 1733
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -4579,6 +4660,8 @@
     "classical": 75
    },
    "post_quantum_algorithms": [],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "classical only"
   },
   {
@@ -4878,6 +4961,8 @@
    "post_quantum_algorithms": [
     "ML-KEM-768"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   },
   {
@@ -4983,6 +5068,8 @@
     "ML-DSA-65",
     "ML-DSA-87"
    ],
+   "measured_on": "2026-12-08",
+   "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452",
    "bucket": "post-quantum"
   }
  ]

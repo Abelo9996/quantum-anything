@@ -14,6 +14,8 @@ Which widely downloaded Python packages run post-quantum algorithms in their own
 
 The `scoreboard` workflow gives every package its own clean Linux machine. [`run_one.py`](run_one.py) clones the project, installs it with whatever test dependencies it declares, runs its tests with the quantum-anything probe attached, and writes one JSON file. [`build.py`](build.py) turns the JSON files into the table.
 
+Each result records its UTC run date and, on GitHub Actions, its run URL. Rebuilding the table or tile image reads those saved dates. Mixed runs show a date range, and older records without dates are identified as undated. The published JSON keeps each package’s provenance.
+
 Setups that fail are reported as "not measured" in the table. They are never dropped.
 
 ## Run it yourself

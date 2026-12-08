@@ -5,7 +5,6 @@ from __future__ import annotations
 import html
 import json
 import re
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -85,7 +84,7 @@ def link(row: dict) -> str:
     return f"[{row['name']}](https://github.com/{row['repo']})"
 
 
-def tiles(pq: list[dict], classical: list[dict], eco: dict) -> str:
+def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str) -> str:
     """One tile per package: the picture of the table."""
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
     items = [(r, True) for r in sorted(pq, key=by_rank)] + [(r, False) for r in sorted(classical, key=by_rank)]
@@ -100,7 +99,7 @@ def tiles(pq: list[dict], classical: list[dict], eco: dict) -> str:
         f'<rect width="{width}" height="{height}" rx="18" fill="url(#bg)"/>',
         f'<g font-family="{font}">',
         f'<text x="{pad}" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">{len(pq)} of {len(items)}</tspan> ran a post-quantum algorithm in their own tests</text>',
-        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">{eco["tile_note"]}, measured {time.strftime("%Y-%m-%d")}</text>',
+        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">{eco["tile_note"]} · {html.escape(period)}</text>',
     ]
     for index, (row, is_pq) in enumerate(items):
         x = pad + (index % columns) * (tile_w + gap)
@@ -136,6 +135,20 @@ def build(eco: dict) -> None:
     failed = [r for r in rows if r["bucket"] == "not measured"]
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
 
+    dates = sorted({r["measured_on"] for r in rows if r.get("measured_on")})
+    undated = sum(not r.get("measured_on") for r in rows)
+    if not dates:
+        period = "Measurement dates unavailable"
+    else:
+        span = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
+        period = f"Measured {span} UTC"
+        if undated:
+            period += f" ({undated} undated)"
+    sources = sorted({r["run_url"] for r in rows if re.fullmatch(
+        r"https://github\.com/[\w.-]+/[\w.-]+/actions/runs/\d+", r.get("run_url", "")
+    )})
+    source_links = ", ".join(f"[run {url.rsplit('/', 1)[-1]}]({url})" for url in sources)
+
     lines = [
         f"# Post-quantum scoreboard for {eco['language']} packages",
         "",
@@ -144,11 +157,12 @@ def build(eco: dict) -> None:
         eco["intro"] + "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
         "and counted the public-key operations that really executed.",
         "",
-        f"Measured {time.strftime('%Y-%m-%d')} on GitHub-hosted Linux runners. Reproduce it with the `{eco['workflow']}` workflow in this repository.",
+        f"{period}. Reproduce it with the `{eco['workflow']}` workflow in this repository.",
+        *([f"GitHub Actions recorded these results in {source_links}."] if sources else []),
         "",
         "## What this is and is not",
         "",
-        "- It reports what each project's tests executed on that day, at the commit shown.",
+        "- It reports what each project's tests executed at the commit shown.",
         "- It is **not a security rating**. A package can support post-quantum algorithms without testing them, "
         "can leave the choice to its users, or can have no reason to use public-key cryptography in the first place.",
         "- \"Classical only\" means the tests exercised RSA, elliptic curves or Diffie-Hellman and nothing post-quantum. "
@@ -208,9 +222,10 @@ def build(eco: dict) -> None:
         lines.append("")
 
     eco["out"].write_text("\n".join(lines), encoding="utf-8")
-    eco["svg"].write_text(tiles(pq, classical, eco), encoding="utf-8")
+    eco["svg"].write_text(tiles(pq, classical, eco, period), encoding="utf-8")
     slim = [{k: v for k, v in r.items() if k != "steps"} for r in rows]
-    eco["data"].write_text(json.dumps({"measured": time.strftime("%Y-%m-%d"), "packages": slim}, indent=1) + "\n", encoding="utf-8")
+    data = {"measured": dates[0] if len(dates) == 1 and not undated else None, "measurement_dates": dates, "packages": slim}
+    eco["data"].write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     print(f"{eco['language']}: post-quantum {len(pq)}, classical only {len(classical)}, no public-key {len(none)}, not measured {len(failed)}")
 
 

@@ -4,11 +4,12 @@
 
 Every package here is among the most downloaded on PyPI and depends on the `cryptography` library. For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, and counted the public-key operations that really executed.
 
-Measured 2026-12-08 on GitHub-hosted Linux runners. Reproduce it with the `scoreboard` workflow in this repository.
+Measured 2026-12-08 UTC. Reproduce it with the `scoreboard` workflow in this repository.
+GitHub Actions recorded these results in [run 48020445452](https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452).
 
 ## What this is and is not
 
-- It reports what each project's tests executed on that day, at the commit shown.
+- It reports what each project's tests executed at the commit shown.
 - It is **not a security rating**. A package can support post-quantum algorithms without testing them, can leave the choice to its users, or can have no reason to use public-key cryptography in the first place.
 - "Classical only" means the tests exercised RSA, elliptic curves or Diffie-Hellman and nothing post-quantum. Often that is because no standard exists yet for what the package does.
 - Only operations made through the `cryptography` library and Python's `ssl` module are seen.

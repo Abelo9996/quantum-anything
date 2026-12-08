@@ -27,5 +27,7 @@
  "public_key_calls": 0,
  "call_sites": 0,
  "calls_by_family": {},
- "post_quantum_algorithms": []
+ "post_quantum_algorithms": [],
+ "measured_on": "2026-12-08",
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48020445452"
 }
