@@ -16,10 +16,10 @@
   }
  ],
  "python": "3.13.18",
- "commit": "3f5856ae",
+ "commit": "dfe0856b",
  "commit_date": "2026-12-08",
  "cryptography": "51.0.1",
- "seconds": 84.9,
+ "seconds": 81.7,
  "test_exit": 0,
  "test_command": "pytest tests",
  "test_summary": "2407 passed, 2 skipped, 113 warnings",

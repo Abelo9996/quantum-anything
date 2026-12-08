@@ -23,7 +23,7 @@
  "commit": "76788e7",
  "commit_date": "2025-09-19",
  "cryptography": "51.0.1",
- "seconds": 29.1,
+ "seconds": 32.2,
  "test_exit": 1,
  "test_command": "pytest test",
  "test_summary": "232 failed, 116 passed, 87 warnings",

@@ -19,7 +19,7 @@
  "commit": "fec682b",
  "commit_date": "2025-03-23",
  "cryptography": "ModuleNotFoundError: No module named 'cryptography'",
- "seconds": 57.8,
+ "seconds": 56.3,
  "test_exit": 1,
  "test_command": "pytest ",
  "test_summary": "9 failed, 238 passed",
@@ -28,14 +28,14 @@
    "algorithm": "TLS-group-unknown",
    "family": "unknown",
    "operation": "tls-handshake",
-   "calls": 35,
+   "calls": 50,
    "sites": 6
   }
  ],
- "public_key_calls": 35,
+ "public_key_calls": 50,
  "call_sites": 6,
  "calls_by_family": {
-  "unknown": 35
+  "unknown": 50
  },
  "post_quantum_algorithms": []
 }

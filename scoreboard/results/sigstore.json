@@ -23,11 +23,18 @@
  "commit": "c98a5c4",
  "commit_date": "2026-12-02",
  "cryptography": "51.0.1",
- "seconds": 11.1,
+ "seconds": 12.1,
  "test_exit": 0,
  "test_command": "pytest test/unit",
  "test_summary": "212 passed, 19 skipped, 2 xpassed, 22 warnings",
  "operations": [
+  {
+   "algorithm": "DSA-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
   {
    "algorithm": "EC-P-256",
    "family": "classical",
@@ -176,11 +183,11 @@
    "sites": 3
   }
  ],
- "public_key_calls": 772,
- "call_sites": 41,
+ "public_key_calls": 773,
+ "call_sites": 42,
  "calls_by_family": {
   "unknown": 39,
-  "classical": 733
+  "classical": 734
  },
  "post_quantum_algorithms": []
 }

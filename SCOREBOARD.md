@@ -18,10 +18,10 @@ Measured 2026-12-08 on GitHub-hosted Linux runners. Reproduce it with the `score
 | package | PyPI rank | commit | tests | public-key calls | call sites | post-quantum calls | algorithms |
 |---|---|---|---|---|---|---|---|
 | [dnspython](https://github.com/rthalley/dnspython) | 117 | `8b9dc46` | 126 passed, 4 skipped, 27 subtests passed | 394 | 51 | 29 | ML-DSA-44 |
-| [paramiko](https://github.com/paramiko/paramiko) | 287 | `e930732` | 551 passed, 18 skipped, 3 warnings, 13 subtests passed | 2,742 | 33 | 749 | ML-KEM-768 |
+| [paramiko](https://github.com/paramiko/paramiko) | 287 | `e930732` | 551 passed, 18 skipped, 3 warnings, 13 subtests passed | 2,743 | 33 | 749 | ML-KEM-768 |
 | [jwcrypto](https://github.com/latchset/jwcrypto) | 892 | `e3a89d5` | 185 passed | 321 | 32 | 114 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
-| [asyncssh](https://github.com/ronf/asyncssh) | 947 | `ab30aef` | 13 passed, 2 skipped, 106 subtests passed | 349 | 21 | 22 | ML-KEM-1024, ML-KEM-768 |
-| [twisted](https://github.com/twisted/twisted) | 1068 | `d0d9334` | 2 failed, 1084 passed, 23 skipped, 2953 warnings | 2,164 | 45 | 21 | ML-KEM-768 |
+| [asyncssh](https://github.com/ronf/asyncssh) | 947 | `ab30aef` | 13 passed, 2 skipped, 106 subtests passed | 426 | 22 | 22 | ML-KEM-1024, ML-KEM-768 |
+| [twisted](https://github.com/twisted/twisted) | 1068 | `d0d9334` | 2 failed, 1084 passed, 23 skipped, 2953 warnings | 2,175 | 46 | 21 | ML-KEM-768 |
 | [webauthn](https://github.com/duo-labs/py_webauthn) | 1107 | `c9ba2b7` | 200 passed, 3 subtests passed | 33 | 9 | 6 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
 | [aioquic](https://github.com/aiortc/aioquic) | 1746 | `41bffc5` | 953 passed, 397 subtests passed | 6,786 | 39 | 465 | ML-KEM-768 |
 | [mitmproxy](https://github.com/mitmproxy/mitmproxy) | 1961 | `ea51194` | 92 passed, 2 warnings | 201 | 14 | 16 | ML-KEM-768 |
@@ -33,11 +33,11 @@ Measured 2026-12-08 on GitHub-hosted Linux runners. Reproduce it with the `score
 | package | PyPI rank | commit | tests | public-key calls | call sites |
 |---|---|---|---|---|---|
 | [pyjwt](https://github.com/jpadilla/pyjwt) | 35 | `0d231bf` | 473 passed, 4 skipped | 191 | 30 |
-| [google-auth](https://github.com/googleapis/google-cloud-python) | 81 | `3f5856ae` | 2407 passed, 2 skipped, 113 warnings | 598 | 23 |
+| [google-auth](https://github.com/googleapis/google-cloud-python) | 81 | `dfe0856b` | 2407 passed, 2 skipped, 113 warnings | 598 | 23 |
 | [oauthlib](https://github.com/oauthlib/oauthlib) | 132 | `179287a` | 900 passed, 2 skipped, 10 warnings, 39 subtests passed | 119 | 9 |
 | [pyopenssl](https://github.com/pyca/pyopenssl) | 191 | `edd41a0` | 435 passed, 490 warnings | 77 | 16 |
 | [authlib](https://github.com/authlib/authlib) | 218 | `463ff2b` | 910 passed, 2 skipped, 1 warning | 1,318 | 73 |
-| [joserfc](https://github.com/authlib/joserfc) | 234 | `e65b379` | 327 passed, 91 subtests passed | 1,223 | 24 |
+| [joserfc](https://github.com/authlib/joserfc) | 234 | `e65b379` | 327 passed, 91 subtests passed | 1,215 | 24 |
 | [python-jose](https://github.com/mpdavis/python-jose) | 663 | `018b310` | 1 failed, 457 passed, 12 skipped, 6 warnings | 403 | 11 |
 | [simple-salesforce](https://github.com/simple-salesforce/simple-salesforce) | 850 | `6b81ffd` | 204 passed, 24 skipped, 117 subtests passed | 10 | 1 |
 | [firebase-admin](https://github.com/firebase/firebase-admin-python) | 886 | `8fe9cb9` | 4141 passed, 249 warnings | 164 | 11 |
@@ -53,7 +53,7 @@ Measured 2026-12-08 on GitHub-hosted Linux runners. Reproduce it with the `score
 | [fastapi-sso](https://github.com/tomasvotava/fastapi-sso) | 1605 | `d5ed5ec` | 301 passed, 7 warnings | 27 | 5 |
 | [social-auth-core](https://github.com/python-social-auth/social-core) | 1784 | `7f84bc0` | 2766 passed, 206 skipped, 28 warnings, 2726 subtests passed | 1,733 | 42 |
 | [flask-jwt-extended](https://github.com/vimalloc/flask-jwt-extended) | 1901 | `353551c` | 184 passed, 1 skipped | 4 | 2 |
-| [sigstore](https://github.com/sigstore/sigstore-python) | 2270 | `c98a5c4` | 212 passed, 19 skipped, 2 xpassed, 22 warnings | 772 | 41 |
+| [sigstore](https://github.com/sigstore/sigstore-python) | 2270 | `c98a5c4` | 212 passed, 19 skipped, 2 xpassed, 22 warnings | 773 | 42 |
 | [jwt](https://github.com/GehirnInc/python-jwt) | 2492 | `81312b5` | 48 passed, 323 warnings | 33 | 4 |
 
 ## No public-key operations seen

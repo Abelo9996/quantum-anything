@@ -19,7 +19,7 @@
  "commit": "bded4eb",
  "commit_date": "2026-12-07",
  "cryptography": "51.0.1",
- "seconds": 1.7,
+ "seconds": 1.8,
  "test_exit": 2,
  "test_command": "pytest tests",
  "test_summary": "1 skipped, 4 errors",

@@ -14,7 +14,7 @@
  "commit": "ab30aef",
  "commit_date": "2026-12-07",
  "cryptography": "51.0.1",
- "seconds": 2.1,
+ "seconds": 1.4,
  "test_exit": 0,
  "test_command": "pytest tests/test_kex.py",
  "test_summary": "13 passed, 2 skipped, 106 subtests passed",
@@ -27,6 +27,13 @@
    "sites": 1
   },
   {
+   "algorithm": "DH-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
    "algorithm": "DH-2048",
    "family": "classical",
    "operation": "exchange",
@@ -34,9 +41,23 @@
    "sites": 1
   },
   {
+   "algorithm": "DH-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 41,
+   "sites": 1
+  },
+  {
    "algorithm": "DH-3072",
    "family": "classical",
    "operation": "exchange",
+   "calls": 14,
+   "sites": 1
+  },
+  {
+   "algorithm": "DH-3072",
+   "family": "classical",
+   "operation": "keygen",
    "calls": 14,
    "sites": 1
   },
@@ -48,6 +69,13 @@
    "sites": 1
   },
   {
+   "algorithm": "DH-4096",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 10,
+   "sites": 1
+  },
+  {
    "algorithm": "DH-6144",
    "family": "classical",
    "operation": "exchange",
@@ -55,9 +83,23 @@
    "sites": 1
   },
   {
+   "algorithm": "DH-6144",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
    "algorithm": "DH-8192",
    "family": "classical",
    "operation": "exchange",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "DH-8192",
+   "family": "classical",
+   "operation": "keygen",
    "calls": 8,
    "sites": 1
   },
@@ -300,10 +342,10 @@
    "sites": 1
   }
  ],
- "public_key_calls": 349,
- "call_sites": 21,
+ "public_key_calls": 426,
+ "call_sites": 22,
  "calls_by_family": {
-  "classical": 327,
+  "classical": 404,
   "lattice": 22
  },
  "post_quantum_algorithms": [

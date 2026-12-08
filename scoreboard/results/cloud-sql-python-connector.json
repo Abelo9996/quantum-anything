@@ -23,7 +23,7 @@
  "commit": "b26e308",
  "commit_date": "2026-12-07",
  "cryptography": "51.0.1",
- "seconds": 47.6,
+ "seconds": 50.4,
  "test_exit": 0,
  "test_command": "pytest tests/unit",
  "test_summary": "294 passed, 2 warnings",

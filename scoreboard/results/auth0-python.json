@@ -19,7 +19,7 @@
  "commit": "301b861",
  "commit_date": "2026-11-23",
  "cryptography": "51.0.1",
- "seconds": 23.5,
+ "seconds": 28.2,
  "test_exit": 0,
  "test_command": "pytest ",
  "test_summary": "725 passed, 4 skipped, 19 warnings",

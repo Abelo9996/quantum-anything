@@ -14,7 +14,7 @@
  "commit": "bdb71ea",
  "commit_date": "2026-11-05",
  "cryptography": "51.0.1",
- "seconds": 5.5,
+ "seconds": 4.8,
  "test_exit": 1,
  "test_command": "pytest ",
  "test_summary": "1 failed, 10 passed, 19 subtests passed",

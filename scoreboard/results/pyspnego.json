@@ -23,7 +23,7 @@
  "commit": "39156bf",
  "commit_date": "2026-12-08",
  "cryptography": "51.0.1",
- "seconds": 2.8,
+ "seconds": 3.5,
  "test_exit": 0,
  "test_command": "pytest ",
  "test_summary": "607 passed, 96 skipped",

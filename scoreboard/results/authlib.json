@@ -18,7 +18,7 @@
  "commit": "463ff2b",
  "commit_date": "2026-12-07",
  "cryptography": "51.0.1",
- "seconds": 9.2,
+ "seconds": 5.9,
  "test_exit": 0,
  "test_command": "pytest tests/jose tests/core",
  "test_summary": "910 passed, 2 skipped, 1 warning",

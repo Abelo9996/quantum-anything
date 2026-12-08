@@ -18,7 +18,7 @@
  "commit": "e65b379",
  "commit_date": "2026-11-19",
  "cryptography": "51.0.1",
- "seconds": 9.9,
+ "seconds": 12.1,
  "test_exit": 0,
  "test_command": "pytest ",
  "test_summary": "327 passed, 91 subtests passed",
@@ -27,7 +27,7 @@
    "algorithm": "EC-P-256",
    "family": "classical",
    "operation": "keygen",
-   "calls": 116,
+   "calls": 206,
    "sites": 1
   },
   {
@@ -41,7 +41,7 @@
    "algorithm": "EC-P-384",
    "family": "classical",
    "operation": "keygen",
-   "calls": 160,
+   "calls": 62,
    "sites": 1
   },
   {
@@ -339,10 +339,10 @@
    "sites": 2
   }
  ],
- "public_key_calls": 1223,
+ "public_key_calls": 1215,
  "call_sites": 24,
  "calls_by_family": {
-  "classical": 1223
+  "classical": 1215
  },
  "post_quantum_algorithms": []
 }

@@ -18,7 +18,7 @@
  "commit": "c9ba2b7",
  "commit_date": "2026-10-08",
  "cryptography": "51.0.1",
- "seconds": 1.6,
+ "seconds": 2.0,
  "test_exit": 0,
  "test_command": "pytest tests",
  "test_summary": "200 passed, 3 subtests passed",
