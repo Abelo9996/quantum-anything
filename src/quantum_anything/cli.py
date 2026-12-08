@@ -109,6 +109,10 @@ def cmd_swap(args, command) -> int:
     (out_dir / "last.json").write_text(json.dumps(report.swap_json(result), indent=2) + "\n")
     if args.report:
         Path(args.report).write_text(report.swap_markdown(result))
+    if args.badge:
+        from .badge import badge
+
+        Path(args.badge).write_text(badge(result.agile, len(result.profiles)))
     if args.json:
         print(json.dumps(report.swap_json(result), indent=2))
     else:
@@ -143,6 +147,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--profile", action="append", help="only run these profiles (repeatable)")
     p.add_argument("--strict", action="store_true", help="also fail on post-quantum call sites that never changed algorithm")
     p.add_argument("--report", metavar="FILE", help="write a Markdown report, for example SWAP-REPORT.md")
+    p.add_argument("--badge", metavar="FILE", help="write an SVG badge with the verdict, for your README")
     p.add_argument("--json", action="store_true")
     p.add_argument("--show-output", action="store_true", help="show the command's own output")
     p.set_defaults(func=cmd_swap)

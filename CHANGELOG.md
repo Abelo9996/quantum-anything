@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Scoreboard: the test suites of 42 widely downloaded Python packages, traced on clean machines. 10 of 33 ran a post-quantum algorithm. See `SCOREBOARD.md` and the `scoreboard` workflow.
+- GitHub Action: `uses: Abelo9996/quantum-anything@v0` runs the swap test and writes the report to the job summary.
+- `swap --badge FILE` writes an SVG badge with the verdict.
+
 ## 0.1.0
 
 First release.

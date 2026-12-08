@@ -16,11 +16,11 @@ Moving to post-quantum cryptography once is not enough. Algorithms get weakened 
 
 **quantum-anything is the test.** Your coding agent does the migration. quantum-anything runs your test suite once per algorithm set, watches which public-key algorithms really execute, and names every line of code that did not change.
 
-<p align="center"><img src="docs/assets/demo-before.svg" alt="quantum-anything swap on an app that ignores its crypto setting: NOT AGILE, with every hard-wired line listed" width="100%"></p>
+<p align="center"><img src="docs/assets/demo-before.gif" alt="quantum-anything swap on an app that ignores its crypto setting: NOT AGILE, with every hard-wired line listed" width="100%"></p>
 
 After the fix, same command:
 
-<p align="center"><img src="docs/assets/demo-after.svg" alt="quantum-anything swap on the migrated app: AGILE under three algorithm sets" width="100%"></p>
+<p align="center"><img src="docs/assets/demo-after.gif" alt="quantum-anything swap on the migrated app: AGILE under three algorithm sets" width="100%"></p>
 
 Both are real runs of the apps in [`examples/`](examples).
 
@@ -56,7 +56,17 @@ quantum-anything swap                   # the swap test
 | `swap` | runs the command under every profile and judges agility. Exit code 0 only for `AGILE`. |
 | `init` | writes a commented `quantum-anything.toml`. |
 
-`swap` flags: `--profile NAME` (repeatable), `--strict` (also fail on post-quantum paths that never changed), `--report FILE` (Markdown for a pull request), `--json`, `--show-output`.
+`swap` flags: `--profile NAME` (repeatable), `--strict` (also fail on post-quantum paths that never changed), `--report FILE` (Markdown for a pull request), `--badge FILE` (an SVG badge for your README), `--json`, `--show-output`.
+
+### In CI, in three lines
+
+```yaml
+- uses: Abelo9996/quantum-anything@v0
+  with:
+    strict: "true"
+```
+
+Put it after the steps that set up Python and install your project. The build fails when the code is not crypto-agile, and the report lands in the job summary. Add `badge: crypto-agile.svg` to get a badge you can commit or publish: ![crypto-agile: 3 algorithm sets](docs/assets/badge-example.svg)
 
 ### quantum-anything.toml
 

@@ -15,7 +15,7 @@ A few rules keep the tool honest:
 - **Numbers in the README are measured.** If you change output shown in the README, regenerate it:
 
 ```sh
-python scripts/render_terminal.py docs/assets/demo-before.txt docs/assets/demo-before.svg --title "examples/vault-before"
+python scripts/render_gif.py docs/assets/demo-before.txt docs/assets/demo-before.gif --title "examples/vault-before"   # needs Pillow
 ```
 
 Most wanted: probes for Node.js, Go and Java, and adapters for PyNaCl, PyCryptodome and liboqs-python.

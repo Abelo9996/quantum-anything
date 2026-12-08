@@ -74,3 +74,12 @@ def test_swap_needs_two_profiles(tmp_path):
     done = quantum_anything("swap", cwd=tmp_path)
     assert done.returncode == 2
     assert "at least two profiles" in done.stderr
+
+
+def test_badge_reflects_the_verdict(tmp_path):
+    good = tmp_path / "good.svg"
+    bad = tmp_path / "bad.svg"
+    pq_swap("swap", "--badge", str(good), cwd=EXAMPLES / "vault-after")
+    pq_swap("swap", "--badge", str(bad), cwd=EXAMPLES / "vault-before")
+    assert "3 algorithm sets" in good.read_text() and "#2ea44f" in good.read_text()
+    assert "not yet" in bad.read_text() and "#d73a49" in bad.read_text()

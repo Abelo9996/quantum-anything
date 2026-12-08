@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
-      - name: Swap test on the example app
-        working-directory: examples/vault-after
-        run: quantum-anything swap --strict --report "$RUNNER_TEMP/SWAP-REPORT.md" && cat "$RUNNER_TEMP/SWAP-REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Swap test on the example app, through the action
+        uses: ./
+        with:
+          config: examples/vault-after
+          strict: "true"

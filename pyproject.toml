@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "quantum-anything"
-version = "0.1.0"
+version = "0.2.0"
 description = "Prove your code can change its public-key algorithms: run your tests under each algorithm set and watch what really runs."
 readme = "README.md"
 license = "MIT"
