@@ -172,8 +172,9 @@ Then ask: *"Make this project crypto-agile and prove it with quantum-anything."*
 ## Development
 
 ```sh
-uv venv --python 3.13 && uv pip install -e ".[dev]"
-pytest
+uv venv --python 3.13
+uv pip install -e ".[dev]"
+uv run --no-sync python -m pytest
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
