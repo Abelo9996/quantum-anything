@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -124,6 +125,24 @@ def read_events(trace_dir: Path) -> list[Event]:
         )
     events.sort(key=lambda e: (e.where, e.op, e.alg))
     return events
+
+
+_ERROR_LINE = re.compile(r"\w*(Error|Exception)\b|\berror\s*:|command not found|No such file or directory|^E\s{2,}\S")
+
+
+def first_error_line(log: Path | None, limit: int = 200) -> str:
+    """The first line of a run's output that reads like an error, to say why the command failed."""
+    if log is None:
+        return ""
+    try:
+        text = Path(log).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    for line in text.splitlines():
+        if _ERROR_LINE.search(line):
+            line = " ".join(line.split())
+            return line if len(line) <= limit else line[: limit - 3] + "..."
+    return ""
 
 
 def _launchable(command: list[str]) -> list[str]:

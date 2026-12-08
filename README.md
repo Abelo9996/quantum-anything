@@ -140,6 +140,8 @@ Not traced yet: PyCryptodome, liboqs-python, code that calls OpenSSL directly (p
 - It checks that algorithms change. It does not check that a construction is secure. Use the hybrids your crypto library ships and never build your own combiner.
 - Profiles switch through environment variables only.
 - Node.js TLS servers are not traced yet, only clients.
+- Post-quantum keys in `node:crypto` need a recent Node.js. Node.js 22.20 refuses `ml-kem-768`, so the `node-vault` example fails its `pq` profile there. It passes on Node.js 26.
+- Tested on Linux, macOS and Windows.
 
 ## Use with a coding agent
 

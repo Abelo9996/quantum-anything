@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2
+
+Found by running on a Windows machine:
+
+- `npm test` and other `.cmd` launchers (npx, yarn, pnpm) can be started on Windows. They used to fail with "command not found", including the command `init` suggests for a Node.js project.
+- A command written as one string keeps the backslashes of a Windows path, and `init` writes a command that loads back unchanged.
+- Config, trace and report files are read and written as UTF-8 on every platform.
+- The package manager itself is no longer traced. `npm test` could report npm's own network handshake as an algorithm of your project.
+- A failed profile says why: the first error from its output and where the full output is.
+- The test suite now also runs on Windows. The scoreboard was re-run with the 0.3.1 probe and is unchanged at 10 of 33.
+
 ## 0.3.1
 
 - PyNaCl is traced: boxes and sealed boxes (X25519), signing and verifying (Ed25519).

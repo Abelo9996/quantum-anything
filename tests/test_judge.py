@@ -138,3 +138,25 @@ def test_a_command_that_cannot_start_says_so_first():
     cfg = config(Profile("classical"), Profile("hybrid"))
     result = judge(cfg, [run([], exit_code=127), run([], exit_code=127)])
     assert "exited with code 127" in result.reasons()[0]
+
+
+def test_a_failed_profile_says_why(tmp_path):
+    log = tmp_path / "output.log"
+    log.write_text("not ok 1 - a note makes the round trip\n  error: \"The argument 'type' must be a supported key type. Received 'ml-kem-768'\"\n  code: 'ERR_INVALID_ARG_VALUE'\n", encoding="utf-8")
+    failing = Run(command=["node", "--test"], exit_code=1, seconds=0.1, events=[ev("keygen", "X25519", "a.js:1")], log=log)
+    cfg = config(Profile("classical"), Profile("pq"))
+    result = judge(cfg, [run([ev("keygen", "X25519", "a.js:1")]), failing])
+    reason = next(r for r in result.reasons() if "exited with code 1" in r)
+    assert "Received 'ml-kem-768'" in reason and "output.log" in reason
+
+
+def test_first_error_line_reads_pytest_and_missing_commands(tmp_path):
+    from quantum_anything.trace import first_error_line
+
+    log = tmp_path / "output.log"
+    log.write_text("collected 3 items\n\n    def test_x():\nE   cryptography.exceptions.UnsupportedAlgorithm: ML-KEM is not supported\n", encoding="utf-8")
+    assert first_error_line(log) == "E cryptography.exceptions.UnsupportedAlgorithm: ML-KEM is not supported"
+    log.write_text("quantum-anything: command not found: npm\n", encoding="utf-8")
+    assert "command not found: npm" in first_error_line(log)
+    log.write_text("3 passed\n", encoding="utf-8")
+    assert first_error_line(log) == "" and first_error_line(None) == ""

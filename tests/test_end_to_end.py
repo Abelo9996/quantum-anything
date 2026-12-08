@@ -192,3 +192,19 @@ def test_node_call_sites_in_paths_with_parentheses(tmp_path):
     done = quantum_anything("trace", "--json", "--", "node", "main.js", cwd=tmp_path)
     (event,) = json.loads(done.stdout)["events"]
     assert event["where"] == "app/(auth)/login.js:2"
+
+
+@pytest.mark.skipif(not __import__("shutil").which("node"), reason="needs Node.js")
+def test_the_package_manager_itself_is_not_traced(tmp_path):
+    # Stands in for `npm test`: npm is a Node.js program that makes calls of its own and then starts the script.
+    cli = tmp_path / "node_modules" / "npm" / "bin"
+    cli.mkdir(parents=True)
+    (cli / "npm-cli.js").write_text(
+        "require('crypto').generateKeyPairSync('ed25519');\n"
+        "const done = require('child_process').spawnSync(process.execPath, ['app.js'], { stdio: 'inherit' });\n"
+        "process.exit(done.status);\n"
+    )
+    (tmp_path / "app.js").write_text("require('crypto').generateKeyPairSync('x25519');\n")
+    done = quantum_anything("trace", "--json", "--", "node", "node_modules/npm/bin/npm-cli.js", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert [(event["algorithm"], event["where"].split(":")[0]) for event in json.loads(done.stdout)["events"]] == [("X25519", "app.js")]

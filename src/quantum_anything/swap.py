@@ -18,7 +18,7 @@ from pathlib import Path
 
 from . import algorithms
 from .config import Allow, Config, Profile
-from .trace import Event, Run, run_traced
+from .trace import Event, Run, first_error_line, run_traced
 
 
 @dataclass
@@ -130,7 +130,7 @@ class SwapResult:
         if self.no_evidence:
             for result in self.profiles:
                 if not result.tests_pass:
-                    out.append(f"{result.profile.name}: the command exited with code {result.run.exit_code}")
+                    out.append(f"{result.profile.name}: {_failed(result.run)}")
             out.append(
                 "no public-key operations were observed in any run, so there is nothing to judge. "
                 "Check that the command exercises your crypto code and that the runtime is supported."
@@ -139,7 +139,7 @@ class SwapResult:
         for result in self.profiles:
             name = result.profile.name
             if not result.tests_pass:
-                out.append(f"{name}: the command exited with code {result.run.exit_code}")
+                out.append(f"{name}: {_failed(result.run)}")
             if not result.run.events:
                 out.append(f"{name}: no public-key operations observed")
             for pattern in result.missing:
@@ -154,6 +154,21 @@ class SwapResult:
         if self.strict and self.never_swapped:
             out.append(f"{len(merge(self.never_swapped))} code path(s) never changed algorithm (--strict)")
         return out
+
+
+def _failed(run: Run) -> str:
+    """Why a profile's command failed, with the first error from its output when there is one."""
+    text = f"the command exited with code {run.exit_code}"
+    error = first_error_line(run.log)
+    if error:
+        text += f". First error in its output: {error}"
+    if run.log is not None:
+        try:
+            where = Path(run.log).resolve().relative_to(Path.cwd().resolve()).as_posix()
+        except ValueError:
+            where = str(run.log)
+        text += f" (full output: {where})"
+    return text
 
 
 def _allowed(event: Event, allow: list[Allow]) -> str | None:

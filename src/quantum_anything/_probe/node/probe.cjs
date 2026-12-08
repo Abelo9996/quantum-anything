@@ -8,7 +8,20 @@
 // No dependencies. Covers node:crypto (including WebCrypto) and TLS clients.
 
 const DIR = process.env.QUANTUM_ANYTHING_TRACE_DIR;
-if (DIR && !globalThis.__quantumAnythingProbe) {
+
+// `npm test` starts npm first, and npm makes network calls of its own. Those are
+// not the project's crypto, so the package manager itself is left alone. The
+// scripts it starts are separate processes and are traced as usual.
+function isPackageManager() {
+  const main = String(process.argv[1] || '').replace(/\\/g, '/');
+  return (
+    /\/node_modules\/(npm|pnpm|yarn|corepack)\//.test(main) ||
+    /\/\.yarn\/releases\/yarn-[^/]+\.c?js$/.test(main) ||
+    /\/(npm|npx|pnpm|pnpx|yarn)(-cli)?\.c?js$/.test(main)
+  );
+}
+
+if (DIR && !globalThis.__quantumAnythingProbe && !isPackageManager()) {
   globalThis.__quantumAnythingProbe = true;
   try {
     install();
