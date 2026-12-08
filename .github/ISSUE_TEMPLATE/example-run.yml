@@ -1,0 +1,25 @@
+name: Share an example run
+description: Share a reproducible crypto-agility result from the bundled vault or an example you maintain.
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example and version
+      description: Which public example did you run? Include its commit or version.
+      placeholder: examples/node-vault at v0.3.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Runtime and library versions
+      placeholder: Node.js version or Python and cryptography versions
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Profiles and verdict
+      description: Include the command, the profiles you tested and the final verdict. Share only output suitable for a public issue.
+    validations:
+      required: true

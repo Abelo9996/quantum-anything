@@ -1,0 +1,266 @@
+:root {
+  color-scheme: light;
+  --ink: #221c2a;
+  --paper: #f7f4ec;
+  --purple: #6232ac;
+  --line: #cfc8ce;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.shell {
+  max-width: 1100px;
+  margin: auto;
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+a {
+  color: var(--purple);
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+a:focus-visible {
+  outline: 3px solid #995ce0;
+  outline-offset: 4px;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 24px;
+}
+.nav a {
+  text-decoration: none;
+}
+.brand {
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  font-size: 20px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #e7dcfa;
+  color: var(--purple);
+  font:
+    italic 700 22px Georgia,
+    serif;
+}
+.hero {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(34px, 6vw, 70px) 32px;
+}
+.kicker,
+.scope {
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  color: #665477;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(43px, 7vw, 87px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  margin: 10px 0 18px;
+}
+h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: var(--purple);
+}
+.intro {
+  max-width: 690px;
+  font-size: clamp(17px, 2vw, 20px);
+  color: #4b4353;
+}
+.workbench {
+  border: 1px solid #c5bad2;
+  border-radius: 15px;
+  background: #fffdf8;
+  overflow: hidden;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #eae2f5;
+  padding: 18px 24px;
+}
+h2 {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+}
+.switch {
+  display: flex;
+  gap: 2px;
+  border: 1px solid #bfaeca;
+  padding: 3px;
+  border-radius: 9px;
+}
+.switch a {
+  display: block;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #42334e;
+}
+.switch a[aria-current] {
+  background: #322340;
+  color: white;
+}
+.scope {
+  padding: 16px 24px 0;
+  letter-spacing: 0.035em;
+}
+.traces {
+  padding: 3px 24px 0;
+}
+.trace {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.65fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2dce2;
+}
+.trace h3 {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trace h3::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #867691;
+}
+[data-run="after"] .hybrid h3::before {
+  background: #6e36b8;
+}
+[data-run="after"] .high h3::before {
+  background: #b04a8c;
+}
+.operation span {
+  display: block;
+  font-size: 12px;
+  color: #655c6b;
+}
+.operation code {
+  font: 600 clamp(12px, 1.5vw, 16px)/1.6 var(--mono);
+}
+[data-run="after"] :is(.hybrid, .high) code {
+  color: var(--purple);
+}
+.pass {
+  font-size: 13px;
+  color: #286447;
+  white-space: nowrap;
+}
+.verdict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px 22px;
+}
+.verdict strong {
+  font: 700 16px/1.5 var(--mono);
+  color: #8d3c28;
+}
+[data-run="after"] .verdict strong {
+  color: #245f46;
+}
+.verdict p {
+  max-width: 610px;
+  font-size: 15px;
+  color: #4d4554;
+}
+.verdict a {
+  white-space: nowrap;
+  font-size: 14px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 32px 0 56px;
+}
+.notes section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.notes p {
+  font-size: 15px;
+  margin: 5px 0 10px;
+  color: #544c59;
+}
+@media (max-width: 680px) {
+  .toolbar,
+  .verdict {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .traces {
+    padding-inline: 16px;
+  }
+  .scope {
+    padding-inline: 16px;
+  }
+  .trace {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+  }
+  .trace h3 {
+    grid-column: 1;
+  }
+  .pass {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .operation {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .operation span {
+    min-width: 70px;
+  }
+  .notes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .switch a {
+    padding: 8px 11px;
+  }
+}
