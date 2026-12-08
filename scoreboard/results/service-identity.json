@@ -1,0 +1,34 @@
+{
+ "name": "service-identity",
+ "repo": "pyca/service-identity",
+ "rank": 891,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[tests]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group tests",
+   "exit": 0
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "bc8a796",
+ "commit_date": "2026-12-01",
+ "cryptography": "51.0.1",
+ "seconds": 0.5,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "135 passed",
+ "operations": [],
+ "public_key_calls": 0,
+ "call_sites": 0,
+ "calls_by_family": {},
+ "post_quantum_algorithms": []
+}

@@ -1,0 +1,186 @@
+{
+ "name": "sigstore",
+ "repo": "sigstore/sigstore-python",
+ "rank": 2270,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  },
+  {
+   "step": "pip install pretend pytest-xdist",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "c98a5c4",
+ "commit_date": "2026-12-02",
+ "cryptography": "51.0.1",
+ "seconds": 11.1,
+ "test_exit": 0,
+ "test_command": "pytest test/unit",
+ "test_summary": "212 passed, 19 skipped, 2 xpassed, 22 warnings",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 5,
+   "sites": 4
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 293,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-secp256k1",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 3
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 241,
+   "sites": 5
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 9,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 33,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 5,
+   "sites": 5
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 94,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "load",
+   "calls": 24,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 39,
+   "sites": 3
+  }
+ ],
+ "public_key_calls": 772,
+ "call_sites": 41,
+ "calls_by_family": {
+  "unknown": 39,
+  "classical": 733
+ },
+ "post_quantum_algorithms": []
+}

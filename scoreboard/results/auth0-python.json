@@ -1,0 +1,62 @@
+{
+ "name": "auth0-python",
+ "repo": "auth0/auth0-python",
+ "rank": 1415,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install mock aioresponses pytest-aiohttp pytest-asyncio callee responses",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "301b861",
+ "commit_date": "2026-11-23",
+ "cryptography": "51.0.1",
+ "seconds": 23.5,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "725 passed, 4 skipped, 19 warnings",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 17,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 23,
+ "call_sites": 3,
+ "calls_by_family": {
+  "classical": 23
+ },
+ "post_quantum_algorithms": []
+}

@@ -1,0 +1,50 @@
+{
+ "name": "http-ece",
+ "repo": "martinthomson/encrypted-content-encoding",
+ "rank": 1176,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[dev]",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "b4e6712",
+ "commit_date": "2026-12-05",
+ "cryptography": "51.0.1",
+ "seconds": 0.4,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "17 passed, 2 skipped",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 6,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 21,
+ "call_sites": 3,
+ "calls_by_family": {
+  "classical": 21
+ },
+ "post_quantum_algorithms": []
+}

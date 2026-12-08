@@ -1,0 +1,4933 @@
+{
+ "measured": "2026-12-08",
+ "packages": [
+  {
+   "name": "adal",
+   "repo": "AzureAD/azure-activedirectory-library-for-python",
+   "rank": 807,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "e546d35",
+   "commit_date": "2023-07-02",
+   "cryptography": "51.0.1",
+   "seconds": 1.1,
+   "test_exit": 1,
+   "test_command": "pytest ",
+   "test_summary": "3 failed, 83 passed, 1 skipped, 106 warnings",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "no public-key operations seen"
+  },
+  {
+   "name": "aioquic",
+   "repo": "aiortc/aioquic",
+   "rank": 1746,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "41bffc5",
+   "commit_date": "2026-12-06",
+   "cryptography": "51.0.1",
+   "seconds": 26.9,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "953 passed, 397 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 705,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 34,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 6,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 20,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 39,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 13,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 638,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 597,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 1318,
+     "sites": 3
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1575,
+     "sites": 4
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1318,
+     "sites": 3
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 101,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 115,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 134,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 115,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 6786,
+   "call_sites": 39,
+   "calls_by_family": {
+    "lattice": 465,
+    "classical": 6321
+   },
+   "post_quantum_algorithms": [
+    "ML-KEM-768"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "apprise",
+   "repo": "caronc/apprise",
+   "rank": 1290,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "1b1b35e",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 978.2,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "5083 passed, 32 skipped",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 250,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 169,
+     "sites": 4
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 231,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 212,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 147,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 351,
+     "sites": 4
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 630,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 18,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 90,
+     "sites": 24
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 36,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 149,
+     "sites": 32
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 66,
+     "sites": 10
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 180,
+     "sites": 10
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 80,
+     "sites": 10
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 5,
+     "sites": 3
+    }
+   ],
+   "public_key_calls": 2624,
+   "call_sites": 116,
+   "calls_by_family": {
+    "classical": 2619,
+    "unknown": 5
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "asyncssh",
+   "repo": "ronf/asyncssh",
+   "rank": 947,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "ab30aef",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 2.1,
+   "test_exit": 0,
+   "test_command": "pytest tests/test_kex.py",
+   "test_summary": "13 passed, 2 skipped, 106 subtests passed",
+   "operations": [
+    {
+     "algorithm": "DH-1024",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-2048",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 38,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-3072",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 14,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-4096",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-6144",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-8192",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 8,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 65,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-521",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-secp256k1",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 50,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 47,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 11,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-1024",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 3,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 349,
+   "call_sites": 21,
+   "calls_by_family": {
+    "classical": 327,
+    "lattice": 22
+   },
+   "post_quantum_algorithms": [
+    "ML-KEM-1024",
+    "ML-KEM-768"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "auth0-python",
+   "repo": "auth0/auth0-python",
+   "rank": 1415,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "301b861",
+   "commit_date": "2026-11-23",
+   "cryptography": "51.0.1",
+   "seconds": 23.5,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "725 passed, 4 skipped, 19 warnings",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 17,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 23,
+   "call_sites": 3,
+   "calls_by_family": {
+    "classical": 23
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "authlib",
+   "repo": "authlib/authlib",
+   "rank": 218,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "463ff2b",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 9.2,
+   "test_exit": 0,
+   "test_command": "pytest tests/jose tests/core",
+   "test_summary": "910 passed, 2 skipped, 1 warning",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 83,
+     "sites": 7
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 22,
+     "sites": 4
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 179,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 15,
+     "sites": 4
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 14,
+     "sites": 6
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 25,
+     "sites": 7
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 35,
+     "sites": 6
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 22,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 11,
+     "sites": 8
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 166,
+     "sites": 7
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 118,
+     "sites": 13
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 92,
+     "sites": 13
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 246,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 120,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 124,
+     "sites": 2
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 1318,
+   "call_sites": 73,
+   "calls_by_family": {
+    "classical": 1318
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "cloud-sql-python-connector",
+   "repo": "GoogleCloudPlatform/cloud-sql-python-connector",
+   "rank": 1244,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "b26e308",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 47.6,
+   "test_exit": 0,
+   "test_command": "pytest tests/unit",
+   "test_summary": "294 passed, 2 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 197,
+     "sites": 5
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 72,
+     "sites": 5
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 149,
+     "sites": 5
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 26,
+     "sites": 12
+    }
+   ],
+   "public_key_calls": 446,
+   "call_sites": 28,
+   "calls_by_family": {
+    "unknown": 26,
+    "classical": 420
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "django-anymail",
+   "repo": "anymail/django-anymail",
+   "rank": 2191,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "0644a1c",
+   "commit_date": "2026-11-24",
+   "cryptography": "48.0.1",
+   "seconds": 49.2,
+   "test_exit": 1,
+   "test_command": "pytest ",
+   "test_summary": "71 skipped, 20 warnings, 1383 errors",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "not measured"
+  },
+  {
+   "name": "djangorestframework-simplejwt",
+   "repo": "jazzband/djangorestframework-simplejwt",
+   "rank": 1430,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "4949330",
+   "commit_date": "2026-11-03",
+   "cryptography": "51.0.1",
+   "seconds": 4.4,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "192 passed, 153 warnings, 30 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 14,
+     "sites": 9
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 14,
+     "sites": 9
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 14,
+     "sites": 9
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 8
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 8
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 8
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 21,
+     "sites": 12
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 13,
+     "sites": 12
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 3,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 123,
+   "call_sites": 16,
+   "calls_by_family": {
+    "classical": 123
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "dnspython",
+   "repo": "rthalley/dnspython",
+   "rank": 117,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "8b9dc46",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 2.6,
+   "test_exit": 0,
+   "test_command": "pytest tests/test_dnssec.py tests/test_dnssecalgs.py tests/test_nsec3.py",
+   "test_summary": "126 passed, 4 skipped, 27 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 10,
+     "sites": 5
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 8,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 9,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 15,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 31,
+     "sites": 13
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 72,
+     "sites": 6
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 68,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 17,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 14,
+     "sites": 8
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 23,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 17,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 9,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 13,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 9,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 18,
+     "sites": 4
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 6,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 394,
+   "call_sites": 51,
+   "calls_by_family": {
+    "classical": 365,
+    "lattice": 29
+   },
+   "post_quantum_algorithms": [
+    "ML-DSA-44"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "fastapi-sso",
+   "repo": "tomasvotava/fastapi-sso",
+   "rank": 1605,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "d5ed5ec",
+   "commit_date": "2026-11-30",
+   "cryptography": "51.0.1",
+   "seconds": 2.1,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "301 passed, 7 warnings",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 27,
+   "call_sites": 5,
+   "calls_by_family": {
+    "classical": 27
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "firebase-admin",
+   "repo": "firebase/firebase-admin-python",
+   "rank": 886,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "8fe9cb9",
+   "commit_date": "2026-12-04",
+   "cryptography": "51.0.1",
+   "seconds": 52.1,
+   "test_exit": 0,
+   "test_command": "pytest tests",
+   "test_summary": "4141 passed, 249 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 65,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 34,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 62,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 164,
+   "call_sites": 11,
+   "calls_by_family": {
+    "classical": 164
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "flask-jwt-extended",
+   "repo": "vimalloc/flask-jwt-extended",
+   "rank": 1901,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "353551c",
+   "commit_date": "2026-12-04",
+   "cryptography": "51.0.1",
+   "seconds": 1.1,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "184 passed, 1 skipped",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 4,
+   "call_sites": 2,
+   "calls_by_family": {
+    "classical": 4
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "google-auth",
+   "repo": "googleapis/google-cloud-python",
+   "rank": 81,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "3f5856ae",
+   "commit_date": "2026-12-08",
+   "cryptography": "51.0.1",
+   "seconds": 84.9,
+   "test_exit": 0,
+   "test_command": "pytest tests",
+   "test_summary": "2407 passed, 2 skipped, 113 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 53,
+     "sites": 7
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 44,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 233,
+     "sites": 12
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 140,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 100,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 598,
+   "call_sites": 23,
+   "calls_by_family": {
+    "classical": 598
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "http-ece",
+   "repo": "martinthomson/encrypted-content-encoding",
+   "rank": 1176,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "b4e6712",
+   "commit_date": "2026-12-05",
+   "cryptography": "51.0.1",
+   "seconds": 0.4,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "17 passed, 2 skipped",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 6,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 21,
+   "call_sites": 3,
+   "calls_by_family": {
+    "classical": 21
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "joserfc",
+   "repo": "authlib/joserfc",
+   "rank": 234,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "e65b379",
+   "commit_date": "2026-11-19",
+   "cryptography": "51.0.1",
+   "seconds": 9.9,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "327 passed, 91 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 116,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 35,
+     "sites": 6
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 160,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 12,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 27,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 13,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "load",
+     "calls": 10,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 166,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 55,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-521",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 48,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 13,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 28,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 17,
+     "sites": 3
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 15,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 11,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 40,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 11,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 16,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 25,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 23,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 47,
+     "sites": 3
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 26,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 24,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 84,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 30,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 46,
+     "sites": 2
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 16,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 1223,
+   "call_sites": 24,
+   "calls_by_family": {
+    "classical": 1223
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "jwcrypto",
+   "repo": "latchset/jwcrypto",
+   "rank": 892,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "e3a89d5",
+   "commit_date": "2026-12-02",
+   "cryptography": "51.0.1",
+   "seconds": 12.4,
+   "test_exit": 0,
+   "test_command": "pytest jwcrypto",
+   "test_summary": "185 passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-brainpoolP256r1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-brainpoolP384r1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-brainpoolP512r1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-521",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 9,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 10,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP256r1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP256r1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP384r1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP384r1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP512r1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-brainpoolP512r1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 10,
+     "sites": 4
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 23,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 18,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 8,
+     "sites": 3
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "X448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 14,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 14,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 14,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 6,
+     "sites": 3
+    }
+   ],
+   "public_key_calls": 321,
+   "call_sites": 32,
+   "calls_by_family": {
+    "lattice": 114,
+    "classical": 207
+   },
+   "post_quantum_algorithms": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "jwt",
+   "repo": "GehirnInc/python-jwt",
+   "rank": 2492,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "81312b5",
+   "commit_date": "2025-06-23",
+   "cryptography": "51.0.1",
+   "seconds": 4.1,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "48 passed, 323 warnings",
+   "operations": [
+    {
+     "algorithm": "DSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 24,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 33,
+   "call_sites": 4,
+   "calls_by_family": {
+    "classical": 33
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "mitmproxy",
+   "repo": "mitmproxy/mitmproxy",
+   "rank": 1961,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "ea51194",
+   "commit_date": "2026-12-08",
+   "cryptography": "50.0.2",
+   "seconds": 3.8,
+   "test_exit": 0,
+   "test_command": "pytest test/mitmproxy/test_certs.py test/mitmproxy/addons/test_tlsconfig.py test/mitmproxy/proxy/layers/test_tls.py",
+   "test_summary": "92 passed, 2 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 17,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 28,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 38,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 44,
+     "sites": 6
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 12,
+     "sites": 2
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 11,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 201,
+   "call_sites": 14,
+   "calls_by_family": {
+    "classical": 174,
+    "lattice": 16,
+    "unknown": 11
+   },
+   "post_quantum_algorithms": [
+    "ML-KEM-768"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "msal",
+   "repo": "AzureAD/microsoft-authentication-library-for-python",
+   "rank": 195,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "bded4eb",
+   "commit_date": "2026-12-07",
+   "cryptography": "51.0.1",
+   "seconds": 1.7,
+   "test_exit": 2,
+   "test_command": "pytest tests",
+   "test_summary": "1 skipped, 4 errors",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 2,
+   "call_sites": 2,
+   "calls_by_family": {
+    "unknown": 1,
+    "classical": 1
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "not measured"
+  },
+  {
+   "name": "msoffcrypto-tool",
+   "repo": "nolze/msoffcrypto-tool",
+   "rank": 853,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "bdb71ea",
+   "commit_date": "2026-11-05",
+   "cryptography": "51.0.1",
+   "seconds": 5.5,
+   "test_exit": 1,
+   "test_command": "pytest ",
+   "test_summary": "1 failed, 10 passed, 19 subtests passed",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "no public-key operations seen"
+  },
+  {
+   "name": "oauthlib",
+   "repo": "oauthlib/oauthlib",
+   "rank": 132,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "179287a",
+   "commit_date": "2026-10-30",
+   "cryptography": "51.0.1",
+   "seconds": 3.8,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "900 passed, 2 skipped, 10 warnings, 39 subtests passed",
+   "operations": [
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 53,
+     "sites": 5
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 23,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 29,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 7,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 119,
+   "call_sites": 9,
+   "calls_by_family": {
+    "classical": 119
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "paramiko",
+   "repo": "paramiko/paramiko",
+   "rank": 287,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "e930732",
+   "commit_date": "2026-12-06",
+   "cryptography": "51.0.1",
+   "seconds": 82.1,
+   "test_exit": 0,
+   "test_command": "pytest tests",
+   "test_summary": "551 passed, 18 skipped, 3 warnings, 13 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 95,
+     "sites": 8
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 16,
+     "sites": 5
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 7,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 15,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 15,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 280,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 191,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 186,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4098",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4098",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 368,
+     "sites": 2
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 408,
+     "sites": 3
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 380,
+     "sites": 4
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 183,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 183,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 200,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 183,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 2742,
+   "call_sites": 33,
+   "calls_by_family": {
+    "classical": 1993,
+    "lattice": 749
+   },
+   "post_quantum_algorithms": [
+    "ML-KEM-768"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "pdfminer-six",
+   "repo": "pdfminer/pdfminer.six",
+   "rank": 343,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "0bd9253",
+   "commit_date": "2026-11-23",
+   "cryptography": "51.0.1",
+   "seconds": 8.0,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "250 passed",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "no public-key operations seen"
+  },
+  {
+   "name": "proxy-py",
+   "repo": "abhinavsingh/proxy.py",
+   "rank": 2151,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "fec682b",
+   "commit_date": "2025-03-23",
+   "cryptography": "ModuleNotFoundError: No module named 'cryptography'",
+   "seconds": 57.8,
+   "test_exit": 1,
+   "test_command": "pytest ",
+   "test_summary": "9 failed, 238 passed",
+   "operations": [
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 35,
+     "sites": 6
+    }
+   ],
+   "public_key_calls": 35,
+   "call_sites": 6,
+   "calls_by_family": {
+    "unknown": 35
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "TLS only"
+  },
+  {
+   "name": "py-vapid",
+   "repo": "mozilla-services/vapid",
+   "rank": 1007,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "e6a361e",
+   "commit_date": "2026-10-14",
+   "cryptography": "51.0.1",
+   "seconds": 0.6,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "18 passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 17,
+     "sites": 4
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 31,
+   "call_sites": 8,
+   "calls_by_family": {
+    "classical": 31
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "pyjwt",
+   "repo": "jpadilla/pyjwt",
+   "rank": 35,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "0d231bf",
+   "commit_date": "2026-11-26",
+   "cryptography": "51.0.1",
+   "seconds": 7.0,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "473 passed, 4 skipped",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 23,
+     "sites": 7
+    },
+    {
+     "algorithm": "EC-secp192r1",
+     "family": "classical",
+     "operation": "load",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-secp256k1",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 32,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 9,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 14,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 18,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 18,
+     "sites": 6
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 15,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 191,
+   "call_sites": 30,
+   "calls_by_family": {
+    "classical": 191
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "pyopenssl",
+   "repo": "pyca/pyopenssl",
+   "rank": 191,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "edd41a0",
+   "commit_date": "2026-12-02",
+   "cryptography": "51.0.1",
+   "seconds": 6.7,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "435 passed, 490 warnings",
+   "operations": [
+    {
+     "algorithm": "DSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "Ed448",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 20,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 5
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 20,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 2
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 77,
+   "call_sites": 16,
+   "calls_by_family": {
+    "classical": 77
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "pyspnego",
+   "repo": "jborean93/pyspnego",
+   "rank": 973,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "39156bf",
+   "commit_date": "2026-12-08",
+   "cryptography": "51.0.1",
+   "seconds": 2.8,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "607 passed, 96 skipped",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 80,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 86,
+   "call_sites": 3,
+   "calls_by_family": {
+    "unknown": 80,
+    "classical": 6
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "python-jose",
+   "repo": "mpdavis/python-jose",
+   "rank": 663,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "018b310",
+   "commit_date": "2025-05-28",
+   "cryptography": "51.0.1",
+   "seconds": 17.0,
+   "test_exit": 1,
+   "test_command": "pytest ",
+   "test_summary": "1 failed, 457 passed, 12 skipped, 6 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 30,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 7,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 45,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 39,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 135,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 20,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "decrypt",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "encrypt",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 76,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 9,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 403,
+   "call_sites": 11,
+   "calls_by_family": {
+    "classical": 403
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "pywebpush",
+   "repo": "web-push-libs/pywebpush",
+   "rank": 1043,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "c682edc",
+   "commit_date": "2026-12-02",
+   "cryptography": "51.0.1",
+   "seconds": 0.9,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "42 passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 58,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 38,
+     "sites": 9
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 23,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 9,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 128,
+   "call_sites": 14,
+   "calls_by_family": {
+    "classical": 128
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "securesystemslib",
+   "repo": "secure-systems-lab/securesystemslib",
+   "rank": 2093,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "5643e08",
+   "commit_date": "2026-12-07",
+   "cryptography": "50.0.2",
+   "seconds": 1.5,
+   "test_exit": 0,
+   "test_command": "pytest tests",
+   "test_summary": "96 passed, 4 skipped, 12 warnings, 30 subtests passed",
+   "operations": [
+    {
+     "algorithm": "DSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "DSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 57,
+     "sites": 7
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 16,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 14,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 8,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 22,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 48,
+     "sites": 8
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 23,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 55,
+     "sites": 7
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 90,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "load",
+     "calls": 25,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 20,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 8,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 34,
+     "sites": 6
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 8,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 512,
+   "call_sites": 26,
+   "calls_by_family": {
+    "classical": 435,
+    "lattice": 77
+   },
+   "post_quantum_algorithms": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "sendgrid",
+   "repo": "sendgrid/sendgrid-python",
+   "rank": 782,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "76788e7",
+   "commit_date": "2025-09-19",
+   "cryptography": "51.0.1",
+   "seconds": 29.1,
+   "test_exit": 1,
+   "test_command": "pytest test",
+   "test_summary": "232 failed, 116 passed, 87 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 231,
+     "sites": 231
+    }
+   ],
+   "public_key_calls": 241,
+   "call_sites": 233,
+   "calls_by_family": {
+    "classical": 10,
+    "unknown": 231
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "not measured"
+  },
+  {
+   "name": "service-identity",
+   "repo": "pyca/service-identity",
+   "rank": 891,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "bc8a796",
+   "commit_date": "2026-12-01",
+   "cryptography": "51.0.1",
+   "seconds": 0.5,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "135 passed",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "no public-key operations seen"
+  },
+  {
+   "name": "signxml",
+   "repo": "XML-Security/signxml",
+   "rank": 2195,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "2786396",
+   "commit_date": "2026-12-02",
+   "cryptography": "51.0.1",
+   "seconds": 0.9,
+   "test_exit": 0,
+   "test_command": "pytest test",
+   "test_summary": "2 passed, 22 skipped, 55 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 14,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 15,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 48,
+   "call_sites": 5,
+   "calls_by_family": {
+    "classical": 41,
+    "lattice": 7
+   },
+   "post_quantum_algorithms": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "sigstore",
+   "repo": "sigstore/sigstore-python",
+   "rank": 2270,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "c98a5c4",
+   "commit_date": "2026-12-02",
+   "cryptography": "51.0.1",
+   "seconds": 11.1,
+   "test_exit": 0,
+   "test_command": "pytest test/unit",
+   "test_summary": "212 passed, 19 skipped, 2 xpassed, 22 warnings",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 4
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 293,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-secp256k1",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 4,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 241,
+     "sites": 5
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 9,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 33,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 5,
+     "sites": 5
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 94,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 4,
+     "sites": 4
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-3072",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "load",
+     "calls": 24,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-4096",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "TLS-group-unknown",
+     "family": "unknown",
+     "operation": "tls-handshake",
+     "calls": 39,
+     "sites": 3
+    }
+   ],
+   "public_key_calls": 772,
+   "call_sites": 41,
+   "calls_by_family": {
+    "unknown": 39,
+    "classical": 733
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "simple-salesforce",
+   "repo": "simple-salesforce/simple-salesforce",
+   "rank": 850,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "6b81ffd",
+   "commit_date": "2026-12-03",
+   "cryptography": "51.0.1",
+   "seconds": 124.0,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "204 passed, 24 skipped, 117 subtests passed",
+   "operations": [
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 10,
+   "call_sites": 1,
+   "calls_by_family": {
+    "classical": 10
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "smbprotocol",
+   "repo": "jborean93/smbprotocol",
+   "rank": 1436,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "8ac3b2c",
+   "commit_date": "2026-12-08",
+   "cryptography": "51.0.1",
+   "seconds": 5.1,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "571 passed, 531 skipped",
+   "operations": [],
+   "public_key_calls": 0,
+   "call_sites": 0,
+   "calls_by_family": {},
+   "post_quantum_algorithms": [],
+   "bucket": "no public-key operations seen"
+  },
+  {
+   "name": "social-auth-core",
+   "repo": "python-social-auth/social-core",
+   "rank": 1784,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "7f84bc0",
+   "commit_date": "2026-12-08",
+   "cryptography": "51.0.1",
+   "seconds": 104.5,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "2766 passed, 206 skipped, 28 warnings, 2726 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 6,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 2
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 10,
+     "sites": 6
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 56,
+     "sites": 9
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 776,
+     "sites": 22
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 870,
+     "sites": 9
+    }
+   ],
+   "public_key_calls": 1733,
+   "call_sites": 42,
+   "calls_by_family": {
+    "classical": 1733
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "standardwebhooks",
+   "repo": "standard-webhooks/standard-webhooks",
+   "rank": 1416,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "d897a9f",
+   "commit_date": "2026-12-04",
+   "cryptography": "51.0.1",
+   "seconds": 0.8,
+   "test_exit": 0,
+   "test_command": "pytest ",
+   "test_summary": "90 passed",
+   "operations": [
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 40,
+     "sites": 3
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 21,
+     "sites": 3
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 14,
+     "sites": 2
+    }
+   ],
+   "public_key_calls": 75,
+   "call_sites": 8,
+   "calls_by_family": {
+    "classical": 75
+   },
+   "post_quantum_algorithms": [],
+   "bucket": "classical only"
+  },
+  {
+   "name": "twisted",
+   "repo": "twisted/twisted",
+   "rank": 1068,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "d0d9334",
+   "commit_date": "2026-11-30",
+   "cryptography": "51.0.1",
+   "seconds": 62.9,
+   "test_exit": 1,
+   "test_command": "pytest src/twisted/conch/test",
+   "test_summary": "2 failed, 1084 passed, 23 skipped, 2953 warnings",
+   "operations": [
+    {
+     "algorithm": "DH-1536",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "DH-2048",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 22,
+     "sites": 1
+    },
+    {
+     "algorithm": "DSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 195,
+     "sites": 1
+    },
+    {
+     "algorithm": "DSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 1
+    },
+    {
+     "algorithm": "DSA-1024",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 21,
+     "sites": 6
+    },
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 46,
+     "sites": 7
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-384",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "EC-P-521",
+     "family": "classical",
+     "operation": "load",
+     "calls": 6,
+     "sites": 3
+    },
+    {
+     "algorithm": "ECDH-P-256",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 12,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-384",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDH-P-521",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-384",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-521",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 7,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 119,
+     "sites": 3
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 5,
+     "sites": 2
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 4,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 30,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "load",
+     "calls": 31,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 26,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-1024",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 26,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "load",
+     "calls": 491,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "sign",
+     "calls": 190,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 158,
+     "sites": 4
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "exchange",
+     "calls": 235,
+     "sites": 3
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "keygen",
+     "calls": 239,
+     "sites": 4
+    },
+    {
+     "algorithm": "X25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 235,
+     "sites": 3
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "decapsulate",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "encapsulate",
+     "calls": 9,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "keygen",
+     "calls": 2,
+     "sites": 2
+    },
+    {
+     "algorithm": "ML-KEM-768",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 9,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 2164,
+   "call_sites": 45,
+   "calls_by_family": {
+    "classical": 2143,
+    "lattice": 21
+   },
+   "post_quantum_algorithms": [
+    "ML-KEM-768"
+   ],
+   "bucket": "post-quantum"
+  },
+  {
+   "name": "webauthn",
+   "repo": "duo-labs/py_webauthn",
+   "rank": 1107,
+   "status": "traced",
+   "python": "3.13.18",
+   "commit": "c9ba2b7",
+   "commit_date": "2026-10-08",
+   "cryptography": "51.0.1",
+   "seconds": 1.6,
+   "test_exit": 0,
+   "test_command": "pytest tests",
+   "test_summary": "200 passed, 3 subtests passed",
+   "operations": [
+    {
+     "algorithm": "EC-P-256",
+     "family": "classical",
+     "operation": "load",
+     "calls": 2,
+     "sites": 1
+    },
+    {
+     "algorithm": "ECDSA-P-256",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 9,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "load",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "Ed25519",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 3,
+     "sites": 1
+    },
+    {
+     "algorithm": "RSA-2048",
+     "family": "classical",
+     "operation": "verify",
+     "calls": 10,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-44",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-65",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "load",
+     "calls": 1,
+     "sites": 1
+    },
+    {
+     "algorithm": "ML-DSA-87",
+     "family": "lattice",
+     "operation": "verify",
+     "calls": 1,
+     "sites": 1
+    }
+   ],
+   "public_key_calls": 33,
+   "call_sites": 9,
+   "calls_by_family": {
+    "classical": 27,
+    "lattice": 6
+   },
+   "post_quantum_algorithms": [
+    "ML-DSA-44",
+    "ML-DSA-65",
+    "ML-DSA-87"
+   ],
+   "bucket": "post-quantum"
+  }
+ ]
+}

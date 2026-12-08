@@ -1,0 +1,55 @@
+{
+ "name": "flask-jwt-extended",
+ "repo": "vimalloc/flask-jwt-extended",
+ "rank": 1901,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[asymmetric_crypto]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install python-dateutil",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "353551c",
+ "commit_date": "2026-12-04",
+ "cryptography": "51.0.1",
+ "seconds": 1.1,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "184 passed, 1 skipped",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 4,
+ "call_sites": 2,
+ "calls_by_family": {
+  "classical": 4
+ },
+ "post_quantum_algorithms": []
+}

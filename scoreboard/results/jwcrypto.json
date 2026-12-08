@@ -1,0 +1,454 @@
+{
+ "name": "jwcrypto",
+ "repo": "latchset/jwcrypto",
+ "rank": 892,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "e3a89d5",
+ "commit_date": "2026-12-02",
+ "cryptography": "51.0.1",
+ "seconds": 12.4,
+ "test_exit": 0,
+ "test_command": "pytest jwcrypto",
+ "test_summary": "185 passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 12,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-brainpoolP256r1",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-brainpoolP384r1",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-brainpoolP512r1",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-secp256k1",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-384",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-521",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 9,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 10,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP256r1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP256r1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP384r1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP384r1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP512r1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-brainpoolP512r1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 10,
+   "sites": 4
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 3,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 23,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 18,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 6,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 8,
+   "sites": 3
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 14,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 14,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 14,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 6,
+   "sites": 3
+  }
+ ],
+ "public_key_calls": 321,
+ "call_sites": 32,
+ "calls_by_family": {
+  "lattice": 114,
+  "classical": 207
+ },
+ "post_quantum_algorithms": [
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87"
+ ]
+}

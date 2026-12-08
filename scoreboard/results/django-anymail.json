@@ -1,0 +1,39 @@
+{
+ "name": "django-anymail",
+ "repo": "anymail/django-anymail",
+ "rank": 2191,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[amazon-ses,postal,resend]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group tests",
+   "exit": 0
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  },
+  {
+   "step": "pip install django pytest-django responses mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "0644a1c",
+ "commit_date": "2026-11-24",
+ "cryptography": "48.0.1",
+ "seconds": 49.2,
+ "test_exit": 1,
+ "test_command": "pytest ",
+ "test_summary": "71 skipped, 20 warnings, 1383 errors",
+ "operations": [],
+ "public_key_calls": 0,
+ "call_sites": 0,
+ "calls_by_family": {},
+ "post_quantum_algorithms": []
+}

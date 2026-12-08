@@ -1,0 +1,31 @@
+{
+ "name": "adal",
+ "repo": "AzureAD/azure-activedirectory-library-for-python",
+ "rank": 807,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install httpretty mock pylint",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "e546d35",
+ "commit_date": "2023-07-02",
+ "cryptography": "51.0.1",
+ "seconds": 1.1,
+ "test_exit": 1,
+ "test_command": "pytest ",
+ "test_summary": "3 failed, 83 passed, 1 skipped, 106 warnings",
+ "operations": [],
+ "public_key_calls": 0,
+ "call_sites": 0,
+ "calls_by_family": {},
+ "post_quantum_algorithms": []
+}

@@ -1,0 +1,41 @@
+{
+ "name": "proxy-py",
+ "repo": "abhinavsingh/proxy.py",
+ "rank": 2151,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[testing]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install pytest-asyncio pytest-mock httpx h2 hpack",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "fec682b",
+ "commit_date": "2025-03-23",
+ "cryptography": "ModuleNotFoundError: No module named 'cryptography'",
+ "seconds": 57.8,
+ "test_exit": 1,
+ "test_command": "pytest ",
+ "test_summary": "9 failed, 238 passed",
+ "operations": [
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 35,
+   "sites": 6
+  }
+ ],
+ "public_key_calls": 35,
+ "call_sites": 6,
+ "calls_by_family": {
+  "unknown": 35
+ },
+ "post_quantum_algorithms": []
+}

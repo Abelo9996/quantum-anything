@@ -1,0 +1,60 @@
+{
+ "name": "pyspnego",
+ "repo": "jborean93/pyspnego",
+ "rank": 973,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 1
+  },
+  {
+   "step": "pip install pytest-mock k5test ruamel.yaml",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "39156bf",
+ "commit_date": "2026-12-08",
+ "cryptography": "51.0.1",
+ "seconds": 2.8,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "607 passed, 96 skipped",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 80,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 86,
+ "call_sites": 3,
+ "calls_by_family": {
+  "unknown": 80,
+  "classical": 6
+ },
+ "post_quantum_algorithms": []
+}

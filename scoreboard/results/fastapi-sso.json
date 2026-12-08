@@ -1,0 +1,55 @@
+{
+ "name": "fastapi-sso",
+ "repo": "tomasvotava/fastapi-sso",
+ "rank": 1605,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[crypto]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install pytest-asyncio httpx pytest-mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "d5ed5ec",
+ "commit_date": "2026-11-30",
+ "cryptography": "51.0.1",
+ "seconds": 2.1,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "301 passed, 7 warnings",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 12,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 27,
+ "call_sites": 5,
+ "calls_by_family": {
+  "classical": 27
+ },
+ "post_quantum_algorithms": []
+}

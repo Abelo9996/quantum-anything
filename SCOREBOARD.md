@@ -1,0 +1,79 @@
+# Post-quantum scoreboard for Python packages
+
+**10 of 33** widely downloaded Python packages ran a post-quantum algorithm in their own test suite.
+
+Every package here is among the most downloaded on PyPI and depends on the `cryptography` library. For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, and counted the public-key operations that really executed.
+
+Measured 2026-12-08 on GitHub-hosted Linux runners. Reproduce it with the `scoreboard` workflow in this repository.
+
+## What this is and is not
+
+- It reports what each project's tests executed on that day, at the commit shown.
+- It is **not a security rating**. A package can support post-quantum algorithms without testing them, can leave the choice to its users, or can have no reason to use public-key cryptography in the first place.
+- "Classical only" means the tests exercised RSA, elliptic curves or Diffie-Hellman and nothing post-quantum. Often that is because no standard exists yet for what the package does.
+- Only operations made through the `cryptography` library and Python's `ssl` module are seen.
+
+## Ran post-quantum algorithms
+
+| package | PyPI rank | commit | tests | public-key calls | call sites | post-quantum calls | algorithms |
+|---|---|---|---|---|---|---|---|
+| [dnspython](https://github.com/rthalley/dnspython) | 117 | `8b9dc46` | 126 passed, 4 skipped, 27 subtests passed | 394 | 51 | 29 | ML-DSA-44 |
+| [paramiko](https://github.com/paramiko/paramiko) | 287 | `e930732` | 551 passed, 18 skipped, 3 warnings, 13 subtests passed | 2,742 | 33 | 749 | ML-KEM-768 |
+| [jwcrypto](https://github.com/latchset/jwcrypto) | 892 | `e3a89d5` | 185 passed | 321 | 32 | 114 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
+| [asyncssh](https://github.com/ronf/asyncssh) | 947 | `ab30aef` | 13 passed, 2 skipped, 106 subtests passed | 349 | 21 | 22 | ML-KEM-1024, ML-KEM-768 |
+| [twisted](https://github.com/twisted/twisted) | 1068 | `d0d9334` | 2 failed, 1084 passed, 23 skipped, 2953 warnings | 2,164 | 45 | 21 | ML-KEM-768 |
+| [webauthn](https://github.com/duo-labs/py_webauthn) | 1107 | `c9ba2b7` | 200 passed, 3 subtests passed | 33 | 9 | 6 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
+| [aioquic](https://github.com/aiortc/aioquic) | 1746 | `41bffc5` | 953 passed, 397 subtests passed | 6,786 | 39 | 465 | ML-KEM-768 |
+| [mitmproxy](https://github.com/mitmproxy/mitmproxy) | 1961 | `ea51194` | 92 passed, 2 warnings | 201 | 14 | 16 | ML-KEM-768 |
+| [securesystemslib](https://github.com/secure-systems-lab/securesystemslib) | 2093 | `5643e08` | 96 passed, 4 skipped, 12 warnings, 30 subtests passed | 512 | 26 | 77 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
+| [signxml](https://github.com/XML-Security/signxml) | 2195 | `2786396` | 2 passed, 22 skipped, 55 subtests passed | 48 | 5 | 7 | ML-DSA-44, ML-DSA-65, ML-DSA-87 |
+
+## Classical only
+
+| package | PyPI rank | commit | tests | public-key calls | call sites |
+|---|---|---|---|---|---|
+| [pyjwt](https://github.com/jpadilla/pyjwt) | 35 | `0d231bf` | 473 passed, 4 skipped | 191 | 30 |
+| [google-auth](https://github.com/googleapis/google-cloud-python) | 81 | `3f5856ae` | 2407 passed, 2 skipped, 113 warnings | 598 | 23 |
+| [oauthlib](https://github.com/oauthlib/oauthlib) | 132 | `179287a` | 900 passed, 2 skipped, 10 warnings, 39 subtests passed | 119 | 9 |
+| [pyopenssl](https://github.com/pyca/pyopenssl) | 191 | `edd41a0` | 435 passed, 490 warnings | 77 | 16 |
+| [authlib](https://github.com/authlib/authlib) | 218 | `463ff2b` | 910 passed, 2 skipped, 1 warning | 1,318 | 73 |
+| [joserfc](https://github.com/authlib/joserfc) | 234 | `e65b379` | 327 passed, 91 subtests passed | 1,223 | 24 |
+| [python-jose](https://github.com/mpdavis/python-jose) | 663 | `018b310` | 1 failed, 457 passed, 12 skipped, 6 warnings | 403 | 11 |
+| [simple-salesforce](https://github.com/simple-salesforce/simple-salesforce) | 850 | `6b81ffd` | 204 passed, 24 skipped, 117 subtests passed | 10 | 1 |
+| [firebase-admin](https://github.com/firebase/firebase-admin-python) | 886 | `8fe9cb9` | 4141 passed, 249 warnings | 164 | 11 |
+| [pyspnego](https://github.com/jborean93/pyspnego) | 973 | `39156bf` | 607 passed, 96 skipped | 86 | 3 |
+| [py-vapid](https://github.com/mozilla-services/vapid) | 1007 | `e6a361e` | 18 passed | 31 | 8 |
+| [pywebpush](https://github.com/web-push-libs/pywebpush) | 1043 | `c682edc` | 42 passed | 128 | 14 |
+| [http-ece](https://github.com/martinthomson/encrypted-content-encoding) | 1176 | `b4e6712` | 17 passed, 2 skipped | 21 | 3 |
+| [cloud-sql-python-connector](https://github.com/GoogleCloudPlatform/cloud-sql-python-connector) | 1244 | `b26e308` | 294 passed, 2 warnings | 446 | 28 |
+| [apprise](https://github.com/caronc/apprise) | 1290 | `1b1b35e` | 5083 passed, 32 skipped | 2,624 | 116 |
+| [auth0-python](https://github.com/auth0/auth0-python) | 1415 | `301b861` | 725 passed, 4 skipped, 19 warnings | 23 | 3 |
+| [standardwebhooks](https://github.com/standard-webhooks/standard-webhooks) | 1416 | `d897a9f` | 90 passed | 75 | 8 |
+| [djangorestframework-simplejwt](https://github.com/jazzband/djangorestframework-simplejwt) | 1430 | `4949330` | 192 passed, 153 warnings, 30 subtests passed | 123 | 16 |
+| [fastapi-sso](https://github.com/tomasvotava/fastapi-sso) | 1605 | `d5ed5ec` | 301 passed, 7 warnings | 27 | 5 |
+| [social-auth-core](https://github.com/python-social-auth/social-core) | 1784 | `7f84bc0` | 2766 passed, 206 skipped, 28 warnings, 2726 subtests passed | 1,733 | 42 |
+| [flask-jwt-extended](https://github.com/vimalloc/flask-jwt-extended) | 1901 | `353551c` | 184 passed, 1 skipped | 4 | 2 |
+| [sigstore](https://github.com/sigstore/sigstore-python) | 2270 | `c98a5c4` | 212 passed, 19 skipped, 2 xpassed, 22 warnings | 772 | 41 |
+| [jwt](https://github.com/GehirnInc/python-jwt) | 2492 | `81312b5` | 48 passed, 323 warnings | 33 | 4 |
+
+## No public-key operations seen
+
+These depend on `cryptography`, but their tests made no public-key call that the probe can see (for example they only hash, or only encrypt with shared keys).
+
+[pdfminer-six](https://github.com/pdfminer/pdfminer.six), [adal](https://github.com/AzureAD/azure-activedirectory-library-for-python), [msoffcrypto-tool](https://github.com/nolze/msoffcrypto-tool), [service-identity](https://github.com/pyca/service-identity), [smbprotocol](https://github.com/jborean93/smbprotocol)
+
+## TLS connections only
+
+Their tests opened TLS connections and made no other public-key call. Python 3.13 does not expose which key exchange a connection used, so these are not counted either way.
+
+[proxy-py](https://github.com/abhinavsingh/proxy.py)
+
+## Not measured
+
+The automatic setup could not install these or run their tests. They are listed so the denominator stays honest.
+
+| package | PyPI rank | what happened |
+|---|---|---|
+| [msal](https://github.com/AzureAD/microsoft-authentication-library-for-python) | 195 | its tests did not run cleanly here: 1 skipped, 4 errors |
+| [sendgrid](https://github.com/sendgrid/sendgrid-python) | 782 | its tests did not run cleanly here: 232 failed, 116 passed, 87 warnings |
+| [django-anymail](https://github.com/anymail/django-anymail) | 2191 | its tests did not run cleanly here: 71 skipped, 20 warnings, 1383 errors |

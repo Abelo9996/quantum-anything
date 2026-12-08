@@ -1,0 +1,80 @@
+{
+ "name": "oauthlib",
+ "repo": "oauthlib/oauthlib",
+ "rank": 132,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[rsa,signedtoken]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r requirements-test.txt",
+   "exit": 0
+  },
+  {
+   "step": "pip install mock blinker pyjwt",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "179287a",
+ "commit_date": "2026-10-30",
+ "cryptography": "51.0.1",
+ "seconds": 3.8,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "900 passed, 2 skipped, 10 warnings, 39 subtests passed",
+ "operations": [
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "load",
+   "calls": 53,
+   "sites": 5
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 23,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 29,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 119,
+ "call_sites": 9,
+ "calls_by_family": {
+  "classical": 119
+ },
+ "post_quantum_algorithms": []
+}

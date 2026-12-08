@@ -1,0 +1,132 @@
+{
+ "name": "signxml",
+ "repo": "XML-Security/signxml",
+ "rank": 2195,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test]",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "2786396",
+ "commit_date": "2026-12-02",
+ "cryptography": "51.0.1",
+ "seconds": 0.9,
+ "test_exit": 0,
+ "test_command": "pytest test",
+ "test_summary": "2 passed, 22 skipped, 55 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 14,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 15,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 48,
+ "call_sites": 5,
+ "calls_by_family": {
+  "classical": 41,
+  "lattice": 7
+ },
+ "post_quantum_algorithms": [
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87"
+ ]
+}

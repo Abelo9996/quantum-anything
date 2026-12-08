@@ -1,0 +1,54 @@
+{
+ "name": "standardwebhooks",
+ "repo": "standard-webhooks/standard-webhooks",
+ "rank": 1416,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "d897a9f",
+ "commit_date": "2026-12-04",
+ "cryptography": "51.0.1",
+ "seconds": 0.8,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "90 passed",
+ "operations": [
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 40,
+   "sites": 3
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 21,
+   "sites": 3
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 14,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 75,
+ "call_sites": 8,
+ "calls_by_family": {
+  "classical": 75
+ },
+ "post_quantum_algorithms": []
+}

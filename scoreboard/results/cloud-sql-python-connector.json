@@ -1,0 +1,81 @@
+{
+ "name": "cloud-sql-python-connector",
+ "repo": "GoogleCloudPlatform/cloud-sql-python-connector",
+ "rank": 1244,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r requirements-test.txt",
+   "exit": 0
+  },
+  {
+   "step": "pip install pytest-asyncio mock aioresponses pg8000 pymysql asyncpg python-tds sqlalchemy",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "b26e308",
+ "commit_date": "2026-12-07",
+ "cryptography": "51.0.1",
+ "seconds": 47.6,
+ "test_exit": 0,
+ "test_command": "pytest tests/unit",
+ "test_summary": "294 passed, 2 warnings",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 197,
+   "sites": 5
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 72,
+   "sites": 5
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 149,
+   "sites": 5
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 26,
+   "sites": 12
+  }
+ ],
+ "public_key_calls": 446,
+ "call_sites": 28,
+ "calls_by_family": {
+  "unknown": 26,
+  "classical": 420
+ },
+ "post_quantum_algorithms": []
+}

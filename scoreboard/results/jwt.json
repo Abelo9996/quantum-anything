@@ -1,0 +1,62 @@
+{
+ "name": "jwt",
+ "repo": "GehirnInc/python-jwt",
+ "rank": 2492,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test,dev]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install freezegun",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "81312b5",
+ "commit_date": "2025-06-23",
+ "cryptography": "51.0.1",
+ "seconds": 4.1,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "48 passed, 323 warnings",
+ "operations": [
+  {
+   "algorithm": "DSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 24,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 33,
+ "call_sites": 4,
+ "calls_by_family": {
+  "classical": 33
+ },
+ "post_quantum_algorithms": []
+}

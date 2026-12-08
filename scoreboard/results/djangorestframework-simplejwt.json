@@ -1,0 +1,139 @@
+{
+ "name": "djangorestframework-simplejwt",
+ "repo": "jazzband/djangorestframework-simplejwt",
+ "rank": 1430,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test,crypto]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install pytest-django python-jose freezegun",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "4949330",
+ "commit_date": "2026-11-03",
+ "cryptography": "51.0.1",
+ "seconds": 4.4,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "192 passed, 153 warnings, 30 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 14,
+   "sites": 9
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "load",
+   "calls": 14,
+   "sites": 9
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "load",
+   "calls": 14,
+   "sites": 9
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 8,
+   "sites": 8
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 8,
+   "sites": 8
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 8,
+   "sites": 8
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 21,
+   "sites": 12
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 13,
+   "sites": 12
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 123,
+ "call_sites": 16,
+ "calls_by_family": {
+  "classical": 123
+ },
+ "post_quantum_algorithms": []
+}

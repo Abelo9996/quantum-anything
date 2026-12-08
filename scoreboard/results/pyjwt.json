@@ -1,0 +1,184 @@
+{
+ "name": "pyjwt",
+ "repo": "jpadilla/pyjwt",
+ "rank": 35,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[crypto]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group tests",
+   "exit": 0
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "0d231bf",
+ "commit_date": "2026-11-26",
+ "cryptography": "51.0.1",
+ "seconds": 7.0,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "473 passed, 4 skipped",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 23,
+   "sites": 7
+  },
+  {
+   "algorithm": "EC-secp192r1",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 32,
+   "sites": 5
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 9,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 14,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 18,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 18,
+   "sites": 6
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 8,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 15,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 191,
+ "call_sites": 30,
+ "calls_by_family": {
+  "classical": 191
+ },
+ "post_quantum_algorithms": []
+}

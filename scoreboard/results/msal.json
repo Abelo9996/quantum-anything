@@ -1,0 +1,49 @@
+{
+ "name": "msal",
+ "repo": "AzureAD/microsoft-authentication-library-for-python",
+ "rank": 195,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install python-dotenv pytest-benchmark perf_baseline",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "bded4eb",
+ "commit_date": "2026-12-07",
+ "cryptography": "51.0.1",
+ "seconds": 1.7,
+ "test_exit": 2,
+ "test_command": "pytest tests",
+ "test_summary": "1 skipped, 4 errors",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 2,
+ "call_sites": 2,
+ "calls_by_family": {
+  "unknown": 1,
+  "classical": 1
+ },
+ "post_quantum_algorithms": []
+}

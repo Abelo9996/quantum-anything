@@ -1,0 +1,348 @@
+{
+ "name": "joserfc",
+ "repo": "authlib/joserfc",
+ "rank": 234,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "e65b379",
+ "commit_date": "2026-11-19",
+ "cryptography": "51.0.1",
+ "seconds": 9.9,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "327 passed, 91 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 116,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 35,
+   "sites": 6
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 160,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "load",
+   "calls": 12,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 27,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "load",
+   "calls": 13,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-secp256k1",
+   "family": "classical",
+   "operation": "load",
+   "calls": 10,
+   "sites": 3
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 166,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-384",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 55,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-521",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 48,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 10,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 13,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 28,
+   "sites": 5
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 17,
+   "sites": 3
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 15,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 11,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 40,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 11,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 10,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 16,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 25,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 23,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "load",
+   "calls": 47,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 26,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 24,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 84,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 30,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 46,
+   "sites": 2
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 10,
+   "sites": 1
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 16,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 1223,
+ "call_sites": 24,
+ "calls_by_family": {
+  "classical": 1223
+ },
+ "post_quantum_algorithms": []
+}

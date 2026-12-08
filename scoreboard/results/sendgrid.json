@@ -1,0 +1,60 @@
+{
+ "name": "sendgrid",
+ "repo": "sendgrid/sendgrid-python",
+ "rank": 782,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r test/requirements.txt",
+   "exit": 0
+  },
+  {
+   "step": "pip install pyyaml flask more-itertools werkzeug",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "76788e7",
+ "commit_date": "2025-09-19",
+ "cryptography": "51.0.1",
+ "seconds": 29.1,
+ "test_exit": 1,
+ "test_command": "pytest test",
+ "test_summary": "232 failed, 116 passed, 87 warnings",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 231,
+   "sites": 231
+  }
+ ],
+ "public_key_calls": 241,
+ "call_sites": 233,
+ "calls_by_family": {
+  "classical": 10,
+  "unknown": 231
+ },
+ "post_quantum_algorithms": []
+}

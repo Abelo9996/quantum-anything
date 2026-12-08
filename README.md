@@ -24,6 +24,14 @@ After the fix, same command:
 
 Both are real runs of the apps in [`examples/`](examples).
 
+## Scoreboard: 10 of 33
+
+We pointed it at the most downloaded Python packages that use the `cryptography` library and ran each project's own tests. **10 of 33 ran a post-quantum algorithm. The other 23 ran only RSA and elliptic curves.**
+
+<p align="center"><a href="SCOREBOARD.md"><img src="docs/assets/scoreboard.svg" alt="Tile wall: 10 of 33 widely downloaded Python packages ran a post-quantum algorithm in their own tests" width="100%"></a></p>
+
+Full table, commits and method: [`SCOREBOARD.md`](SCOREBOARD.md). It is not a security rating: it reports what each test suite executed on the day it was measured, and many packages are waiting on a standard. Anyone can re-run it with the [`scoreboard`](.github/workflows/scoreboard.yml) workflow.
+
 ## Install
 
 ```sh
@@ -94,22 +102,9 @@ If the probe sees no public-key operations at all, that is a failure, never a pa
 
 ## Tried on real code
 
-`quantum-anything trace` on the test suites of eight widely used Python projects, each at the commit shown, with cryptography 51.0.1 on Python 3.13:
+Every row of the [scoreboard](SCOREBOARD.md) is a real project's test suite run with the probe attached: 42 projects, among them google-auth, PyJWT, Paramiko, Twisted, Authlib, pyOpenSSL and sigstore. The largest are apprise (5,083 tests), firebase-admin (4,141) and social-auth-core (2,766). All 42 installed and produced a trace on the first automated attempt. Three are listed as not measured because their tests did not run cleanly in the automated setup.
 
-| project | tests run | public-key calls | call sites | post-quantum calls |
-|---|---|---|---|---|
-| [Paramiko](https://github.com/paramiko/paramiko) `e930732` | whole suite, 553 pass | 2,743 | 33 | 749 (ML-KEM-768) |
-| [jwcrypto](https://github.com/latchset/jwcrypto) `e3a89d5` | whole suite, 185 pass | 322 | 32 | 114 (ML-DSA-44, 65, 87) |
-| [securesystemslib](https://github.com/secure-systems-lab/securesystemslib) `5643e08` | whole suite, 89 pass | 512 | 26 | 77 (ML-DSA-44, 65, 87) |
-| [AsyncSSH](https://github.com/ronf/asyncssh) `ab30aef` | `tests/test_kex.py`, 13 pass | 349 | 21 | 22 (ML-KEM-768, 1024) |
-| [py_webauthn](https://github.com/duo-labs/py_webauthn) `c9ba2b7` | whole suite, 200 pass | 33 | 9 | 6 (ML-DSA-44, 65, 87) |
-| [Authlib](https://github.com/authlib/authlib) `463ff2b` | `tests/jose`, 235 pass | 1,029 | 26 | none |
-| [PyJWT](https://github.com/jpadilla/pyjwt) `0d231bf` | whole suite, 473 pass | 191 | 30 | none |
-| [josepy](https://github.com/certbot/josepy) `9a323ec` | whole suite, 176 pass | 138 | 8 | none |
-
-Five of the eight already run post-quantum algorithms in their own tests. This table says what each test suite executed on the day it was measured. It is not a security rating, and PyJWT and Authlib both had post-quantum work in review at the time.
-
-Each suite ends the same way with the probe attached as without it (josepy has 2 failing tests either way in this environment). On PyJWT the traced run took 7.3 and 9.7 seconds against 6.9 untraced (two runs each, on a busy laptop).
+On PyJWT the traced run took 7.3 and 9.7 seconds against 6.9 untraced (two runs each, on a busy laptop).
 
 ## What it can see today
 

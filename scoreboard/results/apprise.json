@@ -1,0 +1,162 @@
+{
+ "name": "apprise",
+ "repo": "caronc/apprise",
+ "rank": 1290,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[dev]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  },
+  {
+   "step": "pip install -r dev-requirements.txt",
+   "exit": 0
+  },
+  {
+   "step": "pip install pytest-mock babel paho-mqtt",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "1b1b35e",
+ "commit_date": "2026-12-07",
+ "cryptography": "51.0.1",
+ "seconds": 978.2,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "5083 passed, 32 skipped",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 250,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 169,
+   "sites": 4
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 231,
+   "sites": 3
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 212,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 147,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 351,
+   "sites": 4
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 630,
+   "sites": 5
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 18,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 90,
+   "sites": 24
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 36,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 149,
+   "sites": 32
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 66,
+   "sites": 10
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 180,
+   "sites": 10
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 80,
+   "sites": 10
+  },
+  {
+   "algorithm": "TLS-group-unknown",
+   "family": "unknown",
+   "operation": "tls-handshake",
+   "calls": 5,
+   "sites": 3
+  }
+ ],
+ "public_key_calls": 2624,
+ "call_sites": 116,
+ "calls_by_family": {
+  "classical": 2619,
+  "unknown": 5
+ },
+ "post_quantum_algorithms": []
+}

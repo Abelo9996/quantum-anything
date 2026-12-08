@@ -1,0 +1,166 @@
+{
+ "name": "python-jose",
+ "repo": "mpdavis/python-jose",
+ "rank": 663,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[cryptography,test]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r requirements-dev.txt",
+   "exit": 1
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "018b310",
+ "commit_date": "2025-05-28",
+ "cryptography": "51.0.1",
+ "seconds": 17.0,
+ "test_exit": 1,
+ "test_command": "pytest ",
+ "test_summary": "1 failed, 457 passed, 12 skipped, 6 warnings",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 30,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "load",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 45,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 39,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 135,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 20,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "load",
+   "calls": 76,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 8,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-4096",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 9,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 403,
+ "call_sites": 11,
+ "calls_by_family": {
+  "classical": 403
+ },
+ "post_quantum_algorithms": []
+}

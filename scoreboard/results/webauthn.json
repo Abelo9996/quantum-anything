@@ -1,0 +1,115 @@
+{
+ "name": "webauthn",
+ "repo": "duo-labs/py_webauthn",
+ "rank": 1107,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "c9ba2b7",
+ "commit_date": "2026-10-08",
+ "cryptography": "51.0.1",
+ "seconds": 1.6,
+ "test_exit": 0,
+ "test_command": "pytest tests",
+ "test_summary": "200 passed, 3 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 9,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 10,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 33,
+ "call_sites": 9,
+ "calls_by_family": {
+  "classical": 27,
+  "lattice": 6
+ },
+ "post_quantum_algorithms": [
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87"
+ ]
+}

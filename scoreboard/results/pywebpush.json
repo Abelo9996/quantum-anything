@@ -1,0 +1,62 @@
+{
+ "name": "pywebpush",
+ "repo": "web-push-libs/pywebpush",
+ "rank": 1043,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[dev]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install mock requests-mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "c682edc",
+ "commit_date": "2026-12-02",
+ "cryptography": "51.0.1",
+ "seconds": 0.9,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "42 passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 58,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 38,
+   "sites": 9
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 23,
+   "sites": 3
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 9,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 128,
+ "call_sites": 14,
+ "calls_by_family": {
+  "classical": 128
+ },
+ "post_quantum_algorithms": []
+}

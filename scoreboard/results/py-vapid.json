@@ -1,0 +1,66 @@
+{
+ "name": "py-vapid",
+ "repo": "mozilla-services/vapid",
+ "rank": 1007,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r test-requirements.txt",
+   "exit": 0
+  },
+  {
+   "step": "pip install mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "e6a361e",
+ "commit_date": "2026-10-14",
+ "cryptography": "51.0.1",
+ "seconds": 0.6,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "18 passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 17,
+   "sites": 4
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 31,
+ "call_sites": 8,
+ "calls_by_family": {
+  "classical": 31
+ },
+ "post_quantum_algorithms": []
+}

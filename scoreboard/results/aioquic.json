@@ -1,0 +1,281 @@
+{
+ "name": "aioquic",
+ "repo": "aiortc/aioquic",
+ "rank": 1746,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install -r requirements/test.txt",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "41bffc5",
+ "commit_date": "2026-12-06",
+ "cryptography": "51.0.1",
+ "seconds": 26.9,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "953 passed, 397 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 705,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 34,
+   "sites": 3
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 6,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 20,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-384",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 39,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 3
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 2
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 13,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 638,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 597,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 1318,
+   "sites": 3
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1575,
+   "sites": 4
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1318,
+   "sites": 3
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "X448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "family": "lattice",
+   "operation": "decapsulate",
+   "calls": 101,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "family": "lattice",
+   "operation": "encapsulate",
+   "calls": 115,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 134,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-KEM-768",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 115,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 6786,
+ "call_sites": 39,
+ "calls_by_family": {
+  "lattice": 465,
+  "classical": 6321
+ },
+ "post_quantum_algorithms": [
+  "ML-KEM-768"
+ ]
+}

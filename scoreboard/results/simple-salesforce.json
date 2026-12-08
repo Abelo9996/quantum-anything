@@ -1,0 +1,48 @@
+{
+ "name": "simple-salesforce",
+ "repo": "simple-salesforce/simple-salesforce",
+ "rank": 850,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test,dev]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install responses pytz mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "6b81ffd",
+ "commit_date": "2026-12-03",
+ "cryptography": "51.0.1",
+ "seconds": 124.0,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "204 passed, 24 skipped, 117 subtests passed",
+ "operations": [
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 10,
+ "call_sites": 1,
+ "calls_by_family": {
+  "classical": 10
+ },
+ "post_quantum_algorithms": []
+}

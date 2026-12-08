@@ -1,0 +1,76 @@
+{
+ "name": "firebase-admin",
+ "repo": "firebase/firebase-admin-python",
+ "rank": 886,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install pytest-asyncio pytest-localserver pytest-mock respx",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "8fe9cb9",
+ "commit_date": "2026-12-04",
+ "cryptography": "51.0.1",
+ "seconds": 52.1,
+ "test_exit": 0,
+ "test_command": "pytest tests",
+ "test_summary": "4141 passed, 249 warnings",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 65,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 34,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 62,
+   "sites": 2
+  }
+ ],
+ "public_key_calls": 164,
+ "call_sites": 11,
+ "calls_by_family": {
+  "classical": 164
+ },
+ "post_quantum_algorithms": []
+}

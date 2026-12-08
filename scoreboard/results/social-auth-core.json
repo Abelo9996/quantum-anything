@@ -1,0 +1,108 @@
+{
+ "name": "social-auth-core",
+ "repo": "python-social-auth/social-core",
+ "rank": 1784,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[all,dev]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  },
+  {
+   "step": "pip install responses pytest-xdist httpretty",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "7f84bc0",
+ "commit_date": "2026-12-08",
+ "cryptography": "51.0.1",
+ "seconds": 104.5,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "2766 passed, 206 skipped, 28 warnings, 2726 subtests passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 3,
+   "sites": 2
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 10,
+   "sites": 6
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 56,
+   "sites": 9
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 776,
+   "sites": 22
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 870,
+   "sites": 9
+  }
+ ],
+ "public_key_calls": 1733,
+ "call_sites": 42,
+ "calls_by_family": {
+  "classical": 1733
+ },
+ "post_quantum_algorithms": []
+}

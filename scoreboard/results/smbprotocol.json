@@ -1,0 +1,39 @@
+{
+ "name": "smbprotocol",
+ "repo": "jborean93/smbprotocol",
+ "rank": 1436,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install --group test",
+   "exit": 0
+  },
+  {
+   "step": "pip install --group dev",
+   "exit": 0
+  },
+  {
+   "step": "pip install pytest-mock",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "8ac3b2c",
+ "commit_date": "2026-12-08",
+ "cryptography": "51.0.1",
+ "seconds": 5.1,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "571 passed, 531 skipped",
+ "operations": [],
+ "public_key_calls": 0,
+ "call_sites": 0,
+ "calls_by_family": {},
+ "post_quantum_algorithms": []
+}

@@ -1,0 +1,111 @@
+{
+ "name": "pyopenssl",
+ "repo": "pyca/pyopenssl",
+ "rank": 191,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "pip install -e .[test]",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "pip install pretend",
+   "exit": 0,
+   "tail": ""
+  }
+ ],
+ "python": "3.13.18",
+ "commit": "edd41a0",
+ "commit_date": "2026-12-02",
+ "cryptography": "51.0.1",
+ "seconds": 6.7,
+ "test_exit": 0,
+ "test_command": "pytest ",
+ "test_summary": "435 passed, 490 warnings",
+ "operations": [
+  {
+   "algorithm": "DSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "Ed448",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-1024",
+   "family": "classical",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 20,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "load",
+   "calls": 6,
+   "sites": 5
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 20,
+   "sites": 4
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "load",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-3072",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 6,
+   "sites": 2
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 77,
+ "call_sites": 16,
+ "calls_by_family": {
+  "classical": 77
+ },
+ "post_quantum_algorithms": []
+}
