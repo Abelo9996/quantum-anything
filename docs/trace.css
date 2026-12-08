@@ -207,6 +207,43 @@ h2 {
   white-space: nowrap;
   font-size: 14px;
 }
+.source-change {
+  margin-top: 32px;
+  scroll-margin-top: 20px;
+}
+.source-change > p {
+  color: #544c59;
+  margin: 4px 0 16px;
+}
+.source-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+}
+.source-side {
+  padding: 16px 18px;
+  border-top: 3px solid #87788f;
+  background: #eeebe5;
+  min-width: 0;
+  font-size: 14px;
+}
+.source-side.migrated {
+  border-color: var(--purple);
+  background: #efe8f6;
+}
+.source-side h3 {
+  font-size: 16px;
+}
+.source-side pre {
+  margin: 12px 0;
+  font: 600 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.source-side p {
+  color: #4d4554;
+  margin-bottom: 8px;
+}
 .notes {
   display: grid;
   grid-template-columns: 1fr 1fr;
