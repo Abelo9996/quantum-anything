@@ -21,6 +21,19 @@ function isPackageManager() {
   );
 }
 
+// A script may have replaced NODE_OPTIONS before this process started. Put the
+// probe back so the processes started from here are traced too.
+if (DIR) {
+  try {
+    const current = process.env.NODE_OPTIONS || '';
+    if (!current.includes(__filename) && !current.includes(JSON.stringify(__filename).slice(1, -1))) {
+      process.env.NODE_OPTIONS = `--require ${JSON.stringify(__filename)} ${current}`.trim();
+    }
+  } catch (error) {
+    /* the environment is read-only here */
+  }
+}
+
 if (DIR && !globalThis.__quantumAnythingProbe && !isPackageManager()) {
   globalThis.__quantumAnythingProbe = true;
   try {

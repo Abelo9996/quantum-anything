@@ -217,3 +217,13 @@ def test_node_is_traced_when_the_test_script_sets_node_options_itself(tmp_path):
     done = quantum_anything("trace", "--json", "--", "sh", "-c", "export NODE_OPTIONS=--enable-source-maps && node app.js", cwd=tmp_path)
     assert done.returncode == 0, done.stdout + done.stderr
     assert [event["algorithm"] for event in json.loads(done.stdout)["events"]] == ["X25519"]
+
+
+@pytest.mark.skipif(os.name == "nt" or not __import__("shutil").which("node"), reason="needs Node.js and a POSIX shell")
+def test_node_children_are_traced_when_the_script_replaced_node_options(tmp_path):
+    # jose does this: a shell script replaces NODE_OPTIONS, then a runner starts the tests with process.execPath.
+    (tmp_path / "runner.js").write_text("const done = require('child_process').spawnSync(process.execPath, ['app.js'], { stdio: 'inherit' });\nprocess.exit(done.status);\n")
+    (tmp_path / "app.js").write_text("require('crypto').generateKeyPairSync('x25519');\n")
+    done = quantum_anything("trace", "--json", "--", "sh", "-c", "export NODE_OPTIONS=--enable-source-maps && node runner.js", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert [(event["algorithm"], event["where"].split(":")[0]) for event in json.loads(done.stdout)["events"]] == [("X25519", "app.js")]
