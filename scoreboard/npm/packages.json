@@ -1,4 +1,98 @@
 [
- {"name": "jws", "repo": "brianloveswords/node-jws", "rank": 535},
- {"name": "jsonwebtoken", "repo": "auth0/node-jsonwebtoken", "rank": 963}
+ {
+  "name": "jose",
+  "repo": "panva/jose",
+  "rank": 179
+ },
+ {
+  "name": "@noble/hashes",
+  "repo": "paulmillr/noble-hashes",
+  "rank": 434
+ },
+ {
+  "name": "google-auth-library",
+  "repo": "googleapis/google-cloud-node",
+  "rank": 480,
+  "subdir": "core/packages/google-auth-library-nodejs",
+  "install_in_subdir": true
+ },
+ {
+  "name": "jws",
+  "repo": "brianloveswords/node-jws",
+  "rank": 535
+ },
+ {
+  "name": "jwa",
+  "repo": "brianloveswords/node-jwa",
+  "rank": 889
+ },
+ {
+  "name": "jsonwebtoken",
+  "repo": "auth0/node-jsonwebtoken",
+  "rank": 963
+ },
+ {
+  "name": "dotenv-expand",
+  "repo": "dotenvx/dotenv-expand",
+  "rank": 1294
+ },
+ {
+  "name": "openai",
+  "repo": "openai/openai-node",
+  "rank": 1409
+ },
+ {
+  "name": "node-forge",
+  "repo": "digitalbazaar/forge",
+  "rank": 1465
+ },
+ {
+  "name": "@noble/curves",
+  "repo": "paulmillr/noble-curves",
+  "rank": 1563
+ },
+ {
+  "name": "@aws-crypto/supports-web-crypto",
+  "repo": "aws/aws-sdk-js-crypto-helpers",
+  "rank": 1604,
+  "subdir": "packages/supports-web-crypto"
+ },
+ {
+  "name": "@aws-crypto/sha256-browser",
+  "repo": "aws/aws-sdk-js-crypto-helpers",
+  "rank": 1606,
+  "subdir": "packages/sha256-browser"
+ },
+ {
+  "name": "nodemailer",
+  "repo": "nodemailer/nodemailer",
+  "rank": 1858
+ },
+ {
+  "name": "@modelcontextprotocol/server",
+  "repo": "modelcontextprotocol/typescript-sdk",
+  "rank": 2100
+ },
+ {
+  "name": "@aws-crypto/sha1-browser",
+  "repo": "aws/aws-sdk-js-crypto-helpers",
+  "rank": 2265,
+  "subdir": "packages/sha1-browser"
+ },
+ {
+  "name": "@azure/msal-browser",
+  "repo": "AzureAD/microsoft-authentication-library-for-js",
+  "rank": 2292,
+  "subdir": "lib/msal-browser"
+ },
+ {
+  "name": "exceljs",
+  "repo": "exceljs/exceljs",
+  "rank": 2323
+ },
+ {
+  "name": "oauth4webapi",
+  "repo": "panva/oauth4webapi",
+  "rank": 2398
+ }
 ]

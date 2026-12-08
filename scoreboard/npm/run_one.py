@@ -122,8 +122,12 @@ def main() -> int:
     manager = entry.get("manager") or manager_of(src)
     result["manager"] = manager
     installed = False
-    for command in install_commands(manager, src):
-        code, log = run(command, cwd=src, env=quiet, timeout=1500)
+    # A package inside a large repository can be installed on its own when the repository does not need to be.
+    install_dir = project if entry.get("install_in_subdir") else src
+    if entry.get("install_in_subdir") and not entry.get("manager"):
+        manager = result["manager"] = manager_of(project)
+    for command in entry.get("install") or install_commands(manager, install_dir):
+        code, log = run(command, cwd=install_dir, env=quiet, timeout=1500)
         result["steps"].append({"step": " ".join(command), "exit": code, "tail": log[-300:] if code else ""})
         if code == 0:
             installed = True
