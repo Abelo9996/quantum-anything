@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <title>Quantum Anything · Explore the vault trace</title>
+    <meta
+      name="description"
+      content="Compare the same vault before and after a post-quantum migration. Follow three passing test profiles to the algorithms that actually ran."
+    />
+    <meta property="og:title" content="One app. Three crypto profiles." />
+    <meta
+      property="og:description"
+      content="Explore a recorded before-and-after crypto migration with quantum-anything."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://abelo9996.github.io/quantum-anything/"
+    />
+    <meta
+      property="og:image"
+      content="https://abelo9996.github.io/quantum-anything/assets/share.png"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="The example vault switches its signatures from Ed25519 to two ML-DSA profiles."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://abelo9996.github.io/quantum-anything/"
+    />
+    <link rel="stylesheet" href="trace.css" />
+    <script src="trace.js" defer></script>
+  </head>
+  <body>
+    <header class="nav shell">
+      <a class="brand" href="./"
+        ><span class="mark" aria-hidden="true">Q</span>quantum-anything</a
+      >
+      <a href="https://github.com/Abelo9996/quantum-anything">GitHub ↗</a>
+    </header>
+    <main class="shell">
+      <div class="hero">
+        <p class="kicker">CRYPTO-AGILITY / VAULT EXAMPLE</p>
+        <h1>Does the crypto <em>switch?</em></h1>
+        <p class="intro">
+          The vault’s tests pass before and after migration. Compare the
+          recordings to see what happens when the same app runs under three
+          algorithm profiles.
+        </p>
+      </div>
+      <section class="workbench" aria-labelledby="trace-title">
+        <div class="toolbar">
+          <h2 id="trace-title">Vault trace</h2>
+          <nav class="switch" aria-label="Choose a captured run">
+            <a href="#before" id="before-link">Before migration</a>
+            <a href="#after" id="after-link">After migration</a>
+          </nav>
+        </div>
+        <div class="scope">Release signing and note encryption</div>
+        <div class="traces" id="traces" aria-live="polite"></div>
+        <div class="verdict">
+          <div>
+            <strong id="verdict"></strong>
+            <p id="finding"></p>
+          </div>
+          <a id="transcript" href="assets/demo-before.txt">Full transcript ↗</a>
+        </div>
+        <noscript
+          ><p>
+            Read the captured <a href="assets/demo-before.txt">original</a> and
+            <a href="assets/demo-after.txt">migrated</a> traces.
+          </p></noscript
+        >
+      </section>
+      <div class="notes">
+        <section>
+          <h2>Run the example</h2>
+          <p>
+            The example includes the profile settings, application code and
+            tests used for the comparison.
+          </p>
+          <a
+            id="source"
+            href="https://github.com/Abelo9996/quantum-anything/tree/main/examples/vault-before"
+            >Vault source ↗</a
+          >
+          ·
+          <a href="https://github.com/Abelo9996/quantum-anything#try-the-vault"
+            >Local setup ↗</a
+          >
+        </section>
+        <section>
+          <h2>Explore package results</h2>
+          <p>
+            The Python scoreboard records which algorithms ran in each package’s
+            test suite, alongside its commit and measurement date.
+          </p>
+          <a
+            href="https://github.com/Abelo9996/quantum-anything/blob/main/SCOREBOARD.md"
+            >Read the scoreboard ↗</a
+          >
+          ·
+          <a
+            href="https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml"
+            >Share an example run ↗</a
+          >
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

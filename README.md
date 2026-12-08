@@ -1,28 +1,41 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="quantum-anything: make any codebase quantum-safe, then prove it can switch again" width="100%">
+  <a href="https://abelo9996.github.io/quantum-anything/"><img src="docs/assets/banner.svg" alt="Quantum Anything. Explore the same vault under three crypto profiles." width="100%"></a>
 </p>
 
-<p align="center"><b>Make any codebase quantum-safe. Then prove it can switch again.</b></p>
+# quantum-anything
 
-<p align="center">
-  <a href="https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml"><img src="https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/traces-Python%20%C2%B7%20Node.js-5eead4" alt="Traces Python and Node.js">
-  <img src="https://img.shields.io/badge/ML--KEM%20%C2%B7%20ML--DSA%20%C2%B7%20hybrid%20HPKE-traced-a78bfa" alt="ML-KEM, ML-DSA and hybrid HPKE are traced">
-  <img src="https://img.shields.io/badge/agent%20skill-included-8ab8fb" alt="Agent skill included">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license"></a>
-</p>
+Run your tests under several public-key algorithm profiles and see which algorithms actually execute. The included vault passes its tests before and after migration. Only the migrated version changes its signing and encryption algorithms when the profile changes.
 
-Moving to post-quantum cryptography once is not enough. Algorithms get weakened and standards get revised, so the next move has to be a setting, not another rewrite. That property is called crypto-agility. Everyone recommends it and almost nobody tests it.
+**[Explore the trace in your browser →](https://abelo9996.github.io/quantum-anything/)** · [Python package scoreboard](SCOREBOARD.md) · [Share an example run](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml)
 
-**quantum-anything is the test.** Your coding agent does the migration. quantum-anything runs your test suite once per algorithm set, watches which public-key algorithms really execute, and names every line of code that did not change.
+[![CI](https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml/badge.svg)](https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml)
 
-<p align="center"><img src="docs/assets/demo-before.gif" alt="quantum-anything swap on an app that ignores its crypto setting: NOT AGILE, with every hard-wired line listed" width="100%"></p>
+## Try the vault
 
-After the fix, same command:
+From an activated Python 3.11+ virtual environment:
 
-<p align="center"><img src="docs/assets/demo-after.gif" alt="quantum-anything swap on the migrated app: AGILE under three algorithm sets" width="100%"></p>
+```sh
+git clone https://github.com/Abelo9996/quantum-anything.git
+cd quantum-anything
+python -m pip install ".[dev]"
+cd examples/vault-after
+quantum-anything swap
+```
 
-Both are real runs of the apps in [`examples/`](examples). There is a Node.js app too: [`examples/node-vault`](examples/node-vault) passes under classical, ML-KEM-768 with ML-DSA-65, and ML-KEM-1024 with ML-DSA-87.
+The final line in the [recorded run](docs/assets/demo-after.txt) is `AGILE: tests pass under 3 algorithm sets and 16 code path(s) changed algorithm.` Run the same command in [vault-before](examples/vault-before) to see which nine paths stayed fixed. [Node.js example](examples/node-vault)
+
+<details>
+<summary>Watch the two terminal recordings</summary>
+
+**Before migration**
+
+![Recorded vault run before migration](docs/assets/demo-before.gif)
+
+**After migration**
+
+![Recorded vault run after migration](docs/assets/demo-after.gif)
+
+</details>
 
 ## Scoreboard: 10 of 33
 
