@@ -38,6 +38,8 @@ def test_scoreboard_rebuild_uses_saved_dates(tmp_path, recorded, label, single):
     report, svg, raw = outputs[0]
     assert label in report and label in svg
     assert (RUN_URL in report) == any(recorded)
+    for index in range(len(recorded)):
+        assert f"([record](scoreboard/results/demo-{index}.json))" in report
     data = json.loads(raw)
     assert data["measured"] == single
     assert data["measurement_dates"] == sorted({d for d in recorded if d})

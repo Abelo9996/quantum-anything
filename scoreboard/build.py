@@ -80,8 +80,11 @@ def why_not(row: dict) -> str:
     return "its tests did not run cleanly here: " + (row.get("test_summary") or "no summary")
 
 
-def link(row: dict) -> str:
-    return f"[{row['name']}](https://github.com/{row['repo']})"
+def link(row: dict, eco: dict) -> str:
+    package = f"[{row['name']}](https://github.com/{row['repo']})"
+    filename = row["name"].replace("/", "__") + ".json"
+    record = (eco["results"] / filename).relative_to(eco["out"].parent)
+    return f"{package} ([record]({record.as_posix()}))"
 
 
 def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str) -> str:
@@ -154,6 +157,9 @@ def build(eco: dict) -> None:
         "",
         f"**{len(pq)} of {len(with_keys)}** widely downloaded {eco['language']} packages ran a post-quantum algorithm in their own test suite.",
         "",
+        f"Of {len(rows)} packages in the roster, {len(with_keys)} had a qualifying test run that exercised a classical or post-quantum public-key algorithm. "
+        "These packages form the headline denominator. Each record below links to the saved measurement.",
+        "",
         eco["intro"] + "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
         "and counted the public-key operations that really executed.",
         "",
@@ -177,7 +183,7 @@ def build(eco: dict) -> None:
         lines.append("|---|---|---|---|---|---|" + ("---|---|" if with_pq else ""))
         for r in sorted(items, key=by_rank):
             families = r.get("calls_by_family") or {}
-            base = f"| {link(r)} | {r.get('rank') or ''} | `{r.get('commit', '')}` | {r.get('test_summary') or r['status']} | {r.get('public_key_calls', 0):,} | {r.get('call_sites', 0)} |"
+            base = f"| {link(r, eco)} | {r.get('rank') or ''} | `{r.get('commit', '')}` | {r.get('test_summary') or r['status']} | {r.get('public_key_calls', 0):,} | {r.get('call_sites', 0)} |"
             if with_pq:
                 count = sum(families.get(f, 0) for f in PQ)
                 base += f" {count:,} | {', '.join(r.get('post_quantum_algorithms') or [])} |"
@@ -192,18 +198,18 @@ def build(eco: dict) -> None:
         table(classical, False)
     if none:
         lines += ["## No public-key operations seen", "", eco["none"], ""]
-        lines.append(", ".join(link(r) for r in sorted(none, key=by_rank)))
+        lines.append(", ".join(link(r, eco) for r in sorted(none, key=by_rank)))
         lines.append("")
     if tls_only:
         lines += ["## TLS connections only", "", eco["tls"], ""]
-        lines.append(", ".join(link(r) for r in sorted(tls_only, key=by_rank)))
+        lines.append(", ".join(link(r, eco) for r in sorted(tls_only, key=by_rank)))
         lines.append("")
     if failed:
         lines += ["## Not measured", "", "The automatic setup could not install these or run their tests. They are listed so the denominator stays honest.", ""]
         lines.append(f"| package | {eco['rank']} | what happened |")
         lines.append("|---|---|---|")
         for r in sorted(failed, key=by_rank):
-            lines.append(f"| {link(r)} | {r.get('rank') or ''} | {why_not(r)} |")
+            lines.append(f"| {link(r, eco)} | {r.get('rank') or ''} | {why_not(r)} |")
         lines.append("")
 
     with_tls = [r for r in measured if r.get("tls_handshakes")]
@@ -218,7 +224,7 @@ def build(eco: dict) -> None:
         ]
         for r in sorted(with_tls, key=by_rank):
             groups = ", ".join(f"{name.replace('TLS-', '')} ({count:,})" for name, count in r["tls_handshakes"].items())
-            lines.append(f"| {link(r)} | {sum(r['tls_handshakes'].values()):,} | {groups} |")
+            lines.append(f"| {link(r, eco)} | {sum(r['tls_handshakes'].values()):,} | {groups} |")
         lines.append("")
 
     eco["out"].write_text("\n".join(lines), encoding="utf-8")
