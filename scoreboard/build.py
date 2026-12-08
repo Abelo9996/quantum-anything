@@ -171,7 +171,7 @@ def build(eco: dict) -> None:
         "- It reports what each project's tests executed at the commit shown.",
         "- It is **not a security rating**. A package can support post-quantum algorithms without testing them, "
         "can leave the choice to its users, or can have no reason to use public-key cryptography in the first place.",
-        "- \"Classical only\" means the tests exercised RSA, elliptic curves or Diffie-Hellman and nothing post-quantum. "
+        "- \"Classical only\" means the probe observed classical public-key operations and identified no post-quantum calls. "
         "Often that is because no standard exists yet for what the package does.",
         eco["seen"],
         "",
