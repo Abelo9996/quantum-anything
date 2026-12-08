@@ -41,7 +41,7 @@ The [signer comparison](https://abelo9996.github.io/quantum-anything/#signer-sou
 
 ## Scoreboard: 10 of 33
 
-We pointed it at the most downloaded Python packages that use the `cryptography` library and ran each project's own tests. **10 of 33 ran a post-quantum algorithm. The other 23 ran only RSA and elliptic curves.**
+We pointed it at the most downloaded Python packages that use the `cryptography` library and ran each project's own tests. **10 of 33 ran a post-quantum algorithm. In the other 23, the probe observed classical public-key operations and no identified post-quantum calls.** For example, the [pyOpenSSL trace](scoreboard/results/pyopenssl.json) includes four DSA-2048 key loads.
 
 <p align="center"><a href="SCOREBOARD.md"><img src="docs/assets/scoreboard.svg" alt="Tile wall: 10 of 33 widely downloaded Python packages ran a post-quantum algorithm in their own tests" width="100%"></a></p>
 
