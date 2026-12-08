@@ -3,8 +3,9 @@
 Bug reports and pull requests are welcome.
 
 ```sh
-uv venv --python 3.13 && uv pip install -e ".[dev]"
-pytest
+uv venv --python 3.13
+uv pip install -e ".[dev]"
+uv run --no-sync python -m pytest
 ```
 
 A few rules keep the tool honest:
