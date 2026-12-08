@@ -18,4 +18,4 @@ A few rules keep the tool honest:
 python scripts/render_gif.py docs/assets/demo-before.txt docs/assets/demo-before.gif --title "examples/vault-before"   # needs Pillow
 ```
 
-Most wanted: probes for Go and Java, adapters for PyNaCl, PyCryptodome and liboqs-python, and Node.js TLS servers.
+Most wanted: probes for Go and Java, adapters for PyCryptodome and liboqs-python, and Node.js TLS servers.

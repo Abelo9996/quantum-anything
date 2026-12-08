@@ -130,3 +130,27 @@ def test_node_probe_survives_promisify_and_names_webcrypto(tmp_path):
     assert ("Ed25519", "sign", "app.mjs:4") in seen
     assert ("ECDSA-P-256", "sign", "app.mjs:6") in seen
     assert not any("SHA" in alg for alg, _, _ in seen)
+
+
+def test_pynacl_boxes_and_signatures_are_traced(tmp_path):
+    pytest.importorskip("nacl")
+    (tmp_path / "app.py").write_text(
+        "from nacl.public import Box, PrivateKey, SealedBox\n"
+        "from nacl.signing import SigningKey\n"
+        "a, b = PrivateKey.generate(), PrivateKey.generate()\n"
+        "box = Box(a, b.public_key)\n"
+        "assert Box(b, a.public_key).decrypt(box.encrypt(b'hi')) == b'hi'\n"
+        "sealed = SealedBox(b.public_key).encrypt(b'note')\n"
+        "assert SealedBox(b).decrypt(sealed) == b'note'\n"
+        "key = SigningKey.generate()\n"
+        "key.verify_key.verify(key.sign(b'm'))\n"
+    )
+    done = quantum_anything("trace", "--json", "--", sys.executable, "app.py", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    seen = {(e["algorithm"], e["operation"], e["where"], e["library"]) for e in json.loads(done.stdout)["events"]}
+    assert ("X25519", "keygen", "app.py:3", "pynacl") in seen
+    assert ("X25519", "exchange", "app.py:4", "pynacl") in seen
+    assert ("X25519", "encrypt", "app.py:6", "pynacl") in seen
+    assert ("X25519", "decrypt", "app.py:7", "pynacl") in seen
+    assert ("Ed25519", "sign", "app.py:9", "pynacl") in seen
+    assert ("Ed25519", "verify", "app.py:9", "pynacl") in seen

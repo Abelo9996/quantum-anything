@@ -122,7 +122,8 @@ On PyJWT the traced run took 7.3 and 9.7 seconds against 6.9 untraced (two runs 
 | runtime | library | traced |
 |---|---|---|
 | Python 3.8+ | `cryptography` (tested with 51) | key generation and loading, sign, verify, exchange, encrypt, decrypt, ML-KEM encapsulate and decapsulate, HPKE, X.509 signing |
-| Python 3.8+ | `ssl` | completed TLS handshakes. The key exchange group is reported on Python versions that expose it, otherwise as `TLS-group-unknown`. |
+| Python 3.8+ | `ssl` | completed TLS handshakes. On Python 3.15 and newer the negotiated key exchange group is reported (checked on 3.15.0rc1: `TLS-X25519MLKEM768`). Older versions do not expose it, so it shows as `TLS-group-unknown`. |
+| Python 3.8+ | PyNaCl | boxes and sealed boxes (X25519), signing and verifying (Ed25519) |
 | Node.js | `node:crypto` | key generation and loading, one-shot and streaming sign and verify, `diffieHellman`, ECDH and DH objects, RSA encrypt and decrypt, ML-KEM `encapsulate` and `decapsulate`, ML-DSA and SLH-DSA |
 | Node.js | WebCrypto (`crypto.subtle`) | `generateKey`, `importKey`, `sign`, `verify`, `deriveBits`, `deriveKey`, RSA `encrypt` and `decrypt` |
 | Node.js | `node:tls` | client handshakes, with the negotiated key exchange group. A connection to a server that offers it shows up as `TLS-X25519MLKEM768`. |
@@ -131,7 +132,7 @@ Anything built on these is covered through them: PyJWT, Paramiko, AsyncSSH, Auth
 
 On the test suite of [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) (commit `b924272`, 511 tests passing, Node.js 26) the Node.js probe saw 157 public-key calls at 14 call sites, all RSA and elliptic curves. Calls made deep inside its `jwa` dependency are reported at jsonwebtoken's own `sign.js` and `verify.js`.
 
-Not traced yet: PyNaCl, PyCryptodome, liboqs-python, code that calls OpenSSL directly (pyOpenSSL), pure-JavaScript crypto libraries such as noble and node-forge, Go, Java. Crypto done by a separate process, such as an nginx in front of your app, is outside what a test run can show. `scan` covers those languages at the text level only.
+Not traced yet: PyCryptodome, liboqs-python, code that calls OpenSSL directly (pyOpenSSL), pure-JavaScript crypto libraries such as noble and node-forge, Go, Java. Crypto done by a separate process, such as an nginx in front of your app, is outside what a test run can show. `scan` covers those languages at the text level only.
 
 ## Limits
 

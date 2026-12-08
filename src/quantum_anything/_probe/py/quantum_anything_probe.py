@@ -370,6 +370,48 @@ def patch_ssl(ssl):
     wrap(ssl.SSLObject)
 
 
+def _wrap_plain(cls, attr, op, alg, lib):
+    """Wrap a method or classmethod of an ordinary Python class with a fixed algorithm name."""
+    raw = cls.__dict__.get(attr)
+    if raw is None:
+        return
+    is_class = isinstance(raw, classmethod)
+    function = raw.__func__ if is_class else raw
+    if not callable(function) or getattr(function, "__quantum_anything__", False):
+        return
+
+    def traced(*args, **kwargs):
+        record(op, alg, lib)
+        with _inside:
+            return function(*args, **kwargs)
+
+    traced.__name__ = attr
+    traced.__doc__ = getattr(function, "__doc__", None)
+    traced.__quantum_anything__ = True
+    setattr(cls, attr, classmethod(traced) if is_class else traced)
+
+
+def _skip_package(module):
+    _skip_prefixes.append(os.path.dirname(os.path.abspath(module.__file__)) + os.sep)
+
+
+def patch_nacl_public(module):
+    """PyNaCl boxes: X25519 key agreement."""
+    _skip_package(module)
+    _wrap_plain(module.PrivateKey, "generate", "keygen", "X25519", "pynacl")
+    _wrap_plain(module.Box, "__init__", "exchange", "X25519", "pynacl")
+    _wrap_plain(module.SealedBox, "encrypt", "encrypt", "X25519", "pynacl")
+    _wrap_plain(module.SealedBox, "decrypt", "decrypt", "X25519", "pynacl")
+
+
+def patch_nacl_signing(module):
+    """PyNaCl signatures: Ed25519."""
+    _skip_package(module)
+    _wrap_plain(module.SigningKey, "generate", "keygen", "Ed25519", "pynacl")
+    _wrap_plain(module.SigningKey, "sign", "sign", "Ed25519", "pynacl")
+    _wrap_plain(module.VerifyKey, "verify", "verify", "Ed25519", "pynacl")
+
+
 # --------------------------------------------------------------------------
 # import hook: patch a module right after it finishes loading
 # --------------------------------------------------------------------------
@@ -429,6 +471,8 @@ class _PostImport(importlib.abc.MetaPathFinder):
 _HOOKS = {
     "cryptography.hazmat.bindings._rust": patch_cryptography,
     "ssl": patch_ssl,
+    "nacl.public": patch_nacl_public,
+    "nacl.signing": patch_nacl_signing,
 }
 
 

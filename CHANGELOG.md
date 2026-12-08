@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- PyNaCl is traced: boxes and sealed boxes (X25519), signing and verifying (Ed25519).
+- Confirmed on Python 3.15 that TLS handshakes report their key exchange group.
+
 ## 0.3.0
 
 - Node.js support. A probe for `node:crypto`, WebCrypto and TLS clients, loaded through `NODE_OPTIONS`. Works with CommonJS and ES modules, and reports the negotiated TLS key exchange group.

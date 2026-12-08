@@ -21,7 +21,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "cryptography>=48"]
+dev = ["pytest>=8", "cryptography>=48", "pynacl>=1.5"]
 
 [project.scripts]
 quantum-anything = "quantum_anything.cli:main"
