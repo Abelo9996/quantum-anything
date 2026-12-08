@@ -1,0 +1,77 @@
+name: scoreboard-npm
+
+# Traces the test suites of widely downloaded npm packages and builds SCOREBOARD-NPM.md.
+# Run it by hand from the Actions tab. Each package runs on its own clean machine.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated package names to run (empty runs all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.entries.outputs.entries }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: entries
+        env:
+          ONLY: ${{ inputs.only }}
+        run: echo "entries=$(python3 scoreboard/npm/plan.py)" >> "$GITHUB_OUTPUT"
+
+  trace:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        entry: ${{ fromJson(needs.plan.outputs.entries) }}
+    name: ${{ matrix.entry.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: corepack enable
+      - env:
+          NAME: ${{ matrix.entry.name }}
+        run: python scoreboard/npm/run_one.py "$NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.entry.slug }}
+          path: scoreboard/npm/results/${{ matrix.entry.slug }}.json
+
+  build:
+    needs: trace
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: scoreboard/npm/results
+          merge-multiple: true
+      - run: python scoreboard/build.py && cat SCOREBOARD-NPM.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoreboard-npm
+          path: |
+            SCOREBOARD-NPM.md
+            scoreboard/npm/data.json
+            scoreboard/npm/results/

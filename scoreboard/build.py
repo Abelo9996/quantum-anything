@@ -1,4 +1,4 @@
-"""Turn scoreboard/results/*.json into SCOREBOARD.md and scoreboard/data.json."""
+"""Turn the result files into SCOREBOARD.md (PyPI) and SCOREBOARD-NPM.md (npm), with their pictures and data."""
 
 from __future__ import annotations
 
@@ -13,9 +13,39 @@ ROOT = HERE.parent
 
 PQ = ("lattice", "hash", "code", "hybrid")
 
+PYTHON = {
+    "results": HERE / "results",
+    "out": ROOT / "SCOREBOARD.md",
+    "svg": ROOT / "docs" / "assets" / "scoreboard.svg",
+    "data": HERE / "data.json",
+    "language": "Python",
+    "rank": "PyPI rank",
+    "workflow": "scoreboard",
+    "intro": "Every package here is among the most downloaded on PyPI and depends on the `cryptography` library. ",
+    "seen": "- Only operations made through the `cryptography` library and Python's `ssl` module are seen.",
+    "none": "These depend on `cryptography`, but their tests made no public-key call that the probe can see (for example they only hash, or only encrypt with shared keys).",
+    "tls": "Their tests opened TLS connections and made no other public-key call. Python 3.13 does not expose which key exchange a connection used, so these are not counted either way.",
+    "tile_note": "the most downloaded Python packages that use the cryptography library",
+}
+NPM = {
+    "results": HERE / "npm" / "results",
+    "out": ROOT / "SCOREBOARD-NPM.md",
+    "svg": ROOT / "docs" / "assets" / "scoreboard-npm.svg",
+    "data": HERE / "npm" / "data.json",
+    "language": "JavaScript",
+    "rank": "npm rank",
+    "workflow": "scoreboard-npm",
+    "intro": "Every package here is among the 10,000 most downloaded on npm and its published code calls a public-key function of Node.js. ",
+    "seen": "- Only operations made through Node's built-in crypto (`node:crypto`, WebCrypto) are seen. Crypto written in pure JavaScript, such as the noble libraries and node-forge, is invisible to the probe.\n"
+    "- TLS connections are listed apart and do not count. Node.js picks the key exchange itself (Node.js 26 agrees on a hybrid post-quantum one with servers that offer it), so a test that opens a connection says something about Node.js, not about the package.",
+    "none": "Their published code calls a public-key function, but their tests made no such call through Node's built-in crypto (for example the call sits in a code path the tests skip, or the work is done in pure JavaScript).",
+    "tls": "Their tests opened TLS connections and made no other public-key call.",
+    "tile_note": "the most downloaded npm packages that call a public-key function of Node.js",
+}
 
-def load() -> list[dict]:
-    return [json.loads(path.read_text()) for path in sorted((HERE / "results").glob("*.json"))]
+
+def load(eco: dict) -> list[dict]:
+    return [json.loads(path.read_text(encoding="utf-8")) for path in sorted(eco["results"].glob("*.json"))]
 
 
 def counts(summary: str) -> dict:
@@ -36,7 +66,7 @@ def bucket(row: dict) -> str:
         return "post-quantum"
     if families.get("classical"):
         return "classical only"
-    if families.get("unknown"):
+    if families.get("unknown") or row.get("tls_handshakes"):
         return "TLS only"
     return "no public-key operations seen"
 
@@ -51,7 +81,7 @@ def link(row: dict) -> str:
     return f"[{row['name']}](https://github.com/{row['repo']})"
 
 
-def tiles(pq: list[dict], classical: list[dict]) -> str:
+def tiles(pq: list[dict], classical: list[dict], eco: dict) -> str:
     """One tile per package: the picture of the table."""
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
     items = [(r, True) for r in sorted(pq, key=by_rank)] + [(r, False) for r in sorted(classical, key=by_rank)]
@@ -61,12 +91,12 @@ def tiles(pq: list[dict], classical: list[dict]) -> str:
     height = top + rows * (tile_h + gap) + pad
     font = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{len(pq)} of {len(items)} widely downloaded Python packages ran a post-quantum algorithm in their own tests">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{len(pq)} of {len(items)} widely downloaded {eco["language"]} packages ran a post-quantum algorithm in their own tests">',
         '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1022"/><stop offset="1" stop-color="#1b1446"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="18" fill="url(#bg)"/>',
         f'<g font-family="{font}">',
         f'<text x="{pad}" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">{len(pq)} of {len(items)}</tspan> ran a post-quantum algorithm in their own tests</text>',
-        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">the most downloaded Python packages that use the cryptography library, measured {time.strftime("%Y-%m-%d")}</text>',
+        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">{eco["tile_note"]}, measured {time.strftime("%Y-%m-%d")}</text>',
     ]
     for index, (row, is_pq) in enumerate(items):
         x = pad + (index % columns) * (tile_w + gap)
@@ -87,8 +117,10 @@ def tiles(pq: list[dict], classical: list[dict]) -> str:
     return "\n".join(out) + "\n"
 
 
-def main() -> None:
-    rows = load()
+def build(eco: dict) -> None:
+    rows = load(eco)
+    if not rows:
+        return
     for row in rows:
         row["bucket"] = bucket(row)
     measured = [r for r in rows if r["bucket"] != "not measured"]
@@ -101,15 +133,14 @@ def main() -> None:
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
 
     lines = [
-        "# Post-quantum scoreboard for Python packages",
+        f"# Post-quantum scoreboard for {eco['language']} packages",
         "",
-        f"**{len(pq)} of {len(with_keys)}** widely downloaded Python packages ran a post-quantum algorithm in their own test suite.",
+        f"**{len(pq)} of {len(with_keys)}** widely downloaded {eco['language']} packages ran a post-quantum algorithm in their own test suite.",
         "",
-        "Every package here is among the most downloaded on PyPI and depends on the `cryptography` library. "
-        "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
+        eco["intro"] + "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
         "and counted the public-key operations that really executed.",
         "",
-        f"Measured {time.strftime('%Y-%m-%d')} on GitHub-hosted Linux runners. Reproduce it with the `scoreboard` workflow in this repository.",
+        f"Measured {time.strftime('%Y-%m-%d')} on GitHub-hosted Linux runners. Reproduce it with the `{eco['workflow']}` workflow in this repository.",
         "",
         "## What this is and is not",
         "",
@@ -118,12 +149,12 @@ def main() -> None:
         "can leave the choice to its users, or can have no reason to use public-key cryptography in the first place.",
         "- \"Classical only\" means the tests exercised RSA, elliptic curves or Diffie-Hellman and nothing post-quantum. "
         "Often that is because no standard exists yet for what the package does.",
-        "- Only operations made through the `cryptography` library and Python's `ssl` module are seen.",
+        eco["seen"],
         "",
     ]
 
     def table(items: list[dict], with_pq: bool) -> None:
-        header = "| package | PyPI rank | commit | tests | public-key calls | call sites |" + (" post-quantum calls | algorithms |" if with_pq else "")
+        header = f"| package | {eco['rank']} | commit | tests | public-key calls | call sites |" + (" post-quantum calls | algorithms |" if with_pq else "")
         lines.append(header)
         lines.append("|---|---|---|---|---|---|" + ("---|---|" if with_pq else ""))
         for r in sorted(items, key=by_rank):
@@ -142,26 +173,46 @@ def main() -> None:
         lines += ["## Classical only", ""]
         table(classical, False)
     if none:
-        lines += ["## No public-key operations seen", "", "These depend on `cryptography`, but their tests made no public-key call that the probe can see (for example they only hash, or only encrypt with shared keys).", ""]
+        lines += ["## No public-key operations seen", "", eco["none"], ""]
         lines.append(", ".join(link(r) for r in sorted(none, key=by_rank)))
         lines.append("")
     if tls_only:
-        lines += ["## TLS connections only", "", "Their tests opened TLS connections and made no other public-key call. Python 3.13 does not expose which key exchange a connection used, so these are not counted either way.", ""]
+        lines += ["## TLS connections only", "", eco["tls"], ""]
         lines.append(", ".join(link(r) for r in sorted(tls_only, key=by_rank)))
         lines.append("")
     if failed:
         lines += ["## Not measured", "", "The automatic setup could not install these or run their tests. They are listed so the denominator stays honest.", ""]
-        lines.append("| package | PyPI rank | what happened |")
+        lines.append(f"| package | {eco['rank']} | what happened |")
         lines.append("|---|---|---|")
         for r in sorted(failed, key=by_rank):
             lines.append(f"| {link(r)} | {r.get('rank') or ''} | {why_not(r)} |")
         lines.append("")
 
-    (ROOT / "SCOREBOARD.md").write_text("\n".join(lines))
-    (ROOT / "docs" / "assets" / "scoreboard.svg").write_text(tiles(pq, classical))
+    with_tls = [r for r in measured if r.get("tls_handshakes")]
+    if with_tls:
+        lines += [
+            "## TLS connections opened by the tests",
+            "",
+            "Listed for information and not counted above. The key exchange is whatever Node.js and the server at the other end agreed on.",
+            "",
+            "| package | handshakes | key exchange |",
+            "|---|---|---|",
+        ]
+        for r in sorted(with_tls, key=by_rank):
+            groups = ", ".join(f"{name.replace('TLS-', '')} ({count:,})" for name, count in r["tls_handshakes"].items())
+            lines.append(f"| {link(r)} | {sum(r['tls_handshakes'].values()):,} | {groups} |")
+        lines.append("")
+
+    eco["out"].write_text("\n".join(lines), encoding="utf-8")
+    eco["svg"].write_text(tiles(pq, classical, eco), encoding="utf-8")
     slim = [{k: v for k, v in r.items() if k != "steps"} for r in rows]
-    (HERE / "data.json").write_text(json.dumps({"measured": time.strftime("%Y-%m-%d"), "packages": slim}, indent=1) + "\n")
-    print(f"post-quantum {len(pq)}, classical only {len(classical)}, no public-key {len(none)}, not measured {len(failed)}")
+    eco["data"].write_text(json.dumps({"measured": time.strftime("%Y-%m-%d"), "packages": slim}, indent=1) + "\n", encoding="utf-8")
+    print(f"{eco['language']}: post-quantum {len(pq)}, classical only {len(classical)}, no public-key {len(none)}, not measured {len(failed)}")
+
+
+def main() -> None:
+    build(PYTHON)
+    build(NPM)
 
 
 if __name__ == "__main__":
