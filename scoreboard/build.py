@@ -49,7 +49,11 @@ def load(eco: dict) -> list[dict]:
 
 
 def counts(summary: str) -> dict:
-    return {word.rstrip("s"): int(number) for number, word in re.findall(r"(\d+) (passed|failed|errors?)\b", summary or "")}
+    found = {word.rstrip("s"): int(number) for number, word in re.findall(r"(\d+) (passed|failed|errors?)\b", summary or "")}
+    broken = re.search(r"(\d+) test files failed", summary or "")
+    if broken:  # every file that did not load hides an unknown number of tests
+        found["error"] = found.get("error", 0) + int(broken.group(1)) * max(found.get("passed", 0), 1)
+    return found
 
 
 def tests_ran(row: dict) -> bool:

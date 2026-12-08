@@ -208,3 +208,12 @@ def test_the_package_manager_itself_is_not_traced(tmp_path):
     done = quantum_anything("trace", "--json", "--", "node", "node_modules/npm/bin/npm-cli.js", cwd=tmp_path)
     assert done.returncode == 0, done.stdout + done.stderr
     assert [(event["algorithm"], event["where"].split(":")[0]) for event in json.loads(done.stdout)["events"]] == [("X25519", "app.js")]
+
+
+@pytest.mark.skipif(os.name == "nt" or not __import__("shutil").which("node"), reason="needs Node.js and a POSIX shell")
+def test_node_is_traced_when_the_test_script_sets_node_options_itself(tmp_path):
+    # jose, oauth4webapi and every `NODE_OPTIONS=--experimental-vm-modules jest` setup do this.
+    (tmp_path / "app.js").write_text("require('crypto').generateKeyPairSync('x25519');\n")
+    done = quantum_anything("trace", "--json", "--", "sh", "-c", "export NODE_OPTIONS=--enable-source-maps && node app.js", cwd=tmp_path)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert [event["algorithm"] for event in json.loads(done.stdout)["events"]] == ["X25519"]

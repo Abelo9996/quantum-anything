@@ -7,7 +7,8 @@
  {
   "name": "@noble/hashes",
   "repo": "paulmillr/noble-hashes",
-  "rank": 434
+  "rank": 434,
+  "submodules": true
  },
  {
   "name": "google-auth-library",
@@ -49,19 +50,34 @@
  {
   "name": "@noble/curves",
   "repo": "paulmillr/noble-curves",
-  "rank": 1563
+  "rank": 1563,
+  "submodules": true
  },
  {
   "name": "@aws-crypto/supports-web-crypto",
   "repo": "aws/aws-sdk-js-crypto-helpers",
   "rank": 1604,
-  "subdir": "packages/supports-web-crypto"
+  "subdir": "packages/supports-web-crypto",
+  "build_root": [
+   [
+    "npm",
+    "run",
+    "build"
+   ]
+  ]
  },
  {
   "name": "@aws-crypto/sha256-browser",
   "repo": "aws/aws-sdk-js-crypto-helpers",
   "rank": 1606,
-  "subdir": "packages/sha256-browser"
+  "subdir": "packages/sha256-browser",
+  "build_root": [
+   [
+    "npm",
+    "run",
+    "build"
+   ]
+  ]
  },
  {
   "name": "nodemailer",
@@ -71,24 +87,57 @@
  {
   "name": "@modelcontextprotocol/server",
   "repo": "modelcontextprotocol/typescript-sdk",
-  "rank": 2100
+  "rank": 2100,
+  "build_root": [
+   [
+    "pnpm",
+    "-r",
+    "build"
+   ]
+  ],
+  "test": [
+   "pnpm",
+   "--filter",
+   "@modelcontextprotocol/server",
+   "test"
+  ]
  },
  {
   "name": "@aws-crypto/sha1-browser",
   "repo": "aws/aws-sdk-js-crypto-helpers",
   "rank": 2265,
-  "subdir": "packages/sha1-browser"
+  "subdir": "packages/sha1-browser",
+  "build_root": [
+   [
+    "npm",
+    "run",
+    "build"
+   ]
+  ]
  },
  {
   "name": "@azure/msal-browser",
   "repo": "AzureAD/microsoft-authentication-library-for-js",
   "rank": 2292,
-  "subdir": "lib/msal-browser"
+  "subdir": "lib/msal-browser",
+  "build_root": [
+   [
+    "npm",
+    "run",
+    "build",
+    "--workspace=@azure/msal-common"
+   ]
+  ]
  },
  {
   "name": "exceljs",
   "repo": "exceljs/exceljs",
-  "rank": 2323
+  "rank": 2323,
+  "test": [
+   "npm",
+   "run",
+   "test:unit"
+  ]
  },
  {
   "name": "oauth4webapi",

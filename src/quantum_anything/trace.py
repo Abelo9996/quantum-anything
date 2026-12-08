@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -83,7 +84,31 @@ def probe_env(base: dict[str, str], trace_dir: Path, root: Path) -> dict[str, st
         flag = "--require " + json.dumps(str(node_probe))
         # First, so the probe is in place before any --require the project sets itself.
         env["NODE_OPTIONS"] = (flag + " " + env.get("NODE_OPTIONS", "")).strip()
+        _shim_node(env, trace_dir, node_probe)
     return env
+
+
+def _shim_node(env: dict[str, str], trace_dir: Path, node_probe: Path) -> None:
+    """Put a `node` in front of the real one that loads the probe by itself.
+
+    Many test scripts set NODE_OPTIONS themselves (`NODE_OPTIONS=--experimental-vm-modules jest`
+    is a common one) and that throws away the probe that was passed in through it.
+    A script that starts `node` by name still reaches this one.
+    """
+    if os.name == "nt":
+        return  # a .cmd in front of node.exe would change how arguments are quoted
+    real = shutil.which("node", path=env.get("PATH"))
+    if not real:
+        return
+    shim_dir = trace_dir / "bin"
+    try:
+        shim_dir.mkdir(parents=True, exist_ok=True)
+        shim = shim_dir / "node"
+        shim.write_text(f"#!/bin/sh\nexec {shlex.quote(os.path.realpath(real))} --require {shlex.quote(str(node_probe))} \"$@\"\n", encoding="utf-8")
+        shim.chmod(0o755)
+    except OSError:
+        return
+    env["PATH"] = str(shim_dir) + os.pathsep + env.get("PATH", "")
 
 
 def read_events(trace_dir: Path) -> list[Event]:

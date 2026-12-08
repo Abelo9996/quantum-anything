@@ -74,7 +74,9 @@ def test_summary(log: str) -> str:
     """What the test runner said, written like pytest writes it: `12 passed, 1 failed`."""
     jest = _last(r"^\s*Tests:?\s+(\d[^\n]*)$", log)  # Jest and Vitest
     if jest and re.search(r"\d+ (passed|failed)", jest):
-        return re.sub(r"\s*\|\s*", ", ", re.sub(r"\s+", " ", jest)).strip()
+        summary = re.sub(r"\s*\|\s*", ", ", re.sub(r"\s+", " ", jest)).strip()
+        broken = _last(r"^\s*Test (?:Suites|Files):?\s+(\d+) failed", log)  # files that did not even load
+        return summary + (f", {broken} test files failed" if broken else "")
     passed = _last(r"^\s*(\d+) passing\b", log)  # Mocha
     if passed is not None:
         failed = _last(r"^\s*(\d+) failing\b", log)
@@ -90,6 +92,10 @@ def test_summary(log: str) -> str:
     specs = _last(r"^(\d+) specs?, (\d+) failures?", log)  # Jasmine
     if specs:
         return f"{int(specs[0]) - int(specs[1])} passed" + (f", {specs[1]} failed" if specs[1] != "0" else "")
+    passed = len(re.findall(r"^ok \d+", log, re.M))  # plain TAP with no totals
+    if passed:
+        failed = len(re.findall(r"^not ok \d+", log, re.M))
+        return f"{passed} passed" + (f", {failed} failed" if failed else "")
     return ""
 
 
@@ -110,7 +116,8 @@ def main() -> int:
 
     work = Path(tempfile.mkdtemp(prefix="board-"))
     src = work / "src"
-    code, log = run(["git", "clone", "--depth", "1", f"https://github.com/{entry['repo']}.git", str(src)], timeout=600)
+    extra = ["--recurse-submodules", "--shallow-submodules"] if entry.get("submodules") else []
+    code, log = run(["git", "clone", "--depth", "1", *extra, f"https://github.com/{entry['repo']}.git", str(src)], timeout=600)
     if code != 0:
         result["steps"].append({"step": "clone", "exit": code, "tail": log[-400:]})
         return finish("could not clone")
@@ -134,9 +141,10 @@ def main() -> int:
             break
     if not installed:
         return finish("could not install")
-    for command in entry.get("build", []):
-        code, log = run(command, cwd=project, env=quiet, timeout=1500)
-        result["steps"].append({"step": " ".join(command), "exit": code, "tail": log[-300:] if code else ""})
+    for where, commands in ((src, entry.get("build_root", [])), (project, entry.get("build", []))):
+        for command in commands:
+            code, log = run(command, cwd=where, env=quiet, timeout=1500)
+            result["steps"].append({"step": " ".join(command), "exit": code, "tail": log[-300:] if code else ""})
 
     trace_dir = work / "trace"
     trace_dir.mkdir()
@@ -149,8 +157,7 @@ def main() -> int:
     result["test_exit"] = code
     result["test_command"] = " ".join(command)
     result["test_summary"] = test_summary(log)
-    if not result["test_summary"]:
-        result["steps"].append({"step": result["test_command"], "exit": code, "tail": log[-600:]})
+    result["steps"].append({"step": result["test_command"], "exit": code, "tail": log[-600:]})
 
     events = read_events(trace_dir)
     operations: dict = {}

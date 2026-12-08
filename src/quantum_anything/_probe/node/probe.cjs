@@ -191,6 +191,7 @@ function install() {
   };
 
   function curve(name) {
+    if (/^x(25519|448)$/i.test(String(name))) return String(name).toUpperCase();
     return CURVES[name] || name || '?';
   }
 
