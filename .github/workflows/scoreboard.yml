@@ -5,6 +5,11 @@ name: scoreboard
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated package names to run (empty runs all)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -17,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: names
-        run: echo "names=$(python3 -c "import json; print(json.dumps([p['name'] for p in json.load(open('scoreboard/packages.json'))]))")" >> "$GITHUB_OUTPUT"
+        env:
+          ONLY: ${{ inputs.only }}
+        run: echo "names=$(python3 -c "import json, os; only = [n.strip() for n in os.environ.get('ONLY', '').split(',') if n.strip()]; print(json.dumps([p['name'] for p in json.load(open('scoreboard/packages.json')) if not only or p['name'] in only]))")" >> "$GITHUB_OUTPUT"
 
   trace:
     needs: plan
