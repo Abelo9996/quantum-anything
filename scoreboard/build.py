@@ -133,16 +133,19 @@ def tiles(pq: list[dict], classical: list[dict], no_keys: list[dict], eco: dict,
         y = top + (index // columns) * (tile_h + gap)
         if is_pq:
             fill, stroke, name_color, note_color = "#5eead4", "#5eead4", "#e6fffb", "#5eead4"
-            note = ", ".join(row.get("post_quantum_algorithms") or [])
-            note = note if len(note) <= 30 else note[:28] + ".."
+            algorithms = row.get("post_quantum_algorithms") or []
+            full_note = ", ".join(algorithms) or "post-quantum observed"
+            # The tile has 258px for 12px monospace text (about 35 characters).
+            note = full_note if len(full_note) <= 35 else f"{len(algorithms)} post-quantum algorithm{'s' if len(algorithms) != 1 else ''}"
             opacity = "0.14"
         else:
             fill, stroke, name_color, note_color = "#ffffff", "#ffffff", "#c7cbe6", "#8088b0"
-            note = "classical only"
+            full_note = note = "classical only"
             opacity = "0.05"
+        out.append(f'<g><title>{html.escape(row["name"])}: {html.escape(full_note)}</title>')
         out.append(f'<rect x="{x}" y="{y}" width="{tile_w}" height="{tile_h}" rx="10" fill="{fill}" fill-opacity="{opacity}" stroke="{stroke}" stroke-opacity="{"0.55" if is_pq else "0.14"}"/>')
         out.append(f'<text x="{x + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{name_color}">{html.escape(row["name"])}</text>')
-        out.append(f'<text x="{x + 14}" y="{y + 44}" font-size="12" fill="{note_color}">{html.escape(note)}</text>')
+        out.append(f'<text x="{x + 14}" y="{y + 44}" font-size="12" fill="{note_color}">{html.escape(note)}</text></g>')
     if control_note:
         out.append(f'<text x="{pad}" y="{height - pad}" font-size="16" fill="#c7cbe6">{html.escape(control_note)}</text>')
     out.append("</g></svg>")
