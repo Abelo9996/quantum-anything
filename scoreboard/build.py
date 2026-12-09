@@ -88,7 +88,7 @@ def link(row: dict, eco: dict) -> str:
     return f"{package} ([record]({record.as_posix()}))"
 
 
-def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str, coverage: str) -> str:
+def tiles(pq: list[dict], classical: list[dict], no_keys: list[dict], eco: dict, period: str, coverage: str) -> str:
     """One tile per package: the picture of the table."""
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
     items = [(r, True) for r in sorted(pq, key=by_rank)] + [(r, False) for r in sorted(classical, key=by_rank)]
@@ -107,8 +107,15 @@ def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str, coverag
         label = f"{EMPTY_HEADLINE} in {coverage}"
         title = EMPTY_HEADLINE
         subtitle = f"{eco['language']} · {coverage}"
+    control_note = ""
+    if no_keys:
+        names = ", ".join(row["name"] for row in sorted(no_keys, key=by_rank))
+        controls = names if len(names) <= 65 else f"{len(no_keys)} packages"
+        control_note = f"No public-key calls observed in qualifying tests: {controls}"
+        label += ". " + control_note
+        height += 28
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{label}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label, quote=True)}">',
         '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1022"/><stop offset="1" stop-color="#1b1446"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="18" fill="url(#bg)"/>',
         f'<g font-family="{font}">',
@@ -130,6 +137,8 @@ def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str, coverag
         out.append(f'<rect x="{x}" y="{y}" width="{tile_w}" height="{tile_h}" rx="10" fill="{fill}" fill-opacity="{opacity}" stroke="{stroke}" stroke-opacity="{"0.55" if is_pq else "0.14"}"/>')
         out.append(f'<text x="{x + 14}" y="{y + 24}" font-size="15" font-weight="600" fill="{name_color}">{html.escape(row["name"])}</text>')
         out.append(f'<text x="{x + 14}" y="{y + 44}" font-size="12" fill="{note_color}">{html.escape(note)}</text>')
+    if control_note:
+        out.append(f'<text x="{pad}" y="{height - pad}" font-size="16" fill="#c7cbe6">{html.escape(control_note)}</text>')
     out.append("</g></svg>")
     return "\n".join(out) + "\n"
 
@@ -246,7 +255,7 @@ def build(eco: dict) -> None:
         lines.append("")
 
     eco["out"].write_text("\n".join(lines), encoding="utf-8")
-    eco["svg"].write_text(tiles(pq, classical, eco, period, coverage), encoding="utf-8")
+    eco["svg"].write_text(tiles(pq, classical, none, eco, period, coverage), encoding="utf-8")
     slim = [{k: v for k, v in r.items() if k != "steps"} for r in rows]
     data = {"measured": dates[0] if len(dates) == 1 and not undated else None, "measurement_dates": dates, "packages": slim}
     eco["data"].write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
