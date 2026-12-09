@@ -22,7 +22,7 @@ cd examples/vault-after
 quantum-anything swap
 ```
 
-The final line in the [recorded run](docs/assets/demo-after.txt) is `AGILE: tests pass under 3 algorithm sets and 16 code path(s) changed algorithm.` Run the same command in [vault-before](examples/vault-before) to see which nine paths stayed fixed. [Node.js example](examples/node-vault)
+The final line in the [recorded run](docs/assets/demo-after.txt) is `AGILE: tests pass under 3 algorithm sets and 16 code path(s) changed algorithm.` Run the same command in [vault-before](examples/vault-before) to see which nine paths stayed fixed. [Run the Node.js vault and generate a result badge](examples/node-vault)
 
 The [signer comparison](https://abelo9996.github.io/quantum-anything/#signer-source) shows the Python lines that replaced a fixed Ed25519 key with the algorithm chosen by the active profile.
 

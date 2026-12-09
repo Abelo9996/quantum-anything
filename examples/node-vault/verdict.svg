@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="20" role="img" aria-label="crypto-agile: 3 algorithm sets">
+<title>crypto-agile: 3 algorithm sets</title>
+<clipPath id="r"><rect width="208" height="20" rx="3"/></clipPath>
+<g clip-path="url(#r)"><rect width="91" height="20" fill="#555"/><rect x="91" width="117" height="20" fill="#2ea44f"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="45.5" y="14">crypto-agile</text><text x="149.5" y="14">3 algorithm sets</text>
+</g></svg>
