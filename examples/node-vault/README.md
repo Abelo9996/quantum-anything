@@ -4,7 +4,7 @@
 
 The vault seals a note, opens it, and signs and verifies a release. A compatibility test also opens a note sealed with the old algorithm. The swap test runs that suite three times and records the algorithms each profile actually used.
 
-From the repository root, with Node.js 26 and the [quantum-anything CLI](../../README.md#install) installed, run
+With Node.js 24.13.0 or 26.12.1 and the [quantum-anything CLI](../../README.md#install) installed, run this from the repository root:
 
 ```sh
 cd examples/node-vault
@@ -19,4 +19,4 @@ The example uses Node’s built-in test runner and crypto library. Open `report.
 | pq | ML-KEM-768 | ML-DSA-65 |
 | high | ML-KEM-1024 | ML-DSA-87 |
 
-On Node.js 26.12.1, all three profiles passed and 14 code paths changed algorithm. The [profile configuration](quantum-anything.toml) allows X25519 in the compatibility test. To compare a run on another machine, include the commit, Node version and verdict in the [example run form](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml).
+On both tested Node.js versions, all three profiles passed and 14 code paths changed algorithm. The generated verdict badges were identical. The [profile configuration](quantum-anything.toml) allows X25519 in the compatibility test. To compare a run on another machine, include the commit, Node version and verdict in the [example run form](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml).
