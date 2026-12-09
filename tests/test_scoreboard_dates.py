@@ -36,6 +36,8 @@ def test_scoreboard_rebuild_uses_saved_dates(tmp_path, recorded, label, single):
         outputs.append([(tmp_path / p).read_text(encoding="utf-8") for p in paths])
     assert outputs[0] == outputs[1]
     report, svg, raw = outputs[0]
+    assert "No qualifying public-key measurements" in report and "No qualifying public-key measurements" in svg
+    assert "0 of 0" not in report and "0 of 0" not in svg
     assert label in report and label in svg
     assert (RUN_URL in report) == any(recorded)
     for index in range(len(recorded)):
