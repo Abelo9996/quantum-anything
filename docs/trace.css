@@ -261,6 +261,24 @@ h2 {
   margin: 5px 0 10px;
   color: #544c59;
 }
+.package-counts {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.package-counts caption {
+  text-align: left;
+  font-weight: 600;
+}
+.package-counts :is(th, td) {
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.package-counts th:first-child {
+  text-align: left;
+}
 @media (max-width: 680px) {
   .toolbar,
   .verdict {
