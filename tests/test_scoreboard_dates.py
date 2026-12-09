@@ -46,3 +46,17 @@ def test_scoreboard_rebuild_uses_saved_dates(tmp_path, recorded, label, single):
     data = json.loads(raw)
     assert data["measured"] == single
     assert data["measurement_dates"] == sorted({d for d in recorded if d})
+
+@pytest.mark.parametrize(("operations", "handshakes", "expected"), [
+    (["sign"], {}, "unclassified public-key operations"),
+    (["sign", "tls-handshake"], {"TLS-group-unknown": 1}, "unclassified public-key operations"),
+    (["tls-handshake"], {}, "TLS only"),
+    ([], {}, "unclassified public-key operations"),
+])
+def test_unknown_family_needs_handshake_evidence(operations, handshakes, expected):
+    import runpy
+
+    bucket = runpy.run_path(str(SCOREBOARD / "build.py"))["bucket"]
+    record = {"status": "traced", "test_summary": "1 passed", "calls_by_family": {"unknown": 1},
+              "operations": [{"operation": op} for op in operations], "tls_handshakes": handshakes}
+    assert bucket(record) == expected

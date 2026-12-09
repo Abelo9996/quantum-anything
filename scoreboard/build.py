@@ -70,7 +70,13 @@ def bucket(row: dict) -> str:
         return "post-quantum"
     if families.get("classical"):
         return "classical only"
-    if families.get("unknown") or row.get("tls_handshakes"):
+    if families.get("unknown"):
+        # Python records include TLS in family totals. Node records count it separately.
+        operations = row.get("operations") or []
+        if operations and all(op.get("operation") == "tls-handshake" for op in operations):
+            return "TLS only"
+        return "unclassified public-key operations"
+    if row.get("tls_handshakes"):
         return "TLS only"
     return "no public-key operations seen"
 
@@ -154,6 +160,7 @@ def build(eco: dict) -> None:
     pq = [r for r in measured if r["bucket"] == "post-quantum"]
     classical = [r for r in measured if r["bucket"] == "classical only"]
     none = [r for r in measured if r["bucket"] == "no public-key operations seen"]
+    unclassified = [r for r in measured if r["bucket"] == "unclassified public-key operations"]
     tls_only = [r for r in measured if r["bucket"] == "TLS only"]
     failed = [r for r in rows if r["bucket"] == "not measured"]
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
@@ -226,6 +233,11 @@ def build(eco: dict) -> None:
     if none:
         lines += ["## No public-key operations seen", "", eco["none"], ""]
         lines.append(", ".join(link(r, eco) for r in sorted(none, key=by_rank)))
+        lines.append("")
+    if unclassified:
+        lines += ["## Unclassified public-key operations", "",
+                  "The trace did not identify a classical or post-quantum family. These records are outside the headline denominator.", ""]
+        lines.append(", ".join(link(r, eco) for r in sorted(unclassified, key=by_rank)))
         lines.append("")
     if tls_only:
         lines += ["## TLS connections only", "", eco["tls"], ""]
