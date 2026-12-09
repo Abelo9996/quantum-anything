@@ -12,14 +12,16 @@
   {
    "step": "npm test",
    "exit": 0,
-   "tail": "sing preserves the underlying error (0.42141ms)\n\u2714 lib/content_encryption.ts generateIv (2.558572ms)\n\u2714 lib/secs.ts (1.677937ms)\n\u2714 isObject recognizes stable plain-object prototype shapes (1.537601ms)\n\u2714 characters outside the Base64URL alphabet are rejected (1.27141ms)\n\u2714 the Base64URL alphabet does not alias the standard one (0.772686ms)\n\u2714 the Base64URL alphabet is accepted (0.239893ms)\n\u2714 a round trip preserves the input (14.023988ms)\n\u2714 invalid inputs (1.786987ms)\n\u2714 invalid inputs (1.91798ms)\n\u2139 tests 568\n\u2139 suites 0\n\u2139 pass 568\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 9830.000499\n"
+   "tail": "g preserves the underlying error (0.628469ms)\n\u2714 lib/content_encryption.ts generateIv (3.341161ms)\n\u2714 lib/secs.ts (2.18838ms)\n\u2714 isObject recognizes stable plain-object prototype shapes (2.615398ms)\n\u2714 characters outside the Base64URL alphabet are rejected (1.740012ms)\n\u2714 the Base64URL alphabet does not alias the standard one (1.022534ms)\n\u2714 the Base64URL alphabet is accepted (0.282374ms)\n\u2714 a round trip preserves the input (18.714056ms)\n\u2714 invalid inputs (4.273085ms)\n\u2714 invalid inputs (2.666875ms)\n\u2139 tests 568\n\u2139 suites 0\n\u2139 pass 568\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 14288.350116\n"
   }
  ],
  "node": "v24.22.3",
+ "requested_commit": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+ "commit_sha": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
  "commit": "58bb92a",
  "commit_date": "2026-12-08",
  "manager": "npm",
- "seconds": 10.2,
+ "seconds": 14.8,
  "test_exit": 0,
  "test_command": "npm test",
  "test_summary": "568 passed",
@@ -311,5 +313,5 @@
  ],
  "tls_handshakes": {},
  "measured_on": "2026-12-09",
- "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48238847418"
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48244004803"
 }

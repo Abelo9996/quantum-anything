@@ -12,14 +12,16 @@
   {
    "step": "npm test",
    "exit": 0,
-   "tail": "xpands alternate logic when not set\nok 52 - distinguishes set from non-empty variables\nok 53 - evaluates command substitutions\nok 54 - decrypts encrypted values before expanding them\nok 55 - leaves encrypted values unchanged without a private key\n\u25c7 injected env (71) from tests/.env.test // tip: \u25c8 secrets for agents [www.dotenvx.com]\nok 56 - expansion for https://github.com/motdotla/dotenv-expand/issues/123\n\u25c7 injected env (71) from tests/.env.test // tip: \u2318 suppress logs { quiet: true }\nok 57 - expansion for https://github.com/motdotla/dotenv-expand/issues/124\n\n1..57\n# 57 tests, 103 assertions\n"
+   "tail": " not set\nok 52 - distinguishes set from non-empty variables\nok 53 - evaluates command substitutions\nok 54 - decrypts encrypted values before expanding them\nok 55 - leaves encrypted values unchanged without a private key\n\u25c7 injected env (71) from tests/.env.test // tip: \u2318 custom filepath { path: '/custom/path/.env' }\nok 56 - expansion for https://github.com/motdotla/dotenv-expand/issues/123\n\u25c7 injected env (71) from tests/.env.test // tip: \u2318 multiple files { path: ['.env.local', '.env'] }\nok 57 - expansion for https://github.com/motdotla/dotenv-expand/issues/124\n\n1..57\n# 57 tests, 103 assertions\n"
   }
  ],
  "node": "v24.22.3",
+ "requested_commit": "2dab1f41d0221a72e52d804adb5bf6498d468184",
+ "commit_sha": "2dab1f41d0221a72e52d804adb5bf6498d468184",
  "commit": "2dab1f4",
  "commit_date": "2026-10-15",
  "manager": "npm",
- "seconds": 1.6,
+ "seconds": 2.0,
  "test_exit": 0,
  "test_command": "npm test",
  "test_summary": "57 passed",
@@ -30,5 +32,5 @@
  "post_quantum_algorithms": [],
  "tls_handshakes": {},
  "measured_on": "2026-12-09",
- "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48233576171"
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48245626920"
 }
