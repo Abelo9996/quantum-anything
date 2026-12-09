@@ -26,11 +26,12 @@ runs:
         QA_STRICT: ${{ inputs.strict }}
         QA_BADGE: ${{ inputs.badge }}
       run: |
-        args=(--config "$QA_CONFIG" --report "$RUNNER_TEMP/SWAP-REPORT.md")
+        report=$(mktemp "$RUNNER_TEMP/quantum-anything-XXXXXX")
+        trap 'rm -f "$report"' EXIT
+        args=(--config "$QA_CONFIG" --report "$report")
         if [ "$QA_STRICT" = "true" ]; then args+=(--strict); fi
         if [ -n "$QA_BADGE" ]; then args+=(--badge "$QA_BADGE"); fi
-        set +e
-        quantum-anything swap "${args[@]}"
-        code=$?
-        if [ -f "$RUNNER_TEMP/SWAP-REPORT.md" ]; then cat "$RUNNER_TEMP/SWAP-REPORT.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        code=0
+        quantum-anything swap "${args[@]}" || code=$?
+        if [ -s "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
         exit $code
