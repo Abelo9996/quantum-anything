@@ -68,3 +68,4 @@ jobs:
             SCOREBOARD.md
             scoreboard/data.json
             scoreboard/results/
+            docs/assets/scoreboard.svg

@@ -75,3 +75,4 @@ jobs:
             SCOREBOARD-NPM.md
             scoreboard/npm/data.json
             scoreboard/npm/results/
+            docs/assets/scoreboard-npm.svg

@@ -29,6 +29,8 @@ git diff --exit-code -- SCOREBOARD.md scoreboard/data.json docs/assets/scoreboar
 
 The diff exits 0 when the table, machine-readable data and tile image match the checkout. Open [the table](../SCOREBOARD.md) and follow a record link to inspect that package’s test summary, commit and observed operations.
 
+To share a new measurement, open the completed Actions run and download its `scoreboard` (Python) or `scoreboard-npm` (JavaScript) artifact. The archive contains the Markdown table, the JSON records and its tile image in `docs/assets/`. Share the image with the run link so readers can inspect the underlying measurements.
+
 ## Measure one package again
 
 To collect a new measurement for PyJWT from its current upstream revision, run these commands on a clean machine with network access:
