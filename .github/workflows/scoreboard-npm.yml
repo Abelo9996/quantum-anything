@@ -11,6 +11,11 @@ on:
         required: false
         default: ""
 
+      revision:
+        description: "Upstream commit SHA (40 characters, requires one package in only)"
+        required: false
+        default: ""
+
 permissions:
   contents: read
 
@@ -24,7 +29,10 @@ jobs:
       - id: entries
         env:
           ONLY: ${{ inputs.only }}
-        run: echo "entries=$(python3 scoreboard/npm/plan.py)" >> "$GITHUB_OUTPUT"
+          REVISION: ${{ inputs.revision }}
+        run: |
+          entries=$(python3 scoreboard/npm/plan.py)
+          echo "entries=$entries" >> "$GITHUB_OUTPUT"
 
   trace:
     needs: plan
@@ -47,6 +55,7 @@ jobs:
       - run: corepack enable
       - env:
           NAME: ${{ matrix.entry.name }}
+          REVISION: ${{ matrix.entry.revision }}
         run: python scoreboard/npm/run_one.py "$NAME"
       - uses: actions/upload-artifact@v4
         with:

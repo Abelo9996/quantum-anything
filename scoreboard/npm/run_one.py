@@ -105,6 +105,9 @@ def main() -> int:
     name = sys.argv[1]
     packages = {entry["name"]: entry for entry in json.loads((HERE / "packages.json").read_text(encoding="utf-8"))}
     entry = packages[name]
+    revision = os.environ.get("REVISION", "").strip().lower()
+    if revision and not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise SystemExit("REVISION must be a full 40-character commit SHA")
     out_dir = HERE / "results"
     out_dir.mkdir(exist_ok=True)
     _, node = run(["node", "--version"])
@@ -120,12 +123,28 @@ def main() -> int:
     work = Path(tempfile.mkdtemp(prefix="board-"))
     src = work / "src"
     extra = ["--recurse-submodules", "--shallow-submodules"] if entry.get("submodules") else []
-    code, log = run(["git", "clone", "--depth", "1", *extra, f"https://github.com/{entry['repo']}.git", str(src)], timeout=600)
+    clone_options = ["--no-checkout"] if revision else extra
+    code, log = run(["git", "clone", "--depth", "1", *clone_options, f"https://github.com/{entry['repo']}.git", str(src)], timeout=600)
     if code != 0:
         result["steps"].append({"step": "clone", "exit": code, "tail": log[-400:]})
         return finish("could not clone")
-    _, commit = run(["git", "log", "-1", "--format=%h %cs"], cwd=src)
-    result["commit"], _, result["commit_date"] = commit.strip().partition(" ")
+    if revision:
+        result["requested_commit"] = revision
+        commands = [["git", "fetch", "--depth", "1", "origin", revision],
+                    ["git", "checkout", "--detach", revision]]
+        if entry.get("submodules"):
+            commands.append(["git", "submodule", "update", "--init", "--recursive", "--depth", "1"])
+        for command in commands:
+            code, log = run(command, cwd=src, timeout=600)
+            if code:
+                result["steps"].append({"step": " ".join(command), "exit": code, "tail": log[-400:]})
+                return finish("could not check out revision")
+    code, commit = run(["git", "log", "-1", "--format=%H %h %cs"], cwd=src)
+    if code:
+        return finish("could not read revision")
+    result["commit_sha"], result["commit"], result["commit_date"] = commit.split()
+    if revision and result["commit_sha"] != revision:
+        return finish("could not check out revision")
     project = src / entry["subdir"] if entry.get("subdir") else src
 
     quiet = dict(os.environ, CI="1", NO_COLOR="1", FORCE_COLOR="0", npm_config_fund="false", npm_config_audit="false")
