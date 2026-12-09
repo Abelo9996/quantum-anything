@@ -27,6 +27,6 @@ The comparison exits 0 for a matching tile. Open `SCOREBOARD-NPM.md` for the tab
 
 ## Make a new measurement
 
-On an Actions-enabled fork, open **Actions → scoreboard-npm → Run workflow** and enter `jose,jws,dotenv-expand` in the package filter. The workflow tests the upstream revisions available at run time. Download the `scoreboard-npm` artifact and share its tile with the run URL and package commits.
+On an Actions-enabled fork, open **Actions → scoreboard-npm → Run workflow** and enter `jose,jws,dotenv-expand` in the package filter. Leave **revision** empty to measure the current upstream revisions. To repeat the saved `jose` measurement, enter only `jose` and set **revision** to `58bb92ae61193d83eb6cb7dc4a538b435d9eb822`. Compare the record’s `commit_sha`, Node version, test result and operation counts. Two [hosted](https://github.com/Abelo9996/quantum-anything/actions/runs/48238847418) [runs](https://github.com/Abelo9996/quantum-anything/actions/runs/48242656452) on Node 24.22.3 each recorded 14 ML-DSA signing and 14 verification calls across 568 passing tests. Download the `scoreboard-npm` artifact and share its tile with the run URL and package commits.
 
 To trace your own test suite, follow the [installation and first trace](../../README.md#install). To contribute another package, add its repository and test setup to the [npm package list](../../scoreboard/npm/packages.json) and include your run in a pull request.
