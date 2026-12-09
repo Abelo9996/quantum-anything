@@ -2,7 +2,7 @@
 
 **10 of 33** widely downloaded Python packages ran a post-quantum algorithm in their own test suite.
 
-Of 42 packages in the roster, 33 had a qualifying test run that exercised a classical or post-quantum public-key algorithm. These packages form the headline denominator. A traced or partially timed-out run qualifies when at least one test passed and the number of passes is at least the total of failures and errors. Each record below links to the saved measurement.
+Of 42 package records in this build, 33 had a qualifying test run that exercised a classical or post-quantum public-key algorithm. These packages form the headline denominator. A traced or partially timed-out run qualifies when at least one test passed and the number of passes is at least the total of failures and errors. Each record below links to the saved measurement.
 
 Every package here is among the most downloaded on PyPI and depends on the `cryptography` library. For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, and counted the public-key operations that really executed.
 

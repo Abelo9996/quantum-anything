@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 PQ = ("lattice", "hash", "code", "hybrid")
+EMPTY_HEADLINE = "No qualifying public-key measurements"
 
 PYTHON = {
     "results": HERE / "results",
@@ -87,7 +88,7 @@ def link(row: dict, eco: dict) -> str:
     return f"{package} ([record]({record.as_posix()}))"
 
 
-def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str) -> str:
+def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str, coverage: str) -> str:
     """One tile per package: the picture of the table."""
     by_rank = lambda r: r.get("rank") or 10**9  # noqa: E731
     items = [(r, True) for r in sorted(pq, key=by_rank)] + [(r, False) for r in sorted(classical, key=by_rank)]
@@ -96,13 +97,23 @@ def tiles(pq: list[dict], classical: list[dict], eco: dict, period: str) -> str:
     width = pad * 2 + columns * tile_w + (columns - 1) * gap
     height = top + rows * (tile_h + gap) + pad
     font = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+    count = f"{len(pq)} of {len(items)}"
+    claim = "ran a post-quantum algorithm in their own tests"
+    if items:
+        label = f"{count} widely downloaded {eco['language']} packages {claim}"
+        title = f'<tspan fill="#5eead4">{count}</tspan> {claim}'
+        subtitle = eco["tile_note"]
+    else:
+        label = f"{EMPTY_HEADLINE} in {coverage}"
+        title = EMPTY_HEADLINE
+        subtitle = f"{eco['language']} · {coverage}"
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{len(pq)} of {len(items)} widely downloaded {eco["language"]} packages ran a post-quantum algorithm in their own tests">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{label}">',
         '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1022"/><stop offset="1" stop-color="#1b1446"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="18" fill="url(#bg)"/>',
         f'<g font-family="{font}">',
-        f'<text x="{pad}" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">{len(pq)} of {len(items)}</tspan> ran a post-quantum algorithm in their own tests</text>',
-        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">{eco["tile_note"]} · {html.escape(period)}</text>',
+        f'<text x="{pad}" y="62" font-size="34" font-weight="700" fill="#e6e9f5">{title}</text>',
+        f'<text x="{pad}" y="96" font-size="16" fill="#8088b0">{subtitle} · {html.escape(period)}</text>',
     ]
     for index, (row, is_pq) in enumerate(items):
         x = pad + (index % columns) * (tile_w + gap)
@@ -152,12 +163,18 @@ def build(eco: dict) -> None:
     )})
     source_links = ", ".join(f"[run {url.rsplit('/', 1)[-1]}]({url})" for url in sources)
 
+    coverage = f"{len(rows)} package record" + ("" if len(rows) == 1 else "s")
+    headline = (
+        f"**{len(pq)} of {len(with_keys)}** widely downloaded {eco['language']} packages ran a post-quantum algorithm in their own test suite."
+        if with_keys else f"**{EMPTY_HEADLINE}.**"
+    )
+
     lines = [
         f"# Post-quantum scoreboard for {eco['language']} packages",
         "",
-        f"**{len(pq)} of {len(with_keys)}** widely downloaded {eco['language']} packages ran a post-quantum algorithm in their own test suite.",
+        headline,
         "",
-        f"Of {len(rows)} packages in the roster, {len(with_keys)} had a qualifying test run that exercised a classical or post-quantum public-key algorithm. "
+        f"Of {coverage} in this build, {len(with_keys)} had a qualifying test run that exercised a classical or post-quantum public-key algorithm. "
         "These packages form the headline denominator. A traced or partially timed-out run qualifies when at least one test passed and the number of passes is at least the total of failures and errors. Each record below links to the saved measurement.",
         "",
         eco["intro"] + "For each one, quantum-anything cloned the project, installed it, ran its tests with a probe attached, "
@@ -229,7 +246,7 @@ def build(eco: dict) -> None:
         lines.append("")
 
     eco["out"].write_text("\n".join(lines), encoding="utf-8")
-    eco["svg"].write_text(tiles(pq, classical, eco, period), encoding="utf-8")
+    eco["svg"].write_text(tiles(pq, classical, eco, period, coverage), encoding="utf-8")
     slim = [{k: v for k, v in r.items() if k != "steps"} for r in rows]
     data = {"measured": dates[0] if len(dates) == 1 and not undated else None, "measurement_dates": dates, "packages": slim}
     eco["data"].write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
