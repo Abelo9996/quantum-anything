@@ -4,9 +4,9 @@
 
 # quantum-anything
 
-Run your tests under several public-key algorithm profiles and see which algorithms actually execute. The included vault passes its tests before and after migration. Only the migrated version changes its signing and encryption algorithms when the profile changes.
+**Which cryptography does your code actually use?** Run your tests with classical and post-quantum algorithms. Follow the trace to see which signing and encryption calls switch algorithms and which stay fixed.
 
-**[Explore the trace in your browser →](https://abelo9996.github.io/quantum-anything/)** · [Python package scoreboard](SCOREBOARD.md) · [Rebuild the npm scoreboard](examples/npm-scoreboard/) · [Share an example run](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml)
+**[See a migration before and after →](https://abelo9996.github.io/quantum-anything/)** · [Python package scoreboard](SCOREBOARD.md) · [Rebuild the npm scoreboard](examples/npm-scoreboard/) · [Share an example run](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml)
 
 [![CI](https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml/badge.svg)](https://github.com/Abelo9996/quantum-anything/actions/workflows/ci.yml)
 
