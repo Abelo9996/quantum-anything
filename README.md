@@ -45,7 +45,7 @@ We pointed it at the most downloaded Python packages that use the `cryptography`
 
 <p align="center"><a href="SCOREBOARD.md"><img src="docs/assets/scoreboard.svg" alt="Tile wall: 10 of 33 widely downloaded Python packages ran a post-quantum algorithm in their own tests" width="100%"></a></p>
 
-Full table, commits and method: [`SCOREBOARD.md`](SCOREBOARD.md). It is not a security rating: it reports what each test suite executed on the day it was measured, and many packages are waiting on a standard. Anyone can re-run it with the [`scoreboard`](.github/workflows/scoreboard.yml) workflow.
+[Read the full table and method](SCOREBOARD.md) or [rebuild the table and tile image offline](scoreboard/README.md#rebuild-the-saved-results). It is not a security rating: it reports what each test suite executed on the day it was measured, and many packages are waiting on a standard. Anyone can re-run it with the [`scoreboard`](.github/workflows/scoreboard.yml) workflow.
 
 ## Install
 
