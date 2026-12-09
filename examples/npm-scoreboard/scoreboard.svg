@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="242" viewBox="0 0 1260 242" role="img" aria-label="1 of 2 widely downloaded JavaScript packages ran a post-quantum algorithm in their own tests">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="270" viewBox="0 0 1260 270" role="img" aria-label="1 of 2 widely downloaded JavaScript packages ran a post-quantum algorithm in their own tests. No public-key calls observed in qualifying tests: dotenv-expand">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1022"/><stop offset="1" stop-color="#1b1446"/></linearGradient></defs>
-<rect width="1260" height="242" rx="18" fill="url(#bg)"/>
+<rect width="1260" height="270" rx="18" fill="url(#bg)"/>
 <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
 <text x="40" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">1 of 2</tspan> ran a post-quantum algorithm in their own tests</text>
 <text x="40" y="96" font-size="16" fill="#8088b0">the most downloaded npm packages that call a public-key function of Node.js · Measured 2026-12-09 UTC</text>
@@ -10,4 +10,5 @@
 <rect x="338" y="132" width="286" height="58" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
 <text x="352" y="156" font-size="15" font-weight="600" fill="#c7cbe6">jws</text>
 <text x="352" y="176" font-size="12" fill="#8088b0">classical only</text>
+<text x="40" y="230" font-size="16" fill="#c7cbe6">No public-key calls observed in qualifying tests: dotenv-expand</text>
 </g></svg>

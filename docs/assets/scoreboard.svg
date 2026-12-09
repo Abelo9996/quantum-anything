@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="802" viewBox="0 0 1260 802" role="img" aria-label="10 of 33 widely downloaded Python packages ran a post-quantum algorithm in their own tests">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="830" viewBox="0 0 1260 830" role="img" aria-label="10 of 33 widely downloaded Python packages ran a post-quantum algorithm in their own tests. No public-key calls observed in qualifying tests: 5 packages">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1022"/><stop offset="1" stop-color="#1b1446"/></linearGradient></defs>
-<rect width="1260" height="802" rx="18" fill="url(#bg)"/>
+<rect width="1260" height="830" rx="18" fill="url(#bg)"/>
 <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
 <text x="40" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">10 of 33</tspan> ran a post-quantum algorithm in their own tests</text>
 <text x="40" y="96" font-size="16" fill="#8088b0">the most downloaded Python packages that use the cryptography library · Measured 2026-12-08 UTC</text>
@@ -103,4 +103,5 @@
 <rect x="40" y="692" width="286" height="58" rx="10" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.14"/>
 <text x="54" y="716" font-size="15" font-weight="600" fill="#c7cbe6">jwt</text>
 <text x="54" y="736" font-size="12" fill="#8088b0">classical only</text>
+<text x="40" y="790" font-size="16" fill="#c7cbe6">No public-key calls observed in qualifying tests: 5 packages</text>
 </g></svg>
