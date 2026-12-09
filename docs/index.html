@@ -140,14 +140,21 @@ quantum-anything swap --report report.md --badge result.svg</code></pre>
           >
         </section>
         <section>
-          <h2>Explore package results</h2>
-          <p>
-            The Python scoreboard records which algorithms ran in each package’s
-            test suite, alongside its commit and measurement date.
-          </p>
+          <h2 id="package-results">What ran in three Node.js test suites?</h2>
+          <p>On December 9, 2026, the Node.js probe counted calls to built-in public-key operations during each package’s tests. Open a package to inspect its pinned revision and individual calls.</p>
+          <table class="package-counts">
+            <caption>Calls observed on Node 24.22.3</caption>
+            <thead><tr><th scope="col">Package</th><th scope="col">Classical</th><th scope="col">ML-DSA</th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><a href="https://github.com/Abelo9996/quantum-anything/blob/04f813580162734ad33ea37dea207a6a49f36edc/examples/npm-scoreboard/results/jose.json">jose</a></th><td>608</td><td>39</td></tr>
+                <tr><th scope="row"><a href="https://github.com/Abelo9996/quantum-anything/blob/04f813580162734ad33ea37dea207a6a49f36edc/examples/npm-scoreboard/results/jws.json">jws</a></th><td>32</td><td>0</td></tr>
+                <tr><th scope="row"><a href="https://github.com/Abelo9996/quantum-anything/blob/04f813580162734ad33ea37dea207a6a49f36edc/examples/npm-scoreboard/results/dotenv-expand.json">dotenv-expand</a></th><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p>The 39 ML-DSA calls in jose comprise 6 key generations, 5 key loads, 14 signatures and 14 verifications. The dotenv-expand tests passed with zero observed public-key calls.</p>
           <a
             href="https://github.com/Abelo9996/quantum-anything/blob/main/SCOREBOARD.md"
-            >Read the scoreboard ↗</a
+            >Python package scoreboard ↗</a
           >
           ·
           <a
