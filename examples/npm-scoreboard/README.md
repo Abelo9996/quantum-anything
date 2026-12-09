@@ -1,19 +1,20 @@
-# What two npm test suites exercised
+# What three npm test suites exercised
 
-The Node.js probe counted **32 public-key calls at two sites** during the `jws` tests. The `dotenv-expand` tests passed with **zero observed public-key calls**. Both ran on Node 24.22.3 on December 9, 2026 UTC.
+On Node 24.22.3, the `jose` test suite exercised **39 ML-DSA operations**. The same probe saw only classical public-key operations in `jws` and no public-key operations in `dotenv-expand`. All three measurements were recorded on December 9, 2026 UTC.
 
-![One qualifying package, jws, exercised classical public-key operations](scoreboard.svg)
+![One of two qualifying JavaScript packages exercised post-quantum algorithms](scoreboard.svg)
 
 | Package revision | Upstream test result | What the probe observed |
 | --- | --- | --- |
+| [jose at 58bb92a](https://github.com/panva/jose/commit/58bb92a) | 568 passed | 608 classical calls and 39 calls across ML-DSA-44, ML-DSA-65 and ML-DSA-87. [Record](results/jose.json) · [Actions run](https://github.com/Abelo9996/quantum-anything/actions/runs/48238847418) |
 | [jws at 44e9094](https://github.com/brianloveswords/node-jws/commit/44e9094) | 81 passed | 19 RSA-2048 and 13 ECDSA signing or verification calls. [Record](results/jws.json) · [Actions run](https://github.com/Abelo9996/quantum-anything/actions/runs/48235010564) |
 | [dotenv-expand at 2dab1f4](https://github.com/dotenvx/dotenv-expand/commit/2dab1f4) | 57 passed | Its tests exercised no public-key operations visible to the probe. [Record](results/dotenv-expand.json) · [Actions run](https://github.com/Abelo9996/quantum-anything/actions/runs/48233576171) |
 
-Only `jws` enters the tile's denominator. Its tests exercised classical signing and verification. Neither test run showed a post-quantum operation. The probe observes Node's built-in crypto APIs, and the records describe only these test suites and revisions.
+The headline **1 of 2** counts suites that exercised public-key operations. The zero-call control stays visible in the table. The probe observes Node's built-in crypto APIs, and the records describe only these test suites and revisions.
 
 ## Rebuild the result offline
 
-From the root of a clean checkout, use Python 3.11 or later. The two JSON files are the saved measurements from the linked Actions runs.
+From the root of a clean checkout, use Python 3.11 or later. The three JSON files are the saved measurements from the linked Actions runs.
 
 ```sh
 mkdir -p scoreboard/npm/results
@@ -26,6 +27,6 @@ The comparison exits 0 for a matching tile. Open `SCOREBOARD-NPM.md` for the tab
 
 ## Make a new measurement
 
-On an Actions-enabled fork, open **Actions → scoreboard-npm → Run workflow** and enter `jws,dotenv-expand` in the package filter. The workflow tests the upstream revisions available at run time. Download the `scoreboard-npm` artifact and share its tile with the run URL and package commits.
+On an Actions-enabled fork, open **Actions → scoreboard-npm → Run workflow** and enter `jose,jws,dotenv-expand` in the package filter. The workflow tests the upstream revisions available at run time. Download the `scoreboard-npm` artifact and share its tile with the run URL and package commits.
 
 To trace your own test suite, follow the [installation and first trace](../../README.md#install). To contribute another package, add its repository and test setup to the [npm package list](../../scoreboard/npm/packages.json) and include your run in a pull request.

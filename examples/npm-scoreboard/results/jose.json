@@ -1,0 +1,315 @@
+{
+ "name": "jose",
+ "repo": "panva/jose",
+ "rank": 179,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "npm ci",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "npm test",
+   "exit": 0,
+   "tail": "sing preserves the underlying error (0.42141ms)\n\u2714 lib/content_encryption.ts generateIv (2.558572ms)\n\u2714 lib/secs.ts (1.677937ms)\n\u2714 isObject recognizes stable plain-object prototype shapes (1.537601ms)\n\u2714 characters outside the Base64URL alphabet are rejected (1.27141ms)\n\u2714 the Base64URL alphabet does not alias the standard one (0.772686ms)\n\u2714 the Base64URL alphabet is accepted (0.239893ms)\n\u2714 a round trip preserves the input (14.023988ms)\n\u2714 invalid inputs (1.786987ms)\n\u2714 invalid inputs (1.91798ms)\n\u2139 tests 568\n\u2139 suites 0\n\u2139 pass 568\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 9830.000499\n"
+  }
+ ],
+ "node": "v24.22.3",
+ "commit": "58bb92a",
+ "commit_date": "2026-12-08",
+ "manager": "npm",
+ "seconds": 10.2,
+ "test_exit": 0,
+ "test_command": "npm test",
+ "test_summary": "568 passed",
+ "operations": [
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 96,
+   "sites": 8
+  },
+  {
+   "algorithm": "EC-P-256",
+   "family": "classical",
+   "operation": "load",
+   "calls": 85,
+   "sites": 8
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-384",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "EC-P-521",
+   "family": "classical",
+   "operation": "load",
+   "calls": 3,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDH-P-256",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 90,
+   "sites": 5
+  },
+  {
+   "algorithm": "ECDH-P-384",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDH-P-521",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 24,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 27,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 7,
+   "sites": 2
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 9,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 12,
+   "sites": 1
+  },
+  {
+   "algorithm": "Ed25519",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 18,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "decrypt",
+   "calls": 27,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "encrypt",
+   "calls": 27,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 21,
+   "sites": 3
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 35,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 26,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-?",
+   "family": "classical",
+   "operation": "load",
+   "calls": 43,
+   "sites": 3
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "exchange",
+   "calls": 6,
+   "sites": 1
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "keygen",
+   "calls": 7,
+   "sites": 5
+  },
+  {
+   "algorithm": "X25519",
+   "family": "classical",
+   "operation": "load",
+   "calls": 4,
+   "sites": 2
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-44",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "load",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-65",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 5,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "keygen",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "sign",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ML-DSA-87",
+   "family": "lattice",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 647,
+ "call_sites": 28,
+ "calls_by_family": {
+  "classical": 608,
+  "lattice": 39
+ },
+ "post_quantum_algorithms": [
+  "ML-DSA-44",
+  "ML-DSA-65",
+  "ML-DSA-87"
+ ],
+ "tls_handshakes": {},
+ "measured_on": "2026-12-09",
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48238847418"
+}
