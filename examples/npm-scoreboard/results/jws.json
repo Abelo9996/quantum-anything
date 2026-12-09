@@ -16,10 +16,12 @@
   }
  ],
  "node": "v24.22.3",
+ "requested_commit": "44e90947915a238c5bca6bf66d5d7d36edb656a6",
+ "commit_sha": "44e90947915a238c5bca6bf66d5d7d36edb656a6",
  "commit": "44e9094",
  "commit_date": "2026-06-25",
  "manager": "npm",
- "seconds": 0.5,
+ "seconds": 0.3,
  "test_exit": 0,
  "test_command": "npm test",
  "test_summary": "81 passed",
@@ -96,5 +98,5 @@
  "post_quantum_algorithms": [],
  "tls_handshakes": {},
  "measured_on": "2026-12-09",
- "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48235010564"
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48245408170"
 }
