@@ -1,11 +1,11 @@
 name: Share an example run
-description: Share a reproducible crypto-agility result from the bundled vault or an example you maintain.
+description: Share a vault migration result or the public-key calls observed in a package test suite.
 body:
   - type: input
     id: example
     attributes:
       label: Example and version
-      description: Which public example did you run? Include its commit or version.
+      description: Which vault or package did you test? Include its repository and commit or version.
       placeholder: examples/node-vault at v0.3.2
     validations:
       required: true
@@ -19,7 +19,7 @@ body:
   - type: textarea
     id: result
     attributes:
-      label: Profiles and verdict
-      description: Include the command, the profiles you tested and the final verdict. Share only output suitable for a public issue.
+      label: Command and observed result
+      description: For a swap, include the profiles and final verdict. For a package trace, include the test command, test outcome and observed operation counts, including zero. Link the public run or result JSON when available.
     validations:
       required: true
