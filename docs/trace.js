@@ -60,6 +60,10 @@ function drawTrace() {
   document.getElementById("finding").textContent = migrated
     ? "16 code paths changed algorithm. Explicit compatibility rules cover older notes and licenses."
     : "9 code paths stayed fixed across all three profiles. The hybrid and high settings never reached the intended algorithms.";
+  document.getElementById("vault-dir").textContent = "examples/vault-" + mode;
+  document.getElementById("run-exit").textContent = migrated
+    ? "The migrated vault exits 0 with an AGILE verdict."
+    : "The original vault exits 1 with a NOT AGILE verdict.";
   document.getElementById("transcript").href = "assets/demo-" + mode + ".txt";
   document.getElementById("source").href =
     "https://github.com/Abelo9996/quantum-anything/tree/main/examples/vault-" +

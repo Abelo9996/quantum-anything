@@ -234,7 +234,8 @@ h2 {
 .source-side h3 {
   font-size: 16px;
 }
-.source-side pre {
+.source-side pre,
+.notes pre {
   margin: 12px 0;
   font: 600 13px/1.65 var(--mono);
   white-space: pre-wrap;

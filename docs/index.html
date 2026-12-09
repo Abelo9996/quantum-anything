@@ -122,9 +122,13 @@ return alg, suite.SIGNING[alg]()</code></pre>
         <section>
           <h2>Run the example</h2>
           <p>
-            The example includes the profile settings, application code and
-            tests used for the comparison.
+            From the root of a checkout in an activated Python 3.11+ environment,
+            run the selected vault and save its report and badge.
           </p>
+          <pre><code>python -m pip install ".[dev]"
+cd <span id="vault-dir">examples/vault-before</span>
+quantum-anything swap --report report.md --badge result.svg</code></pre>
+          <p id="run-exit">The original vault exits 1 with a NOT AGILE verdict.</p>
           <a
             id="source"
             href="https://github.com/Abelo9996/quantum-anything/tree/main/examples/vault-before"
@@ -132,7 +136,7 @@ return alg, suite.SIGNING[alg]()</code></pre>
           >
           ·
           <a href="https://github.com/Abelo9996/quantum-anything#try-the-vault"
-            >Local setup ↗</a
+            >Clone the repository ↗</a
           >
         </section>
         <section>
