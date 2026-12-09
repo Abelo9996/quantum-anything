@@ -62,15 +62,15 @@
             <a href="#after" id="after-link">After migration</a>
           </nav>
         </div>
-        <div class="scope">Release signing and note encryption</div>
-        <div class="traces" id="traces" aria-live="polite"></div>
         <div class="verdict">
-          <div>
+          <div role="status" aria-atomic="true">
             <strong id="verdict"></strong>
             <p id="finding"></p>
           </div>
           <a id="transcript" href="assets/demo-before.txt">Full transcript ↗</a>
         </div>
+        <div class="scope">Release signing and note encryption</div>
+        <div class="traces" id="traces"></div>
         <noscript
           ><p>
             Read the captured <a href="assets/demo-before.txt">original</a> and

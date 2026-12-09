@@ -185,6 +185,7 @@ h2 {
   white-space: nowrap;
 }
 .verdict {
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
