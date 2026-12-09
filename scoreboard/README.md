@@ -18,11 +18,24 @@ Each result records its UTC run date and, on GitHub Actions, its run URL. Rebuil
 
 Setups that fail are reported as "not measured" in the table. They are never dropped.
 
-## Run it yourself
+## Rebuild the saved results
+
+From the root of a clean checkout, rebuild the Python scoreboard from its committed measurements. This works offline with Python 3.11 or later.
 
 ```sh
-python scoreboard/run_one.py pyjwt
-python scoreboard/build.py
+python3 scoreboard/build.py
+git diff --exit-code -- SCOREBOARD.md scoreboard/data.json docs/assets/scoreboard.svg
+```
+
+The diff exits 0 when the table, machine-readable data and tile image match the checkout. Open [the table](../SCOREBOARD.md) and follow a record link to inspect that package’s test summary, commit and observed operations.
+
+## Measure one package again
+
+To collect a new measurement for PyJWT from its current upstream revision, run these commands on a clean machine with network access:
+
+```sh
+python3 scoreboard/run_one.py pyjwt
+python3 scoreboard/build.py
 ```
 
 To add a package, add an entry to `packages.json` and open a pull request.
