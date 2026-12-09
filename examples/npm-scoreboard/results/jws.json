@@ -1,0 +1,100 @@
+{
+ "name": "jws",
+ "repo": "brianloveswords/node-jws",
+ "rank": 535,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "npm install",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "npm test",
+   "exit": 0,
+   "tail": "\nok 75 should be equivalent\n# Streaming verify: HMAC with empty secret string\nok 76 (unnamed assert)\nok 77 should be equivalent\n# Streaming verify: HMAC with undefined secret\nok 78 should be equal\nok 79 should be equal\n# Streaming verify: HMAC with null secret\nok 80 should be equal\nok 81 should be equal\n\n1..81\n# tests 81\n# pass  81\n\n# ok\n\nwriting RSA key\nwriting RSA key\nusing curve name prime256v1 instead of secp256r1\nread EC key\nwriting EC key\nread EC key\nwriting EC key\nread EC key\nwriting EC key\nread EC key\nwriting EC key\nread EC key\nwriting EC key\nread EC key\nwriting EC key\nwriting RSA key\n"
+  }
+ ],
+ "node": "v24.22.3",
+ "commit": "44e9094",
+ "commit_date": "2026-06-25",
+ "manager": "npm",
+ "seconds": 0.5,
+ "test_exit": 0,
+ "test_command": "npm test",
+ "test_summary": "81 passed",
+ "operations": [
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-256",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-384",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 2,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 3,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-P-521",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 4,
+   "sites": 1
+  },
+  {
+   "algorithm": "ECDSA-secp256k1",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 1,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "sign",
+   "calls": 7,
+   "sites": 1
+  },
+  {
+   "algorithm": "RSA-2048",
+   "family": "classical",
+   "operation": "verify",
+   "calls": 12,
+   "sites": 1
+  }
+ ],
+ "public_key_calls": 32,
+ "call_sites": 2,
+ "calls_by_family": {
+  "classical": 32
+ },
+ "post_quantum_algorithms": [],
+ "tls_handshakes": {},
+ "measured_on": "2026-12-09",
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48235010564"
+}

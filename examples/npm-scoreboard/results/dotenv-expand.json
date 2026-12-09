@@ -1,0 +1,34 @@
+{
+ "name": "dotenv-expand",
+ "repo": "dotenvx/dotenv-expand",
+ "rank": 1294,
+ "status": "traced",
+ "steps": [
+  {
+   "step": "npm ci",
+   "exit": 0,
+   "tail": ""
+  },
+  {
+   "step": "npm test",
+   "exit": 0,
+   "tail": "xpands alternate logic when not set\nok 52 - distinguishes set from non-empty variables\nok 53 - evaluates command substitutions\nok 54 - decrypts encrypted values before expanding them\nok 55 - leaves encrypted values unchanged without a private key\n\u25c7 injected env (71) from tests/.env.test // tip: \u25c8 secrets for agents [www.dotenvx.com]\nok 56 - expansion for https://github.com/motdotla/dotenv-expand/issues/123\n\u25c7 injected env (71) from tests/.env.test // tip: \u2318 suppress logs { quiet: true }\nok 57 - expansion for https://github.com/motdotla/dotenv-expand/issues/124\n\n1..57\n# 57 tests, 103 assertions\n"
+  }
+ ],
+ "node": "v24.22.3",
+ "commit": "2dab1f4",
+ "commit_date": "2026-10-15",
+ "manager": "npm",
+ "seconds": 1.6,
+ "test_exit": 0,
+ "test_command": "npm test",
+ "test_summary": "57 passed",
+ "operations": [],
+ "public_key_calls": 0,
+ "call_sites": 0,
+ "calls_by_family": {},
+ "post_quantum_algorithms": [],
+ "tls_handshakes": {},
+ "measured_on": "2026-12-09",
+ "run_url": "https://github.com/Abelo9996/quantum-anything/actions/runs/48233576171"
+}
