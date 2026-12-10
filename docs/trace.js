@@ -21,6 +21,9 @@ const profiles = [
 ];
 
 function drawTrace() {
+  if (location.hash === "#jose-operations") {
+    document.getElementById("jose-operations").open = true;
+  }
   const mode = location.hash === "#after" ? "after" : "before";
   const migrated = mode === "after";
   document.body.dataset.run = mode;
