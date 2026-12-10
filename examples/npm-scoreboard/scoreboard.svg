@@ -3,7 +3,7 @@
 <rect width="1260" height="270" rx="18" fill="url(#bg)"/>
 <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
 <text x="40" y="62" font-size="34" font-weight="700" fill="#e6e9f5"><tspan fill="#5eead4">1 of 2</tspan> ran a post-quantum algorithm in their own tests</text>
-<text x="40" y="96" font-size="16" fill="#8088b0">the most downloaded npm packages that call a public-key function of Node.js · Measured 2026-12-09 UTC</text>
+<text x="40" y="96" font-size="16" fill="#8088b0">npm test suites with observed classical or post-quantum calls · Measured 2026-12-09 UTC</text>
 <g><title>jose: ML-DSA-44, ML-DSA-65, ML-DSA-87</title>
 <rect x="40" y="132" width="286" height="58" rx="10" fill="#5eead4" fill-opacity="0.14" stroke="#5eead4" stroke-opacity="0.55"/>
 <text x="54" y="156" font-size="15" font-weight="600" fill="#e6fffb">jose</text>

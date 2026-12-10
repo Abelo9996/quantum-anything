@@ -35,12 +35,12 @@ NPM = {
     "language": "JavaScript",
     "rank": "npm rank",
     "workflow": "scoreboard-npm",
-    "intro": "Every package here is among the 10,000 most downloaded on npm and its published code calls a public-key function of Node.js. ",
+    "intro": "These packages were selected from the 10,000 most downloaded on npm. ",
     "seen": "- Only operations made through Node's built-in crypto (`node:crypto`, WebCrypto) are seen. Crypto written in pure JavaScript, such as the noble libraries and node-forge, is invisible to the probe.\n"
     "- TLS connections are listed apart and do not count. Node.js picks the key exchange itself (Node.js 26 agrees on a hybrid post-quantum one with servers that offer it), so a test that opens a connection says something about Node.js, not about the package.",
-    "none": "Their published code calls a public-key function, but their tests made no such call through Node's built-in crypto (for example the call sits in a code path the tests skip, or the work is done in pure JavaScript).",
+    "none": "The probe recorded no public-key operations through Node's built-in crypto APIs during these test runs.",
     "tls": "Their tests opened TLS connections and made no other public-key call.",
-    "tile_note": "the most downloaded npm packages that call a public-key function of Node.js",
+    "tile_note": "npm test suites with observed classical or post-quantum calls",
 }
 
 
