@@ -24,6 +24,10 @@ jobs:
           node-version: latest
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
+      - name: Rebuild the saved Python scoreboard
+        run: |
+          python scoreboard/build.py
+          git diff --exit-code -- SCOREBOARD.md scoreboard/data.json docs/assets/scoreboard.svg
       - name: Swap test on the example app, through the action
         uses: ./
         with:
