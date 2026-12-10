@@ -1,0 +1,27 @@
+"""Compare the table in the public demo with the pinned jose trace at phone width."""
+import json
+from pathlib import Path
+import shutil
+
+from playwright.sync_api import expect, sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+record = json.loads((root / "examples/npm-scoreboard/results/jose.json").read_text())
+counts = {(op["operation"], op["algorithm"]): op["calls"] for op in record["operations"]}
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=shutil.which("google-chrome"))
+    page = browser.new_page(viewport={"width": 320, "height": 720})
+    page.goto((root / "docs/index.html").as_uri() + "#jose-operations")
+    section = page.locator("#jose-operations")
+    disclosure = section.locator("summary")
+    disclosure.focus()
+    disclosure.press("Enter")
+    table = section.get_by_role("table")
+    expect(table).to_be_visible()
+    for i, operation in enumerate(["keygen", "load", "sign", "verify"]):
+        expected = [str(counts.get((operation, "ML-DSA-" + variant), 0)) for variant in ["44", "65", "87"]]
+        expect(table.locator("tbody tr").nth(i).get_by_role("cell")).to_have_text(expected)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    disclosure.press("Enter")
+    expect(table).to_be_hidden()
+    browser.close()

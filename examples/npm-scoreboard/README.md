@@ -1,6 +1,6 @@
 # What three npm test suites exercised
 
-On Node 24.22.3, the `jose` test suite exercised **39 ML-DSA operations**. The same probe saw only classical public-key operations in `jws` and no public-key operations in `dotenv-expand`. All three measurements were recorded on December 9, 2026 UTC.
+On Node 24.22.3, the `jose` test suite exercised **39 ML-DSA operations**. The same probe saw only classical public-key operations in `jws` and no public-key operations in `dotenv-expand`. All three measurements were recorded on December 9, 2026 UTC. [Inspect the calls by ML-DSA parameter set](https://abelo9996.github.io/quantum-anything/#jose-operations).
 
 ![The jose suite exercised post-quantum algorithms and jws exercised classical algorithms. The dotenv-expand suite recorded zero public-key calls.](scoreboard.svg)
 

@@ -151,7 +151,21 @@ quantum-anything swap --report report.md --badge result.svg</code></pre>
                 <tr><th scope="row"><a href="https://github.com/Abelo9996/quantum-anything/blob/04f813580162734ad33ea37dea207a6a49f36edc/examples/npm-scoreboard/results/dotenv-expand.json">dotenv-expand</a></th><td>0</td><td>0</td></tr>
             </tbody>
           </table>
-          <p>The 39 ML-DSA calls in jose comprise 6 key generations, 5 key loads, 14 signatures and 14 verifications. The dotenv-expand tests passed with zero observed public-key calls.</p>
+          <p>The dotenv-expand tests passed with zero observed public-key calls. Expand the jose record to see which operations make up its 39 ML-DSA calls.</p>
+          <details id="jose-operations">
+            <summary>Inspect the 39 ML-DSA calls in jose</summary>
+            <table class="package-counts">
+              <caption>Calls by ML-DSA parameter set · jose 58bb92a · Node 24.22.3</caption>
+              <thead><tr><th scope="col">Operation</th><th scope="col">44</th><th scope="col">65</th><th scope="col">87</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Generate key</th><td>2</td><td>3</td><td>1</td></tr>
+              <tr><th scope="row">Load key</th><td>2</td><td>3</td><td>0</td></tr>
+              <tr><th scope="row">Sign</th><td>5</td><td>5</td><td>4</td></tr>
+              <tr><th scope="row">Verify</th><td>5</td><td>5</td><td>4</td></tr>
+              </tbody>
+            </table>
+            <p>All three parameter sets signed and verified data in this run. The probe recorded a key generation for ML-DSA-87 and no key load for that set.</p>
+          </details>
           <a
             href="https://github.com/Abelo9996/quantum-anything/blob/main/SCOREBOARD.md"
             >Python package scoreboard ↗</a
