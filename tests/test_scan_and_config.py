@@ -107,3 +107,13 @@ def test_init_rejects_a_missing_directory_or_file_with_a_fix(tmp_path, capsys):
         assert "existing checkout" in error
         assert "Traceback" not in error
     assert not (tmp_path / "quantum-anything.toml").exists()
+
+
+def test_swap_explains_invalid_command_quoting(tmp_path, capsys):
+    from quantum_anything.cli import main
+
+    (tmp_path / "quantum-anything.toml").write_text('command = \'python "unterminated\'\n')
+    assert main(["swap", "--config", str(tmp_path)]) == 2
+    error = capsys.readouterr().err
+    assert "`command` has invalid quoting" in error
+    assert "TOML list" in error
