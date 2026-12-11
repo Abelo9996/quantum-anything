@@ -73,7 +73,7 @@ function drawTrace() {
     : "The original vault exits 1 with a NOT AGILE verdict.";
   document.getElementById("transcript").href = "assets/demo-" + mode + ".txt";
   document.getElementById("source").href =
-    "https://github.com/Abelo9996/quantum-anything/tree/main/examples/vault-" +
+    "https://github.com/Abelo9996/quantum-anything/tree/61ac6bb0e05b22e0437539d39814278ea6b4779c/examples/vault-" +
     mode;
 }
 
