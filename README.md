@@ -1,10 +1,10 @@
-<p align="center">
-  <a href="https://abelo9996.github.io/quantum-anything/"><img src="docs/assets/banner.svg" alt="Quantum Anything. Explore the same vault under three crypto profiles." width="100%"></a>
-</p>
-
 # quantum-anything
 
-**Which cryptography does your code actually use?** Run your tests with classical and post-quantum algorithms. Follow the trace to see which signing and encryption calls switch algorithms and which stay fixed.
+Cryptography test harness for developers. Replay tests under 3 algorithm profiles and trace the calls that change across Python or Node.js examples.
+
+[![The Node.js vault test verdict across three algorithm profiles](docs/walkthrough-cover.png)](https://abelo9996.github.io/quantum-anything/)
+
+[Watch the walkthrough](https://abelo9996.github.io/quantum-anything/watch.html) · [Inspect the recorded result](examples/node-vault/verdict.svg)
 
 **[See a migration before and after →](https://abelo9996.github.io/quantum-anything/)** · [Python package scoreboard](SCOREBOARD.md) · [Rebuild the npm scoreboard](examples/npm-scoreboard/) · [Share an example run](https://github.com/Abelo9996/quantum-anything/issues/new?template=example-run.yml)
 
