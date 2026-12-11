@@ -45,6 +45,9 @@ def _guess_command(root: Path) -> str:
 
 def cmd_init(args, command) -> int:
     root = Path(args.path).resolve()
+    if not root.is_dir():
+        print(f"quantum-anything: {root} is not a project directory. Run init from an existing checkout or pass its directory.", file=sys.stderr)
+        return EXIT_USAGE
     target = root / CONFIG_NAME
     if target.exists() and not args.force:
         print(f"{target} already exists. Use --force to overwrite.", file=sys.stderr)
