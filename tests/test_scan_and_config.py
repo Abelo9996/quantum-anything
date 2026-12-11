@@ -117,3 +117,15 @@ def test_swap_explains_invalid_command_quoting(tmp_path, capsys):
     error = capsys.readouterr().err
     assert "`command` has invalid quoting" in error
     assert "TOML list" in error
+
+
+@pytest.mark.parametrize(("content", "message"), [
+    ("profiles = false", "`profiles` must be a table"),
+    ("[profiles.default]\nenv = []", "profiles.default.env must be a table"),
+    ("allow = {}", "`allow` must be written as"),
+])
+def test_explicit_wrong_container_types_are_rejected(tmp_path, content, message):
+    (tmp_path / "quantum-anything.toml").write_text(content, encoding="utf-8")
+    with pytest.raises(ConfigError) as failure:
+        load(tmp_path)
+    assert message in str(failure.value)

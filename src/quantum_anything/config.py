@@ -88,14 +88,14 @@ def load(path: Path) -> Config:
     elif not (isinstance(command, list) and all(isinstance(part, str) for part in command)):
         raise ConfigError("`command` must be a string or a list of strings")
 
-    raw_profiles = data.get("profiles") or {}
+    raw_profiles = data.get("profiles", {})
     if not isinstance(raw_profiles, dict):
         raise ConfigError("`profiles` must be a table")
     profiles = []
     for name, body in raw_profiles.items():
         if not isinstance(body, dict):
             raise ConfigError(f"profiles.{name} must be a table")
-        env = body.get("env") or {}
+        env = body.get("env", {})
         if not isinstance(env, dict):
             raise ConfigError(f"profiles.{name}.env must be a table")
         profiles.append(
@@ -108,7 +108,7 @@ def load(path: Path) -> Config:
         )
 
     allow = []
-    raw_allow = data.get("allow") or []
+    raw_allow = data.get("allow", [])
     if not isinstance(raw_allow, list):
         raise ConfigError("`allow` must be written as [[allow]] tables")
     for index, entry in enumerate(raw_allow):
