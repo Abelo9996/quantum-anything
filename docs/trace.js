@@ -77,5 +77,10 @@ function drawTrace() {
     mode;
 }
 
+document.querySelector('a[href="#jose-operations"]').addEventListener("click", (event) => {
+  if (!event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    document.getElementById("jose-operations").open = true;
+  }
+});
 window.addEventListener("hashchange", drawTrace);
 drawTrace();
