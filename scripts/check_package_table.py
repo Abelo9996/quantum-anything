@@ -13,6 +13,8 @@ with sync_playwright() as playwright:
     page = browser.new_page(viewport={"width": 320, "height": 720})
     demo = (root / "docs/index.html").as_uri()
     page.goto(demo)
+    source = "https://github.com/Abelo9996/quantum-anything/tree/61ac6bb0e05b22e0437539d39814278ea6b4779c/examples/vault-"
+    expect(page.locator("#source")).to_have_attribute("href", source + "before")
     section = page.locator("#jose-operations")
     disclosure = section.locator("summary")
     table = section.get_by_role("table")
@@ -38,6 +40,7 @@ with sync_playwright() as playwright:
     after.focus()
     after.press("Enter")
     expect(after).to_have_attribute("aria-current", "true")
+    expect(page.locator("#source")).to_have_attribute("href", source + "after")
     page.goto(demo + "#jose-operations")
     expect(table).to_be_visible()
     expect(after).to_have_attribute("aria-current", "true")
