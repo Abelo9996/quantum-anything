@@ -21,6 +21,10 @@ with sync_playwright() as playwright:
     expect(table).to_be_visible()
     page.reload()
     expect(table).to_be_visible()
+    revision = table.locator("caption a")
+    expect(revision).to_have_text("jose " + record["commit_sha"][:7])
+    expect(revision).to_have_attribute("href", "https://github.com/" + record["repo"]
+                                       + "/commit/" + record["commit_sha"])
     for i, operation in enumerate(["keygen", "load", "sign", "verify"]):
         expected = [str(counts.get((operation, "ML-DSA-" + variant), 0)) for variant in ["44", "65", "87"]]
         expect(table.locator("tbody tr").nth(i).get_by_role("cell")).to_have_text(expected)
