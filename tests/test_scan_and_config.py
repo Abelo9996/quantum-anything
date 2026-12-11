@@ -93,3 +93,17 @@ def test_a_cmd_launcher_is_resolved_on_windows(monkeypatch):
     monkeypatch.setattr(trace.shutil, "which", lambda name: r"C:\Program Files\nodejs\npm.CMD" if name == "npm" else None)
     assert trace._launchable(["npm", "test"]) == [r"C:\Program Files\nodejs\npm.CMD", "test"]
     assert trace._launchable(["missing-tool", "x"]) == ["missing-tool", "x"]
+
+
+
+def test_init_rejects_a_missing_directory_or_file_with_a_fix(tmp_path, capsys):
+    from quantum_anything.cli import main
+
+    manifest = tmp_path / "package.json"
+    manifest.write_text("{}")
+    for invalid in [tmp_path / "missing", manifest]:
+        assert main(["init", str(invalid)]) == 2
+        error = capsys.readouterr().err
+        assert "existing checkout" in error
+        assert "Traceback" not in error
+    assert not (tmp_path / "quantum-anything.toml").exists()
