@@ -2,7 +2,12 @@
 
 Cryptography test harness for developers. Replay tests under 3 algorithm profiles and trace the calls that change across Python or Node.js examples.
 
-[![The Node.js vault test verdict across three algorithm profiles](docs/walkthrough-cover.png)](https://abelo9996.github.io/quantum-anything/)
+<a href="https://abelo9996.github.io/quantum-anything/">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/walkthrough-cover.png">
+  <img src="docs/walkthrough.gif" alt="Replay the Node.js vault trace from the original profiles through the passing migration" width="880">
+</picture>
+</a>
 
 [Watch the walkthrough](https://abelo9996.github.io/quantum-anything/watch.html) · [Inspect the recorded result](examples/node-vault/verdict.svg)
 
