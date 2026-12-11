@@ -114,9 +114,10 @@ def load(path: Path) -> Config:
     for index, entry in enumerate(raw_allow):
         if not isinstance(entry, dict):
             raise ConfigError(f"allow entry {index + 1} must be a table")
-        reason = str(entry.get("reason") or "").strip()
-        if not reason:
-            raise ConfigError(f"allow entry {index + 1} needs a `reason`")
+        reason = entry.get("reason", "")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ConfigError(f"allow entry {index + 1} needs a nonempty string `reason`")
+        reason = reason.strip()
         if "site" not in entry and "via" not in entry:
             raise ConfigError(f"allow entry {index + 1} needs a `site` or a `via`")
         allow.append(

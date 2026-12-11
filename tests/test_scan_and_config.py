@@ -129,3 +129,11 @@ def test_explicit_wrong_container_types_are_rejected(tmp_path, content, message)
     with pytest.raises(ConfigError) as failure:
         load(tmp_path)
     assert message in str(failure.value)
+
+
+def test_allow_reason_must_be_a_nonempty_string(tmp_path):
+    config = tmp_path / "quantum-anything.toml"
+    for value in ('true', '["migration review"]', '"   "'):
+        config.write_text(f'[[allow]]\nsite = "x.py:*"\nreason = {value}\n', encoding="utf-8")
+        with pytest.raises(ConfigError, match="nonempty string"):
+            load(tmp_path)
