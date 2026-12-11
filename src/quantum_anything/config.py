@@ -79,7 +79,10 @@ def load(path: Path) -> Config:
 
     command = data.get("command")
     if isinstance(command, str):
-        command = split_command(command)
+        try:
+            command = split_command(command)
+        except ValueError as error:
+            raise ConfigError(f"`command` has invalid quoting: {error}. Use a TOML list for separate arguments.") from error
     elif command is None:
         command = []
     elif not (isinstance(command, list) and all(isinstance(part, str) for part in command)):
