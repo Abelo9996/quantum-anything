@@ -21,11 +21,14 @@ const profiles = [
 ];
 
 function drawTrace() {
-  if (location.hash === "#jose-operations") {
+  const packageTable = location.hash === "#jose-operations";
+  const mode = packageTable
+    ? history.state?.vaultRun ?? document.body.dataset.run ?? "before"
+    : location.hash === "#after" ? "after" : "before";
+  if (packageTable) {
     document.getElementById("jose-operations").open = true;
-    if (document.body.dataset.run) return;
+    history.replaceState({ ...history.state, vaultRun: mode }, "");
   }
-  const mode = location.hash === "#after" ? "after" : "before";
   const migrated = mode === "after";
   document.body.dataset.run = mode;
   for (const value of ["before", "after"]) {

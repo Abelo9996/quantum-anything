@@ -42,4 +42,8 @@ with sync_playwright() as playwright:
     expect(table).to_be_visible()
     expect(after).to_have_attribute("aria-current", "true")
     expect(page.locator("#transcript")).to_have_attribute("href", "assets/demo-after.txt")
+    page.reload()
+    expect(table).to_be_visible()
+    expect(after).to_have_attribute("aria-current", "true")
+    expect(page.locator("#transcript")).to_have_attribute("href", "assets/demo-after.txt")
     browser.close()
